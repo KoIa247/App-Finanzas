@@ -52,6 +52,11 @@ String porcentajeConSigno(num v, {int decimales = 1}) {
 
 String numero(num v) => _compacto.format(v);
 
+final NumberFormat _conDecimales = NumberFormat('#,##0.00', 'en_US');
+
+/// La cifra sin simbolo pero con centavos, para columnas: "1,284.40".
+String numeroConDecimales(num v) => _conDecimales.format(v);
+
 /// El monto tapado, para el modo privacidad.
 ///
 /// Se conserva el simbolo y el largo aproximado: la idea es que la pantalla no

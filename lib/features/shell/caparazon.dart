@@ -17,7 +17,7 @@ import '../metas/pantalla_metas.dart';
 import '../mi_dinero/pantalla_mi_dinero.dart';
 import '../movimientos/pantalla_movimientos.dart';
 import '../onboarding/pantalla_onboarding.dart';
-import '../presupuesto/pantalla_presupuesto.dart';
+import '../plan/pantalla_plan.dart';
 import '../revision/pantalla_revision.dart';
 import '../suscripciones/pantalla_suscripciones.dart';
 import 'registro_manual.dart';
@@ -65,7 +65,7 @@ enum Seccion {
   Widget get pantalla => switch (this) {
         Seccion.inicio => const PantallaInicio(),
         Seccion.actividad => const PantallaMovimientos(),
-        Seccion.plan => const PantallaPresupuesto(),
+        Seccion.plan => const PantallaPlan(),
         Seccion.metas => const PantallaMetas(),
         Seccion.miDinero => const PantallaMiDinero(),
         Seccion.revision => const PantallaRevision(),
@@ -80,14 +80,13 @@ enum Seccion {
   bool get enBarra => index < 5;
 
   /// Las que dependen del mes elegido llevan el selector en la barra de
-  /// arriba. Metas y Mi dinero no: miran todo, no un mes.
-  bool get conMes =>
-      this == Seccion.inicio ||
-      this == Seccion.actividad ||
-      this == Seccion.plan;
+  /// arriba. Metas y Mi dinero no: miran todo, no un mes. Plan lleva el suyo
+  /// junto al titulo, partido en mes y anio, como en el prototipo.
+  bool get conMes => this == Seccion.inicio || this == Seccion.actividad;
 
-  /// Inicio saluda en vez de titularse.
-  bool get conTitulo => enBarra && this != Seccion.inicio;
+  /// Inicio saluda en vez de titularse y Plan arma su propio encabezado.
+  bool get conTitulo =>
+      enBarra && this != Seccion.inicio && this != Seccion.plan;
 }
 
 const List<Seccion> _barra = [
@@ -443,9 +442,8 @@ class _Cajon extends ConsumerWidget {
                 ],
                 selected: {idioma.languageCode},
                 showSelectedIcon: false,
-                onSelectionChanged: (v) => ref
-                    .read(idiomaProvider.notifier)
-                    .cambiar(Locale(v.first)),
+                onSelectionChanged: (v) =>
+                    ref.read(idiomaProvider.notifier).cambiar(Locale(v.first)),
               ),
             ),
           ],
@@ -505,8 +503,7 @@ class _SelectorMoneda extends ConsumerWidget {
               AnimatedAlign(
                 duration: const Duration(milliseconds: 280),
                 curve: const Cubic(0.3, 0.7, 0.3, 1.15),
-                alignment:
-                    esUsd ? Alignment.centerRight : Alignment.centerLeft,
+                alignment: esUsd ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
                   width: 40,
                   decoration: BoxDecoration(

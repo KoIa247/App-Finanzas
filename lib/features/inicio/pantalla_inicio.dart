@@ -15,6 +15,7 @@ import '../../widgets/animaciones.dart';
 import '../../widgets/async.dart';
 import '../../widgets/marca.dart';
 import '../../widgets/nenufar.dart';
+import '../../widgets/piezas.dart';
 import '../mi_dinero/pantalla_mi_dinero.dart';
 import '../shell/caparazon.dart';
 import '../shell/registro_manual.dart';
@@ -68,7 +69,7 @@ class _Contenido extends ConsumerWidget {
                   : _TarjetaLibre(d),
         ),
         if (verEquilibrio) ...[
-          _Encabezado(
+          EncabezadoSeccion(
             l.tuEquilibrio,
             enlace: l.navPlan,
             alTocar: () => ref.read(seccionProvider.notifier).ir(Seccion.plan),
@@ -79,19 +80,19 @@ class _Contenido extends ConsumerWidget {
           ),
         ],
         if (d.esActual) ...[
-          _Encabezado(
+          EncabezadoSeccion(
             l.necesitaAtencion,
             insignia: d.alertas.isEmpty ? null : d.alertas.length,
           ),
           _Atencion(d),
         ],
-        _Encabezado(
+        EncabezadoSeccion(
           l.tuProximoSalto,
           enlace: l.navMetas,
           alTocar: () => ref.read(seccionProvider.notifier).ir(Seccion.metas),
         ),
         _ProximoSalto(d),
-        _Encabezado(l.exploraTuMes),
+        EncabezadoSeccion(l.exploraTuMes),
         const _Explora(),
       ],
     );
@@ -160,213 +161,6 @@ class _Saludo extends ConsumerWidget {
 //  LIBRE PARA TI
 // ============================================================================
 
-/// Los colores de la tarjeta verde. Sobre ella siempre va texto claro, en los
-/// dos temas.
-class _Hero {
-  static Color tinta(BuildContext c) => c.tokens.portadaTinta;
-  static Color tenue(BuildContext c) =>
-      c.tokens.portadaTinta.withValues(alpha: 0.72);
-  static const kicker = Color(0xEB9ED6AE);
-}
-
-/// El fondo verde con sus dos nenufares. Lo comparten las tres variantes de
-/// la tarjeta.
-class _FondoHero extends StatelessWidget {
-  const _FondoHero({required this.child, this.hojas = true});
-
-  final Widget child;
-  final bool hojas;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(34),
-        gradient: LinearGradient(
-          // Los 162 grados del prototipo.
-          begin: const Alignment(-0.31, -0.95),
-          end: const Alignment(0.31, 0.95),
-          colors: [t.heroBrillo, t.portada, t.heroHondo],
-          stops: const [0, 0.54, 1],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0xBF0A2816),
-            offset: Offset(0, 26),
-            blurRadius: 46,
-            spreadRadius: -28,
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(34),
-        child: Stack(
-          children: [
-            if (hojas) ...[
-              // El grande enmarca la tarjeta y su hendidura apunta al monto.
-              Positioned(
-                right: -112,
-                top: -118,
-                child: Nenufar(
-                  color: t.heroHoja,
-                  tamanio: 290,
-                  angulo: 146 * math.pi / 180,
-                  hendidura: 1,
-                  relieve: true,
-                ),
-              ),
-              // El chico queda bajo el vidrio de «En bancos hoy».
-              Positioned(
-                left: -58,
-                bottom: -34,
-                child: Nenufar(
-                  color: t.heroHoja,
-                  tamanio: 168,
-                  angulo: -52 * math.pi / 180,
-                  hendidura: 1,
-                  relieve: true,
-                ),
-              ),
-            ],
-            child,
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Parte "S/ 1,205.10" en simbolo, entero y centavos para dibujarlos a
-/// distinto tamanio, como el prototipo.
-({String simbolo, String entero, String centavos}) _partir(String s) {
-  final m = RegExp(r'^([^\d]*)(\d[\d,]*)([.,]\d{2})?$').firstMatch(s);
-  if (m == null) return (simbolo: '', entero: s, centavos: '');
-  return (
-    simbolo: m.group(1)!.trim(),
-    entero: m.group(2)!,
-    centavos: m.group(3) ?? '',
-  );
-}
-
-/// La cifra grande de la tarjeta.
-class _CifraGrande extends StatelessWidget {
-  const _CifraGrande({
-    required this.monto,
-    required this.moneda,
-    required this.tapado,
-  });
-
-  final double monto;
-  final String moneda;
-  final bool tapado;
-
-  @override
-  Widget build(BuildContext context) {
-    final negativo = monto < 0;
-    final p = _partir(plata(monto.abs(), moneda: moneda));
-    final simbolo = '${negativo ? '−' : ''}${p.simbolo}';
-    final entero = tapado ? '••••' : p.entero;
-    final centavos = tapado ? '' : p.centavos;
-    final ink = _Hero.tinta(context);
-
-    // El prototipo achica la cifra para que siempre entre en una linea.
-    final largo =
-        entero.length + 0.45 * simbolo.length + 0.48 * centavos.length;
-    final px = math.min(64.0, 300 / (0.62 * largo)).floorToDouble();
-    final pxSimbolo = (px * 0.27).roundToDouble();
-
-    return Semantics(
-      label: tapado ? '••••' : plata(monto, moneda: moneda),
-      excludeSemantics: true,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(top: px * 0.12, right: 6),
-              child: Text(
-                simbolo,
-                style: TextStyle(
-                  fontFamily: fuenteTitular,
-                  fontWeight: FontWeight.w600,
-                  fontSize: pxSimbolo,
-                  height: 1,
-                  color: ink.withValues(alpha: 0.7),
-                ),
-              ),
-            ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(
-                  entero,
-                  style: TextStyle(
-                    fontFamily: fuenteTitular,
-                    fontWeight: FontWeight.w600,
-                    fontSize: px,
-                    height: 1,
-                    letterSpacing: -0.055 * px,
-                    color: ink,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-                if (centavos.isNotEmpty)
-                  Text(
-                    centavos,
-                    style: TextStyle(
-                      fontFamily: fuenteTitular,
-                      fontWeight: FontWeight.w600,
-                      fontSize: (px * 0.44).roundToDouble(),
-                      height: 1,
-                      color: ink.withValues(alpha: 0.62),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _BotonOjo extends ConsumerWidget {
-  const _BotonOjo();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final tapado = ref.watch(privacidadProvider);
-    final l = L10n.of(context);
-    final ink = _Hero.tinta(context);
-    return Tooltip(
-      message: tapado ? l.ojoMostrar : l.ojoOcultar,
-      child: Material(
-        color: ink.withValues(alpha: 0.1),
-        shape:
-            CircleBorder(side: BorderSide(color: ink.withValues(alpha: 0.1))),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: () => ref.read(privacidadProvider.notifier).alternar(),
-          child: SizedBox.square(
-            dimension: 32,
-            child: Icon(
-              tapado
-                  ? Icons.visibility_off_outlined
-                  : Icons.visibility_outlined,
-              size: 15,
-              color: ink.withValues(alpha: tapado ? 0.9 : 0.75),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _TarjetaLibre extends ConsumerStatefulWidget {
   const _TarjetaLibre(this.d);
 
@@ -385,13 +179,13 @@ class _EstadoTarjetaLibre extends ConsumerState<_TarjetaLibre> {
     final l = L10n.of(context);
     final tapado = ref.watch(privacidadProvider);
     final lib = d.libre;
-    final ink = _Hero.tinta(context);
-    final tenue = _Hero.tenue(context);
+    final ink = HeroColores.tinta(context);
+    final tenue = HeroColores.tenue(context);
     String p(double v) => plataQuiza(v, moneda: d.moneda, tapado: tapado);
 
     final extra = d.ingresosReales - d.equilibrio.plan.ingreso;
 
-    return _FondoHero(
+    return FondoHero(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -413,16 +207,16 @@ class _EstadoTarjetaLibre extends ConsumerState<_TarjetaLibre> {
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 2.2,
-                            color: _Hero.kicker,
+                            color: HeroColores.kicker,
                           ),
                         ),
                       const Spacer(),
-                      const _BotonOjo(),
+                      const BotonOjoHero(),
                     ],
                   ),
                 ),
                 const SizedBox(height: 30),
-                _CifraGrande(
+                CifraGrande(
                   monto: lib.libre,
                   moneda: d.moneda,
                   tapado: tapado,
@@ -475,7 +269,12 @@ class _EstadoTarjetaLibre extends ConsumerState<_TarjetaLibre> {
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: GestureDetector(
-                      onTap: () => abrirAjusteEquilibrio(context, ref, d),
+                      onTap: () => abrirAjusteEquilibrio(
+                        context,
+                        moneda: d.moneda,
+                        plan: d.equilibrio.plan,
+                        sugerido: d.ingresoSugerido,
+                      ),
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 320),
                         child: Text(
@@ -555,7 +354,7 @@ class _BotonDeDondeSale extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = _Hero.tinta(context);
+    final ink = HeroColores.tinta(context);
     return Semantics(
       button: true,
       expanded: abierto,
@@ -611,8 +410,8 @@ class _DetalleLibre extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L10n.of(context);
     final lib = d.libre;
-    final ink = _Hero.tinta(context);
-    final tenue = _Hero.tenue(context);
+    final ink = HeroColores.tinta(context);
+    final tenue = HeroColores.tenue(context);
     final libre = math.max(0.0, lib.libre);
     final tramos = [
       (l.segReservado, lib.reservado, ink.withValues(alpha: 0.3)),
@@ -697,7 +496,7 @@ class _FilaBancos extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L10n.of(context);
     final tapado = ref.watch(privacidadProvider);
-    final ink = _Hero.tinta(context);
+    final ink = HeroColores.tinta(context);
     final tenue = ink.withValues(alpha: 0.62);
     final hay = d.enBancos != null;
 
@@ -814,9 +613,9 @@ class _TarjetaSinDatos extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L10n.of(context);
-    final ink = _Hero.tinta(context);
+    final ink = HeroColores.tinta(context);
 
-    return _FondoHero(
+    return FondoHero(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
         child: Column(
@@ -828,7 +627,7 @@ class _TarjetaSinDatos extends ConsumerWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 2.2,
-                color: _Hero.kicker,
+                color: HeroColores.kicker,
               ),
             ),
             const SizedBox(height: 10),
@@ -848,7 +647,7 @@ class _TarjetaSinDatos extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.55,
-                color: _Hero.tenue(context),
+                color: HeroColores.tenue(context),
               ),
             ),
             const SizedBox(height: 16),
@@ -867,7 +666,12 @@ class _TarjetaSinDatos extends ConsumerWidget {
                         fontWeight: FontWeight.w600,
                         fontSize: 13),
                   ),
-                  onPressed: () => abrirAjusteEquilibrio(context, ref, d),
+                  onPressed: () => abrirAjusteEquilibrio(
+                    context,
+                    moneda: d.moneda,
+                    plan: d.equilibrio.plan,
+                    sugerido: d.ingresoSugerido,
+                  ),
                   child: Text(l.fijarIngreso),
                 ),
                 OutlinedButton(
@@ -906,7 +710,7 @@ class _TarjetaCierre extends ConsumerWidget {
     String p(double v) => plataQuiza(v, moneda: d.moneda, tapado: tapado);
     final neto = d.ingresosReales - d.gastos - d.equilibrio.aportado;
 
-    return _FondoHero(
+    return FondoHero(
       hojas: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
@@ -925,10 +729,11 @@ class _TarjetaCierre extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               neto >= 0 ? l.pasadoQuedo : l.pasadoFalto,
-              style: TextStyle(fontSize: 12.5, color: _Hero.tenue(context)),
+              style:
+                  TextStyle(fontSize: 12.5, color: HeroColores.tenue(context)),
             ),
             const SizedBox(height: 4),
-            _CifraGrande(monto: neto.abs(), moneda: d.moneda, tapado: tapado),
+            CifraGrande(monto: neto.abs(), moneda: d.moneda, tapado: tapado),
             const SizedBox(height: 8),
             Text(
               l.pasadoDetalle(
@@ -939,7 +744,7 @@ class _TarjetaCierre extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.45,
-                color: _Hero.tenue(context),
+                color: HeroColores.tenue(context),
               ),
             ),
           ],
@@ -952,18 +757,6 @@ class _TarjetaCierre extends ConsumerWidget {
 // ============================================================================
 //  TU EQUILIBRIO
 // ============================================================================
-
-Color colorPilar(Pilar p) => switch (p) {
-      Pilar.base => Tokens.pilarBase,
-      Pilar.disfrute => Tokens.pilarDisfrute,
-      Pilar.impulso => Tokens.pilarImpulso,
-    };
-
-String nombrePilar(L10n l, Pilar p) => switch (p) {
-      Pilar.base => l.pilarBase,
-      Pilar.disfrute => l.pilarDisfrute,
-      Pilar.impulso => l.pilarImpulso,
-    };
 
 class _TuEquilibrio extends ConsumerWidget {
   const _TuEquilibrio(this.d);
@@ -1297,7 +1090,7 @@ class _EstadoAtencion extends ConsumerState<_Atencion> {
               ),
             ),
           for (final (i, a) in visibles.indexed) ...[
-            if (i > 0) const _Divisor(),
+            if (i > 0) const DivisorLista(),
             _FilaAlerta(a, moneda: widget.d.moneda),
           ],
           if (alertas.length > 1)
@@ -1330,19 +1123,6 @@ class _EstadoAtencion extends ConsumerState<_Atencion> {
   }
 }
 
-class _Divisor extends StatelessWidget {
-  const _Divisor();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        height: 1,
-        margin: const EdgeInsets.only(left: 60, right: 14),
-        color: context.tokens.tinta.withValues(alpha: 0.07),
-      );
-}
-
-enum _TonoChip { neutro, urge, malo }
-
 class _FilaAlerta extends ConsumerWidget {
   const _FilaAlerta(this.a, {required this.moneda});
 
@@ -1368,7 +1148,7 @@ class _FilaAlerta extends ConsumerWidget {
           l.alTarjetaTitulo(a.nombre),
           l.alTarjetaTexto(cuando(a.dias), p(a.monto)),
           chipDias(a.dias),
-          a.dias <= 3 ? _TonoChip.urge : _TonoChip.neutro,
+          a.dias <= 3 ? TonoChip.urge : TonoChip.neutro,
           () {
             ref.read(caraMiDineroProvider.notifier).ir(CaraMiDinero.tarjetas);
             ir(Seccion.miDinero);
@@ -1384,7 +1164,7 @@ class _FilaAlerta extends ConsumerWidget {
               : l.alExcedidoTextoVarios(
                   p(a.monto), a.nombres.take(2).join(', ')),
           l.chipExcedido,
-          _TonoChip.malo,
+          TonoChip.malo,
           () => ir(Seccion.plan),
         ),
       TipoAlerta.revisar => (
@@ -1392,7 +1172,7 @@ class _FilaAlerta extends ConsumerWidget {
           l.alRevisar(a.cantidad),
           l.alRevisarTexto,
           l.chipRevisar,
-          _TonoChip.urge,
+          TonoChip.urge,
           () => ir(Seccion.revision),
         ),
       TipoAlerta.suscripcion => (
@@ -1400,7 +1180,7 @@ class _FilaAlerta extends ConsumerWidget {
           l.alSuscripcion(a.nombre, cuando(a.dias)),
           l.alSuscripcionTexto(p(a.monto)),
           chipDias(a.dias),
-          a.dias <= 1 ? _TonoChip.urge : _TonoChip.neutro,
+          a.dias <= 1 ? TonoChip.urge : TonoChip.neutro,
           () => ir(Seccion.suscripciones),
         ),
       TipoAlerta.impulso => (
@@ -1408,130 +1188,17 @@ class _FilaAlerta extends ConsumerWidget {
           l.alImpulso(p(a.monto)),
           l.alImpulsoTexto,
           '${(a.pct * 100).round()}%',
-          _TonoChip.neutro,
+          TonoChip.neutro,
           () => ir(Seccion.plan),
         ),
     };
 
-    return _FilaLista(
+    return FilaLista(
       icono: icono,
       titulo: titulo,
       texto: texto,
       alTocar: accion,
-      chip: _Chip(chip, tono),
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip(this.texto, this.tono);
-
-  final String texto;
-  final _TonoChip tono;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final (fondo, tinta) = switch (tono) {
-      _TonoChip.neutro => (
-          t.tinta.withValues(alpha: 0.07),
-          t.tinta.withValues(alpha: 0.72),
-        ),
-      _TonoChip.urge => (const Color(0x33E08B5B), t.aviso),
-      _TonoChip.malo => (const Color(0x24C2566F), t.critico),
-    };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-      decoration: BoxDecoration(
-        color: fondo,
-        borderRadius: BorderRadius.circular(radioPastilla),
-      ),
-      child: Text(
-        texto,
-        style: TextStyle(
-          fontSize: 10.5,
-          fontWeight: FontWeight.w700,
-          color: tinta,
-        ),
-      ),
-    );
-  }
-}
-
-/// Una fila de lista con icono redondo, titulo, texto y flecha: la de
-/// «Necesita tu atencion» y la de «Explora tu mes».
-class _FilaLista extends StatelessWidget {
-  const _FilaLista({
-    required this.icono,
-    required this.titulo,
-    required this.texto,
-    required this.alTocar,
-    this.chip,
-  });
-
-  final IconData icono;
-  final String titulo;
-  final String texto;
-  final VoidCallback alTocar;
-  final Widget? chip;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: alTocar,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: t.tinta.withValues(alpha: 0.055),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icono, size: 17, color: t.bueno),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    titulo,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w600,
-                      height: 1.3,
-                      color: t.tinta,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    texto,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w500,
-                      height: 1.35,
-                      color: t.tinta.withValues(alpha: 0.66),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (chip != null) ...[const SizedBox(width: 8), chip!],
-            const SizedBox(width: 6),
-            Icon(Icons.chevron_right_rounded,
-                size: 16, color: t.tinta.withValues(alpha: 0.36)),
-          ],
-        ),
-      ),
+      chip: ChipEstado(chip, tono),
     );
   }
 }
@@ -1699,105 +1366,19 @@ class _Explora extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          _FilaLista(
+          FilaLista(
             icono: Icons.swap_horiz_rounded,
             titulo: l.exploraActividad,
             texto: l.exploraActividadSub,
             alTocar: () => ir(Seccion.actividad),
           ),
-          const _Divisor(),
-          _FilaLista(
+          const DivisorLista(),
+          FilaLista(
             icono: Icons.pie_chart_outline_rounded,
             titulo: l.exploraPlan,
             texto: l.exploraPlanSub,
             alTocar: () => ir(Seccion.plan),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-// ============================================================================
-//  COMUNES
-// ============================================================================
-
-class _Encabezado extends StatelessWidget {
-  const _Encabezado(this.titulo, {this.enlace, this.alTocar, this.insignia});
-
-  final String titulo;
-  final String? enlace;
-  final VoidCallback? alTocar;
-  final int? insignia;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(2, 32, 2, 12),
-      child: Row(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    titulo,
-                    style: TextStyle(
-                      fontFamily: fuenteTitular,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 18,
-                      height: 1.2,
-                      letterSpacing: -0.3,
-                      color: t.tinta,
-                    ),
-                  ),
-                ),
-                if (insignia != null) ...[
-                  const SizedBox(width: 8),
-                  Container(
-                    constraints: const BoxConstraints(minWidth: 20),
-                    height: 20,
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: t.marca,
-                      borderRadius: BorderRadius.circular(radioPastilla),
-                    ),
-                    child: Text(
-                      '$insignia',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: t.marcaTinta,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          if (enlace != null)
-            InkWell(
-              borderRadius: BorderRadius.circular(radioPastilla),
-              onTap: alTocar,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-                child: Row(
-                  children: [
-                    Text(
-                      enlace!,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: t.bueno,
-                      ),
-                    ),
-                    Icon(Icons.chevron_right_rounded, size: 16, color: t.bueno),
-                  ],
-                ),
-              ),
-            ),
         ],
       ),
     );

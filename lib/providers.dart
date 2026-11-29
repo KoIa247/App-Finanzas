@@ -12,7 +12,6 @@ import '../data/repos/dao.dart';
 import '../data/repos/repositorio.dart';
 import '../data/repos/vistas.dart';
 import '../domain/catalogo.dart';
-import '../domain/enums.dart';
 import '../domain/finanzas.dart';
 import '../domain/meta.dart';
 import '../domain/movimiento.dart';
@@ -25,8 +24,8 @@ final baseDatosProvider = Provider<BaseDatos>((_) => BaseDatos.instancia);
 
 final daoProvider = Provider<Dao>((ref) => Dao(ref.watch(baseDatosProvider)));
 
-final tipoCambioProvider =
-    Provider<ServicioTipoCambio>((ref) => ServicioTipoCambio(ref.watch(daoProvider)));
+final tipoCambioProvider = Provider<ServicioTipoCambio>(
+    (ref) => ServicioTipoCambio(ref.watch(daoProvider)));
 
 final repositorioProvider = Provider<Repositorio>(
   (ref) => Repositorio(ref.watch(daoProvider), ref.watch(tipoCambioProvider)),
@@ -130,7 +129,8 @@ class EscalaNotifier extends Notifier<double> {
   }
 }
 
-final temaProvider = NotifierProvider<TemaNotifier, ThemeMode>(TemaNotifier.new);
+final temaProvider =
+    NotifierProvider<TemaNotifier, ThemeMode>(TemaNotifier.new);
 
 class TemaNotifier extends Notifier<ThemeMode> {
   static const _clave = 'tema';
@@ -194,8 +194,7 @@ final sesionProvider =
 
 class SesionNotifier extends AsyncNotifier<bool> {
   @override
-  Future<bool> build() async =>
-      ref.watch(autenticacionProvider).reconectar();
+  Future<bool> build() async => ref.watch(autenticacionProvider).reconectar();
 
   Future<void> entrar() async {
     state = const AsyncValue.loading();
@@ -246,6 +245,18 @@ final inicioProvider = FutureProvider<DatosInicio>((ref) {
       .inicio(ref.watch(periodoProvider), ref.watch(monedaProvider));
 });
 
+final planProvider = FutureProvider<DatosPlan>((ref) {
+  ref.watch(revisionProvider);
+  return ref
+      .watch(repositorioProvider)
+      .plan(ref.watch(periodoProvider), ref.watch(monedaProvider));
+});
+
+final historialProvider = FutureProvider<DatosHistorial>((ref) {
+  ref.watch(revisionProvider);
+  return ref.watch(repositorioProvider).historial(ref.watch(monedaProvider));
+});
+
 final cuentasProvider = FutureProvider<List<Cuenta>>((ref) {
   ref.watch(revisionProvider);
   return ref.watch(daoProvider).cuentas();
@@ -286,55 +297,11 @@ final plantillasProvider = FutureProvider<List<PlantillaIngreso>>((ref) {
   return ref.watch(daoProvider).plantillas();
 });
 
-final presupuestoProvider =
-    FutureProvider<List<AvancePresupuesto>>((ref) {
+final suscripcionesProvider = FutureProvider<List<Suscripcion>>((ref) {
   ref.watch(revisionProvider);
   return ref
       .watch(repositorioProvider)
-      .avancesPresupuesto(
-        ref.watch(periodoProvider),
-        ref.watch(monedaProvider),
-      );
-});
-
-/// Las categorias en las que gastaste sin haberles puesto limite.
-///
-/// Estos tres vivian creados dentro del build de su pantalla. Un
-/// FutureProvider construido ahi nace de nuevo en cada reconstruccion, asi
-/// que nunca terminaba de cargar: la pantalla se quedaba con la ruedita
-/// girando para siempre.
-final gastoSinPresupuestoProvider =
-    FutureProvider<List<CorteCategoria>>((ref) {
-  ref.watch(revisionProvider);
-  return ref.watch(repositorioProvider).gastoSinPresupuesto(
-        ref.watch(periodoProvider),
-        ref.watch(monedaProvider),
-      );
-});
-
-final distribucionIngresosProvider =
-    FutureProvider<DistribucionIngreso>((ref) {
-  ref.watch(revisionProvider);
-  return ref.watch(repositorioProvider).distribucionIngresos(
-        ref.watch(periodoProvider),
-        ref.watch(monedaProvider),
-      );
-});
-
-final ingresosDelMesProvider = FutureProvider<List<Movimiento>>((ref) {
-  ref.watch(revisionProvider);
-  return ref.watch(daoProvider).movimientos(
-        FiltroMovimientos(
-          periodo: ref.watch(periodoProvider),
-          moneda: ref.watch(monedaProvider),
-          tipo: TipoMovimiento.ingreso,
-        ),
-      );
-});
-
-final suscripcionesProvider = FutureProvider<List<Suscripcion>>((ref) {
-  ref.watch(revisionProvider);
-  return ref.watch(repositorioProvider).suscripciones(ref.watch(monedaProvider));
+      .suscripciones(ref.watch(monedaProvider));
 });
 
 final metasProvider = FutureProvider<List<AvanceMeta>>((ref) {
@@ -368,8 +335,7 @@ class FiltroNotifier extends Notifier<FiltroMovimientos> {
 
   void actualizar(FiltroMovimientos f) => state = f;
 
-  void limpiar() =>
-      state = FiltroMovimientos(
+  void limpiar() => state = FiltroMovimientos(
         periodo: ref.read(periodoProvider),
         moneda: ref.read(monedaProvider),
       );

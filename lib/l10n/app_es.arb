@@ -1,6 +1,5 @@
 {
   "@@locale": "es",
-
   "navInicio": "Inicio",
   "navActividad": "Actividad",
   "navPlan": "Plan",
@@ -16,7 +15,6 @@
   "miDineroCuentas": "Cuentas",
   "miDineroTarjetas": "Tarjetas",
   "miDineroInversiones": "Inversiones",
-
   "abrirMenu": "Abrir el menú",
   "volver": "Volver",
   "cerrar": "Cerrar",
@@ -28,49 +26,125 @@
   "syncLeer": "Volver a leer tu correo",
   "syncConectar": "Conecta tu Gmail",
   "syncNuevos": "{n, plural, =1{1 movimiento nuevo} other{{n} movimientos nuevos}}",
-  "@syncNuevos": {"placeholders": {"n": {"type": "int"}}},
+  "@syncNuevos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "syncNada": "Todo al día. Nada nuevo que registrar.",
   "syncDetalle": "Detalle",
   "syncUltima": "Última sincronización",
   "registrarMovimiento": "Registrar un movimiento",
   "idioma": "Idioma",
   "tema": "Tema",
-
   "saludoManana": "Buenos días",
   "saludoTarde": "Buenas tardes",
   "saludoNoche": "Buenas noches",
   "saludoConNombre": "{saludo}, {nombre}",
-  "@saludoConNombre": {"placeholders": {"saludo": {"type": "String"}, "nombre": {"type": "String"}}},
+  "@saludoConNombre": {
+    "placeholders": {
+      "saludo": {
+        "type": "String"
+      },
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
   "saludoSubActual": "{fecha} · así va tu mes",
-  "@saludoSubActual": {"placeholders": {"fecha": {"type": "String"}}},
+  "@saludoSubActual": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
   "saludoSubPasado": "Así cerró {mes}",
-  "@saludoSubPasado": {"placeholders": {"mes": {"type": "String"}}},
-
+  "@saludoSubPasado": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
   "libreKicker": "Libre para ti",
   "libreKickerExcedido": "Libre para ti · excedido",
   "librePorDia": "{monto} al día",
-  "@librePorDia": {"placeholders": {"monto": {"type": "String"}}},
+  "@librePorDia": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "libreHoyYMas": " · hoy y {n, plural, =1{1 día más} other{{n} días más}}",
-  "@libreHoyYMas": {"placeholders": {"n": {"type": "int"}}},
+  "@libreHoyYMas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "libreUltimoDia": " · hoy es el último día del mes",
   "deficitBase": "Lo esencial va {monto} por encima de lo planificado en Base.",
-  "@deficitBase": {"placeholders": {"monto": {"type": "String"}}},
+  "@deficitBase": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "deficitImpulso": "Aportaste {monto} más de lo planificado en Impulso.",
-  "@deficitImpulso": {"placeholders": {"monto": {"type": "String"}}},
+  "@deficitImpulso": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "deficitDisfrute": "Gastaste {monto} más de lo planificado en Disfrute.",
-  "@deficitDisfrute": {"placeholders": {"monto": {"type": "String"}}},
+  "@deficitDisfrute": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "deDondeSale": "¿De dónde sale?",
   "segReservado": "Reservado",
   "segGastadoDisfrute": "Gastado en Disfrute",
   "segLibre": "Libre",
   "notaReservado": "Reservado = Base {base} + Impulso {imp}.",
-  "@notaReservado": {"placeholders": {"base": {"type": "String"}, "imp": {"type": "String"}}},
+  "@notaReservado": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "imp": {
+        "type": "String"
+      }
+    }
+  },
   "notaSoloPlan": "Sale de tu plan: lo que planificaste para Base e Impulso queda reservado y lo que gastaste en Disfrute ya salió. Tus saldos todavía no entran en esta cifra.",
   "extraIngreso": "Entró {monto} más de lo planificado. Súbelo en tu plan si quieres sumarlo a Libre para ti.",
-  "@extraIngreso": {"placeholders": {"monto": {"type": "String"}}},
+  "@extraIngreso": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "enBancosHoy": "En bancos hoy",
   "enBancosRegistro": "Tu último registro · {fecha}",
-  "@enBancosRegistro": {"placeholders": {"fecha": {"type": "String"}}},
+  "@enBancosRegistro": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
   "enBancosSin": "Aún no registras tus saldos",
   "enBancosNota": "Es lo que anotaste en Mi dinero, no una consulta a tu banco.",
   "sinDatosTitulo": "Aún no podemos calcularlo",
@@ -78,14 +152,31 @@
   "fijarIngreso": "Fijar mi ingreso",
   "registrarGasto": "Registrar un gasto",
   "pasadoKicker": "Cierre de {mes}",
-  "@pasadoKicker": {"placeholders": {"mes": {"type": "String"}}},
+  "@pasadoKicker": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
   "pasadoDetalle": "Entró {ing} · gastaste {gas} · aportaste {apo}",
-  "@pasadoDetalle": {"placeholders": {"ing": {"type": "String"}, "gas": {"type": "String"}, "apo": {"type": "String"}}},
+  "@pasadoDetalle": {
+    "placeholders": {
+      "ing": {
+        "type": "String"
+      },
+      "gas": {
+        "type": "String"
+      },
+      "apo": {
+        "type": "String"
+      }
+    }
+  },
   "pasadoQuedo": "Te quedó",
   "pasadoFalto": "Te faltó",
   "ojoMostrar": "Mostrar montos",
   "ojoOcultar": "Ocultar montos",
-
   "tuEquilibrio": "Tu equilibrio",
   "distribucionPlanificada": "Distribución planificada",
   "pilarBase": "Base",
@@ -97,71 +188,569 @@
   "verboGastado": "gastado",
   "verboAportado": "aportado",
   "verPilarEnPlan": "Ver {pilar} en Plan",
-  "@verPilarEnPlan": {"placeholders": {"pilar": {"type": "String"}}},
-
+  "@verPilarEnPlan": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
   "necesitaAtencion": "Necesita tu atención",
   "verMas": "{n, plural, =1{Ver 1 más} other{Ver {n} más}}",
-  "@verMas": {"placeholders": {"n": {"type": "int"}}},
+  "@verMas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "verMenos": "Ver menos",
   "todoEnOrden": "Todo en orden",
   "nadaPendiente": "No tienes nada pendiente por ahora.",
   "cuandoHoy": "hoy",
   "cuandoManana": "mañana",
   "cuandoEnDias": "en {n} días",
-  "@cuandoEnDias": {"placeholders": {"n": {"type": "int"}}},
+  "@cuandoEnDias": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "chipHoy": "Hoy",
   "chipDias": "{n} d",
-  "@chipDias": {"placeholders": {"n": {"type": "int"}}},
+  "@chipDias": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alTarjetaTitulo": "Vence el pago de {tarjeta}",
-  "@alTarjetaTitulo": {"placeholders": {"tarjeta": {"type": "String"}}},
+  "@alTarjetaTitulo": {
+    "placeholders": {
+      "tarjeta": {
+        "type": "String"
+      }
+    }
+  },
   "alTarjetaTexto": "Vence {cuando} · consumo del mes {monto}",
-  "@alTarjetaTexto": {"placeholders": {"cuando": {"type": "String"}, "monto": {"type": "String"}}},
+  "@alTarjetaTexto": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      },
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "alExcedidoUno": "Excedido en {cat}",
-  "@alExcedidoUno": {"placeholders": {"cat": {"type": "String"}}},
+  "@alExcedidoUno": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
   "alExcedidoVarios": "{n} presupuestos excedidos",
-  "@alExcedidoVarios": {"placeholders": {"n": {"type": "int"}}},
+  "@alExcedidoVarios": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alExcedidoTexto": "{monto} por encima de tu límite",
-  "@alExcedidoTexto": {"placeholders": {"monto": {"type": "String"}}},
+  "@alExcedidoTexto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "alExcedidoTextoVarios": "{monto} por encima · {cats}",
-  "@alExcedidoTextoVarios": {"placeholders": {"monto": {"type": "String"}, "cats": {"type": "String"}}},
+  "@alExcedidoTextoVarios": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "cats": {
+        "type": "String"
+      }
+    }
+  },
   "chipExcedido": "Excedido",
   "alRevisar": "{n, plural, =1{1 movimiento por revisar} other{{n} movimientos por revisar}}",
-  "@alRevisar": {"placeholders": {"n": {"type": "int"}}},
+  "@alRevisar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alRevisarTexto": "Llegaron del correo · confirma su categoría",
   "chipRevisar": "Revisar",
   "alSuscripcion": "{comercio} se cobra {cuando}",
-  "@alSuscripcion": {"placeholders": {"comercio": {"type": "String"}, "cuando": {"type": "String"}}},
+  "@alSuscripcion": {
+    "placeholders": {
+      "comercio": {
+        "type": "String"
+      },
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
   "alSuscripcionTexto": "Suscripción · {monto}",
-  "@alSuscripcionTexto": {"placeholders": {"monto": {"type": "String"}}},
+  "@alSuscripcionTexto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "alImpulso": "Pendiente de aportar: {monto} en Impulso",
-  "@alImpulso": {"placeholders": {"monto": {"type": "String"}}},
+  "@alImpulso": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "alImpulsoTexto": "Lo que planificaste para metas e inversiones",
-
   "tuProximoSalto": "Tu próximo salto",
   "metaDeObjetivo": "{ahorrado} de {objetivo}",
-  "@metaDeObjetivo": {"placeholders": {"ahorrado": {"type": "String"}, "objetivo": {"type": "String"}}},
+  "@metaDeObjetivo": {
+    "placeholders": {
+      "ahorrado": {
+        "type": "String"
+      },
+      "objetivo": {
+        "type": "String"
+      }
+    }
+  },
   "metaFalta": "Faltan {monto}",
-  "@metaFalta": {"placeholders": {"monto": {"type": "String"}}},
+  "@metaFalta": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "metaCumplida": "¡Lo lograste!",
   "metaSinMetaTitulo": "Ponle nombre a tu próximo salto",
   "metaSinMetaTexto": "Crea una meta y aparta para ella cada mes.",
-
   "exploraTuMes": "Explora tu mes",
   "exploraActividad": "Tus movimientos del mes",
   "exploraActividadSub": "Búscalos, fíltralos y corrígelos",
   "exploraPlan": "Tu plan del mes",
   "exploraPlanSub": "Presupuesto por categoría",
-
   "eqAjustarTitulo": "Ajustar tu equilibrio",
   "eqAjustarTexto": "Reparte tu ingreso del mes entre lo esencial, lo que disfrutas y lo que te impulsa.",
   "eqIngresoPlanificado": "Ingreso planificado",
   "eqIngresoAyuda": "Cuánto esperas que entre cada mes en este libro.",
   "eqSugerenciaIngreso": "El mes pasado entraron {monto}",
-  "@eqSugerenciaIngreso": {"placeholders": {"monto": {"type": "String"}}},
+  "@eqSugerenciaIngreso": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
   "eqSugerido": "Usar 50 · 30 · 20",
   "eqSuma": "Suma {pct}%: tiene que sumar 100%.",
-  "@eqSuma": {"placeholders": {"pct": {"type": "int"}}},
+  "@eqSuma": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "eqGuardado": "Tu equilibrio quedó guardado.",
   "eqDelIngreso": "{monto} al mes",
-  "@eqDelIngreso": {"placeholders": {"monto": {"type": "String"}}}
+  "@eqDelIngreso": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "noSePudoCargar": "No se pudo cargar",
+  "planEsteMes": "Este mes",
+  "planHistorial": "Historial",
+  "planPresupuestoDisponible": "Presupuesto disponible",
+  "planPresupuestoExcedido": "Presupuesto excedido",
+  "planGastoTotal": "Gasto total del mes",
+  "planGastado": "Gastado",
+  "planAsignadoEn": "Asignado en {n, plural, =1{1 categoría} other{{n} categorías}}",
+  "@planAsignadoEn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planAvanceMes": "{pct}% del mes · {n, plural, =0{último día de {mes}} =1{1 día de {mes} por delante} other{{n} días de {mes} por delante}}",
+  "@planAvanceMes": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "planExcedidas": "{n, plural, =1{1 categoría excedida} other{{n} categorías excedidas}}",
+  "@planExcedidas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planCerrado": "Mes cerrado.",
+  "planCerradoConLimites": "Mes cerrado · asignaste {monto}.",
+  "@planCerradoConLimites": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planSinLimites": "Aún no pones límites. Ponlos en «Gastos por categoría» y aquí verás cuánto te queda.",
+  "planSinClasificar": "{n, plural, =1{1 movimiento sin clasificar} other{{n} movimientos sin clasificar}}",
+  "@planSinClasificar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planSinClasificarTexto": "Cuentan en Base hasta que les pongas categoría",
+  "planActivas": "{n, plural, =1{1 activa} other{{n} activas}}",
+  "@planActivas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planProximoCobro": "Próximo cobro: {nombre} · {cuando}",
+  "@planProximoCobro": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
+  "planAlMes": "al mes",
+  "planAjustar": "Ajustar",
+  "planIngresoPlanificado": "Ingreso planificado {monto}",
+  "@planIngresoPlanificado": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planSinAsignar": "{monto} sin asignar",
+  "@planSinAsignar": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planAsignadoDeMas": "{monto} asignado de más",
+  "@planAsignadoDeMas": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planSinIngreso": "Fija tu ingreso del mes y lo repartimos entre Base, Disfrute e Impulso.",
+  "planLeyendaPlanificado": "Planificado",
+  "planLeyendaUsado": "Gastado o aportado",
+  "planPendienteAportar": "Pendiente de aportar: {monto}",
+  "@planPendienteAportar": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planCumpliste": "Cumpliste tu Impulso",
+  "planDisponibles": "{monto} disponibles",
+  "@planDisponibles": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planExcedidoPor": "Excedido por {monto}",
+  "@planExcedidoPor": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planRitmoAlto": "Ritmo de gasto superior al previsto",
+  "planPlanificado": "Planificado",
+  "planPctIngreso": "{pct}% de tu ingreso",
+  "@planPctIngreso": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "planRegistradoMes": "Registrado este mes",
+  "planComprometido": "Comprometido",
+  "planComprometidoSubs": "Suscripciones aún por cobrar",
+  "planNadaConFecha": "Nada con fecha este mes",
+  "planDisponible": "Disponible",
+  "planSinTocarComprometido": "Sin tocar lo comprometido",
+  "planExcedido": "Excedido",
+  "planContandoComprometido": "Contando lo comprometido",
+  "planQueCuentaAqui": "Qué cuenta aquí",
+  "planTodoA": "Todo a {pilar}",
+  "@planTodoA": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "planMovidaCategoria": "Todo {cat} ahora cuenta en {pilar}.",
+  "@planMovidaCategoria": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "planMovidaSub": "{sub} ahora cuenta en {pilar}.",
+  "@planMovidaSub": {
+    "placeholders": {
+      "sub": {
+        "type": "String"
+      },
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "planMovimientos": "Movimientos",
+  "planVerMovimientos": "Ver los {n} movimientos",
+  "@planVerMovimientos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planAportado": "Aportado",
+  "planAportesDelMes": "Aportes de este mes",
+  "planPendienteAportarCorto": "Pendiente de aportar",
+  "planParaLlegar": "Para llegar a tu plan",
+  "planAportesNoSonGasto": "Tus aportes no son gasto: salen de una cuenta y quedan guardados en tus metas o tu portafolio.",
+  "planADondeVa": "A dónde va tu Impulso",
+  "planEsteMesMonto": "{monto} este mes",
+  "@planEsteMesMonto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planAcumulado": "Acumulado {ahorrado} de {objetivo}",
+  "@planAcumulado": {
+    "placeholders": {
+      "ahorrado": {
+        "type": "String"
+      },
+      "objetivo": {
+        "type": "String"
+      }
+    }
+  },
+  "planAportesPortafolio": "Aportes a tu portafolio",
+  "planVerMetas": "Ver mis metas",
+  "planGastosPorCategoria": "Gastos por categoría",
+  "planEsteMesTotal": "{monto} este mes",
+  "@planEsteMesTotal": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planEditar": "Editar",
+  "planDejarEditar": "Dejar de editar",
+  "planColCategoria": "Categoría",
+  "planColGastado": "Gastado",
+  "planColAsignado": "Asignado",
+  "planVerCategorias": "Ver las {n} categorías",
+  "@planVerCategorias": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planSinLimitesTexto": "Ponle un límite a una categoría para ver cuánto te queda. Las que no tienen límite igual cuentan en tu equilibrio.",
+  "planSinLimite": "Sin límite",
+  "planSinLimiteTexto": "No consumen tu presupuesto",
+  "planMasLimite": "+ Límite",
+  "planLimiteDe": "Límite de {cat}",
+  "@planLimiteDe": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "planQuitarLimite": "Quitar límite",
+  "planMenos": "Bajar {monto}",
+  "@planMenos": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planMas": "Subir {monto}",
+  "@planMas": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "planCopiarLimites": "Copiar límites de {mes}",
+  "@planCopiarLimites": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "planNadaQueCopiar": "No había límites nuevos que copiar.",
+  "planCopiadas": "{n, plural, =1{Se copió 1 límite.} other{Se copiaron {n} límites.}}",
+  "@planCopiadas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planTuHistoria": "Tu historia",
+  "planTuHistoriaTexto": "Gastas {monto} al mes en promedio",
+  "@planTuHistoriaTexto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "histChip": "Análisis histórico",
+  "histChipTexto": "Meses cerrados. No cambia tu plan de este mes.",
+  "hist12Meses": "12 meses",
+  "histPorAnio": "Por año",
+  "histVacio": "Aún no hay meses cerrados en este libro. Cuando termine tu primer mes con movimientos, aquí verás lo que entró contra lo que salió.",
+  "histDoceMeses": "Doce meses",
+  "histDoceMesesTextoPen": "Lo que entró contra lo que salió, mes a mes, en soles.",
+  "histDoceMesesTextoUsd": "Lo que entró contra lo que salió, mes a mes, en dólares.",
+  "histEntro": "Entró",
+  "histSalio": "Salió",
+  "histEntroAlMes": "Entró al mes",
+  "histSalioAlMes": "Salió al mes",
+  "histPromedio": "{n, plural, =1{promedio de 1 mes cerrado} other{promedio de {n} meses cerrados}}",
+  "@histPromedio": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "histGuardaste": "Guardaste al mes",
+  "histTeFalto": "Te faltó al mes",
+  "histDeLoQueEntro": "{pct}% de lo que entró",
+  "@histDeLoQueEntro": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "histMejorMes": "Tu mejor mes",
+  "histMasAjustado": "El más ajustado",
+  "histAtipicos": "Los meses que se salen de la curva",
+  "histAtipicosTexto": "No son un error de registro: el régimen peruano paga catorce sueldos al año.",
+  "histEntroMas": "entró más",
+  "histIngresos": "Ingresos",
+  "histYTambien": "{a} y {b}",
+  "@histYTambien": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "histAnioCompleto": "año completo",
+  "histMesesCorridos": "{n, plural, =1{1 mes corrido} other{{n} meses corridos}}",
+  "@histMesesCorridos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "histGuardado": "{pct}% guardado",
+  "@histGuardado": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "histQuedo": "Quedó",
+  "histPrimerAnio": "primer año registrado",
+  "histPuntos": "{pts} puntos vs. el anterior",
+  "@histPuntos": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "histNotaParcial": "{anio} va con {n, plural, =1{1 mes corrido} other{{n} meses corridos}}, así que su total no se compara de frente con los años cerrados; la tasa de ahorro sí.",
+  "@histNotaParcial": {
+    "placeholders": {
+      "anio": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

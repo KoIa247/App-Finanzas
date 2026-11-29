@@ -828,6 +828,648 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'{monto} al mes'**
   String eqDelIngreso(String monto);
+
+  /// No description provided for @noSePudoCargar.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar'**
+  String get noSePudoCargar;
+
+  /// No description provided for @planEsteMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes'**
+  String get planEsteMes;
+
+  /// No description provided for @planHistorial.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get planHistorial;
+
+  /// No description provided for @planPresupuestoDisponible.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto disponible'**
+  String get planPresupuestoDisponible;
+
+  /// No description provided for @planPresupuestoExcedido.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto excedido'**
+  String get planPresupuestoExcedido;
+
+  /// No description provided for @planGastoTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto total del mes'**
+  String get planGastoTotal;
+
+  /// No description provided for @planGastado.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado'**
+  String get planGastado;
+
+  /// No description provided for @planAsignadoEn.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignado en {n, plural, =1{1 categoría} other{{n} categorías}}'**
+  String planAsignadoEn(int n);
+
+  /// No description provided for @planAvanceMes.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}% del mes · {n, plural, =0{último día de {mes}} =1{1 día de {mes} por delante} other{{n} días de {mes} por delante}}'**
+  String planAvanceMes(int pct, int n, String mes);
+
+  /// No description provided for @planExcedidas.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 categoría excedida} other{{n} categorías excedidas}}'**
+  String planExcedidas(int n);
+
+  /// No description provided for @planCerrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes cerrado.'**
+  String get planCerrado;
+
+  /// No description provided for @planCerradoConLimites.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes cerrado · asignaste {monto}.'**
+  String planCerradoConLimites(String monto);
+
+  /// No description provided for @planSinLimites.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no pones límites. Ponlos en «Gastos por categoría» y aquí verás cuánto te queda.'**
+  String get planSinLimites;
+
+  /// No description provided for @planSinClasificar.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 movimiento sin clasificar} other{{n} movimientos sin clasificar}}'**
+  String planSinClasificar(int n);
+
+  /// No description provided for @planSinClasificarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentan en Base hasta que les pongas categoría'**
+  String get planSinClasificarTexto;
+
+  /// No description provided for @planActivas.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 activa} other{{n} activas}}'**
+  String planActivas(int n);
+
+  /// No description provided for @planProximoCobro.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo cobro: {nombre} · {cuando}'**
+  String planProximoCobro(String nombre, String cuando);
+
+  /// No description provided for @planAlMes.
+  ///
+  /// In es, this message translates to:
+  /// **'al mes'**
+  String get planAlMes;
+
+  /// No description provided for @planAjustar.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustar'**
+  String get planAjustar;
+
+  /// No description provided for @planIngresoPlanificado.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso planificado {monto}'**
+  String planIngresoPlanificado(String monto);
+
+  /// No description provided for @planSinAsignar.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} sin asignar'**
+  String planSinAsignar(String monto);
+
+  /// No description provided for @planAsignadoDeMas.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} asignado de más'**
+  String planAsignadoDeMas(String monto);
+
+  /// No description provided for @planSinIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Fija tu ingreso del mes y lo repartimos entre Base, Disfrute e Impulso.'**
+  String get planSinIngreso;
+
+  /// No description provided for @planLeyendaPlanificado.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificado'**
+  String get planLeyendaPlanificado;
+
+  /// No description provided for @planLeyendaUsado.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado o aportado'**
+  String get planLeyendaUsado;
+
+  /// No description provided for @planPendienteAportar.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente de aportar: {monto}'**
+  String planPendienteAportar(String monto);
+
+  /// No description provided for @planCumpliste.
+  ///
+  /// In es, this message translates to:
+  /// **'Cumpliste tu Impulso'**
+  String get planCumpliste;
+
+  /// No description provided for @planDisponibles.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} disponibles'**
+  String planDisponibles(String monto);
+
+  /// No description provided for @planExcedidoPor.
+  ///
+  /// In es, this message translates to:
+  /// **'Excedido por {monto}'**
+  String planExcedidoPor(String monto);
+
+  /// No description provided for @planRitmoAlto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ritmo de gasto superior al previsto'**
+  String get planRitmoAlto;
+
+  /// No description provided for @planPlanificado.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificado'**
+  String get planPlanificado;
+
+  /// No description provided for @planPctIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}% de tu ingreso'**
+  String planPctIngreso(int pct);
+
+  /// No description provided for @planRegistradoMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado este mes'**
+  String get planRegistradoMes;
+
+  /// No description provided for @planComprometido.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprometido'**
+  String get planComprometido;
+
+  /// No description provided for @planComprometidoSubs.
+  ///
+  /// In es, this message translates to:
+  /// **'Suscripciones aún por cobrar'**
+  String get planComprometidoSubs;
+
+  /// No description provided for @planNadaConFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada con fecha este mes'**
+  String get planNadaConFecha;
+
+  /// No description provided for @planDisponible.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible'**
+  String get planDisponible;
+
+  /// No description provided for @planSinTocarComprometido.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin tocar lo comprometido'**
+  String get planSinTocarComprometido;
+
+  /// No description provided for @planExcedido.
+  ///
+  /// In es, this message translates to:
+  /// **'Excedido'**
+  String get planExcedido;
+
+  /// No description provided for @planContandoComprometido.
+  ///
+  /// In es, this message translates to:
+  /// **'Contando lo comprometido'**
+  String get planContandoComprometido;
+
+  /// No description provided for @planQueCuentaAqui.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué cuenta aquí'**
+  String get planQueCuentaAqui;
+
+  /// No description provided for @planTodoA.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo a {pilar}'**
+  String planTodoA(String pilar);
+
+  /// No description provided for @planMovidaCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo {cat} ahora cuenta en {pilar}.'**
+  String planMovidaCategoria(String cat, String pilar);
+
+  /// No description provided for @planMovidaSub.
+  ///
+  /// In es, this message translates to:
+  /// **'{sub} ahora cuenta en {pilar}.'**
+  String planMovidaSub(String sub, String pilar);
+
+  /// No description provided for @planMovimientos.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos'**
+  String get planMovimientos;
+
+  /// No description provided for @planVerMovimientos.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver los {n} movimientos'**
+  String planVerMovimientos(int n);
+
+  /// No description provided for @planAportado.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportado'**
+  String get planAportado;
+
+  /// No description provided for @planAportesDelMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportes de este mes'**
+  String get planAportesDelMes;
+
+  /// No description provided for @planPendienteAportarCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente de aportar'**
+  String get planPendienteAportarCorto;
+
+  /// No description provided for @planParaLlegar.
+  ///
+  /// In es, this message translates to:
+  /// **'Para llegar a tu plan'**
+  String get planParaLlegar;
+
+  /// No description provided for @planAportesNoSonGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus aportes no son gasto: salen de una cuenta y quedan guardados en tus metas o tu portafolio.'**
+  String get planAportesNoSonGasto;
+
+  /// No description provided for @planADondeVa.
+  ///
+  /// In es, this message translates to:
+  /// **'A dónde va tu Impulso'**
+  String get planADondeVa;
+
+  /// No description provided for @planEsteMesMonto.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} este mes'**
+  String planEsteMesMonto(String monto);
+
+  /// No description provided for @planAcumulado.
+  ///
+  /// In es, this message translates to:
+  /// **'Acumulado {ahorrado} de {objetivo}'**
+  String planAcumulado(String ahorrado, String objetivo);
+
+  /// No description provided for @planAportesPortafolio.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportes a tu portafolio'**
+  String get planAportesPortafolio;
+
+  /// No description provided for @planVerMetas.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver mis metas'**
+  String get planVerMetas;
+
+  /// No description provided for @planGastosPorCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos por categoría'**
+  String get planGastosPorCategoria;
+
+  /// No description provided for @planEsteMesTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} este mes'**
+  String planEsteMesTotal(String monto);
+
+  /// No description provided for @planEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get planEditar;
+
+  /// No description provided for @planDejarEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejar de editar'**
+  String get planDejarEditar;
+
+  /// No description provided for @planColCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get planColCategoria;
+
+  /// No description provided for @planColGastado.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado'**
+  String get planColGastado;
+
+  /// No description provided for @planColAsignado.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignado'**
+  String get planColAsignado;
+
+  /// No description provided for @planVerCategorias.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver las {n} categorías'**
+  String planVerCategorias(int n);
+
+  /// No description provided for @planSinLimitesTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle un límite a una categoría para ver cuánto te queda. Las que no tienen límite igual cuentan en tu equilibrio.'**
+  String get planSinLimitesTexto;
+
+  /// No description provided for @planSinLimite.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin límite'**
+  String get planSinLimite;
+
+  /// No description provided for @planSinLimiteTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'No consumen tu presupuesto'**
+  String get planSinLimiteTexto;
+
+  /// No description provided for @planMasLimite.
+  ///
+  /// In es, this message translates to:
+  /// **'+ Límite'**
+  String get planMasLimite;
+
+  /// No description provided for @planLimiteDe.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de {cat}'**
+  String planLimiteDe(String cat);
+
+  /// No description provided for @planQuitarLimite.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar límite'**
+  String get planQuitarLimite;
+
+  /// No description provided for @planMenos.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajar {monto}'**
+  String planMenos(String monto);
+
+  /// No description provided for @planMas.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir {monto}'**
+  String planMas(String monto);
+
+  /// No description provided for @planCopiarLimites.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar límites de {mes}'**
+  String planCopiarLimites(String mes);
+
+  /// No description provided for @planNadaQueCopiar.
+  ///
+  /// In es, this message translates to:
+  /// **'No había límites nuevos que copiar.'**
+  String get planNadaQueCopiar;
+
+  /// No description provided for @planCopiadas.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Se copió 1 límite.} other{Se copiaron {n} límites.}}'**
+  String planCopiadas(int n);
+
+  /// No description provided for @planTuHistoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu historia'**
+  String get planTuHistoria;
+
+  /// No description provided for @planTuHistoriaTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastas {monto} al mes en promedio'**
+  String planTuHistoriaTexto(String monto);
+
+  /// No description provided for @histChip.
+  ///
+  /// In es, this message translates to:
+  /// **'Análisis histórico'**
+  String get histChip;
+
+  /// No description provided for @histChipTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Meses cerrados. No cambia tu plan de este mes.'**
+  String get histChipTexto;
+
+  /// No description provided for @hist12Meses.
+  ///
+  /// In es, this message translates to:
+  /// **'12 meses'**
+  String get hist12Meses;
+
+  /// No description provided for @histPorAnio.
+  ///
+  /// In es, this message translates to:
+  /// **'Por año'**
+  String get histPorAnio;
+
+  /// No description provided for @histVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay meses cerrados en este libro. Cuando termine tu primer mes con movimientos, aquí verás lo que entró contra lo que salió.'**
+  String get histVacio;
+
+  /// No description provided for @histDoceMeses.
+  ///
+  /// In es, this message translates to:
+  /// **'Doce meses'**
+  String get histDoceMeses;
+
+  /// No description provided for @histDoceMesesTextoPen.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que entró contra lo que salió, mes a mes, en soles.'**
+  String get histDoceMesesTextoPen;
+
+  /// No description provided for @histDoceMesesTextoUsd.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que entró contra lo que salió, mes a mes, en dólares.'**
+  String get histDoceMesesTextoUsd;
+
+  /// No description provided for @histEntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Entró'**
+  String get histEntro;
+
+  /// No description provided for @histSalio.
+  ///
+  /// In es, this message translates to:
+  /// **'Salió'**
+  String get histSalio;
+
+  /// No description provided for @histEntroAlMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Entró al mes'**
+  String get histEntroAlMes;
+
+  /// No description provided for @histSalioAlMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Salió al mes'**
+  String get histSalioAlMes;
+
+  /// No description provided for @histPromedio.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{promedio de 1 mes cerrado} other{promedio de {n} meses cerrados}}'**
+  String histPromedio(int n);
+
+  /// No description provided for @histGuardaste.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardaste al mes'**
+  String get histGuardaste;
+
+  /// No description provided for @histTeFalto.
+  ///
+  /// In es, this message translates to:
+  /// **'Te faltó al mes'**
+  String get histTeFalto;
+
+  /// No description provided for @histDeLoQueEntro.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}% de lo que entró'**
+  String histDeLoQueEntro(int pct);
+
+  /// No description provided for @histMejorMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu mejor mes'**
+  String get histMejorMes;
+
+  /// No description provided for @histMasAjustado.
+  ///
+  /// In es, this message translates to:
+  /// **'El más ajustado'**
+  String get histMasAjustado;
+
+  /// No description provided for @histAtipicos.
+  ///
+  /// In es, this message translates to:
+  /// **'Los meses que se salen de la curva'**
+  String get histAtipicos;
+
+  /// No description provided for @histAtipicosTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'No son un error de registro: el régimen peruano paga catorce sueldos al año.'**
+  String get histAtipicosTexto;
+
+  /// No description provided for @histEntroMas.
+  ///
+  /// In es, this message translates to:
+  /// **'entró más'**
+  String get histEntroMas;
+
+  /// No description provided for @histIngresos.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos'**
+  String get histIngresos;
+
+  /// No description provided for @histYTambien.
+  ///
+  /// In es, this message translates to:
+  /// **'{a} y {b}'**
+  String histYTambien(String a, String b);
+
+  /// No description provided for @histAnioCompleto.
+  ///
+  /// In es, this message translates to:
+  /// **'año completo'**
+  String get histAnioCompleto;
+
+  /// No description provided for @histMesesCorridos.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 mes corrido} other{{n} meses corridos}}'**
+  String histMesesCorridos(int n);
+
+  /// No description provided for @histGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}% guardado'**
+  String histGuardado(int pct);
+
+  /// No description provided for @histQuedo.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedó'**
+  String get histQuedo;
+
+  /// No description provided for @histPrimerAnio.
+  ///
+  /// In es, this message translates to:
+  /// **'primer año registrado'**
+  String get histPrimerAnio;
+
+  /// No description provided for @histPuntos.
+  ///
+  /// In es, this message translates to:
+  /// **'{pts} puntos vs. el anterior'**
+  String histPuntos(String pts);
+
+  /// No description provided for @histNotaParcial.
+  ///
+  /// In es, this message translates to:
+  /// **'{anio} va con {n, plural, =1{1 mes corrido} other{{n} meses corridos}}, así que su total no se compara de frente con los años cerrados; la tasa de ahorro sí.'**
+  String histNotaParcial(int anio, int n);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

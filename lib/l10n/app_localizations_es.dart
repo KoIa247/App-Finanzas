@@ -468,4 +468,459 @@ class L10nEs extends L10n {
   String eqDelIngreso(String monto) {
     return '$monto al mes';
   }
+
+  @override
+  String get noSePudoCargar => 'No se pudo cargar';
+
+  @override
+  String get planEsteMes => 'Este mes';
+
+  @override
+  String get planHistorial => 'Historial';
+
+  @override
+  String get planPresupuestoDisponible => 'Presupuesto disponible';
+
+  @override
+  String get planPresupuestoExcedido => 'Presupuesto excedido';
+
+  @override
+  String get planGastoTotal => 'Gasto total del mes';
+
+  @override
+  String get planGastado => 'Gastado';
+
+  @override
+  String planAsignadoEn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n categorías',
+      one: '1 categoría',
+    );
+    return 'Asignado en $_temp0';
+  }
+
+  @override
+  String planAvanceMes(int pct, int n, String mes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n días de $mes por delante',
+      one: '1 día de $mes por delante',
+      zero: 'último día de $mes',
+    );
+    return '$pct% del mes · $_temp0';
+  }
+
+  @override
+  String planExcedidas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n categorías excedidas',
+      one: '1 categoría excedida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planCerrado => 'Mes cerrado.';
+
+  @override
+  String planCerradoConLimites(String monto) {
+    return 'Mes cerrado · asignaste $monto.';
+  }
+
+  @override
+  String get planSinLimites =>
+      'Aún no pones límites. Ponlos en «Gastos por categoría» y aquí verás cuánto te queda.';
+
+  @override
+  String planSinClasificar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n movimientos sin clasificar',
+      one: '1 movimiento sin clasificar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSinClasificarTexto =>
+      'Cuentan en Base hasta que les pongas categoría';
+
+  @override
+  String planActivas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n activas',
+      one: '1 activa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planProximoCobro(String nombre, String cuando) {
+    return 'Próximo cobro: $nombre · $cuando';
+  }
+
+  @override
+  String get planAlMes => 'al mes';
+
+  @override
+  String get planAjustar => 'Ajustar';
+
+  @override
+  String planIngresoPlanificado(String monto) {
+    return 'Ingreso planificado $monto';
+  }
+
+  @override
+  String planSinAsignar(String monto) {
+    return '$monto sin asignar';
+  }
+
+  @override
+  String planAsignadoDeMas(String monto) {
+    return '$monto asignado de más';
+  }
+
+  @override
+  String get planSinIngreso =>
+      'Fija tu ingreso del mes y lo repartimos entre Base, Disfrute e Impulso.';
+
+  @override
+  String get planLeyendaPlanificado => 'Planificado';
+
+  @override
+  String get planLeyendaUsado => 'Gastado o aportado';
+
+  @override
+  String planPendienteAportar(String monto) {
+    return 'Pendiente de aportar: $monto';
+  }
+
+  @override
+  String get planCumpliste => 'Cumpliste tu Impulso';
+
+  @override
+  String planDisponibles(String monto) {
+    return '$monto disponibles';
+  }
+
+  @override
+  String planExcedidoPor(String monto) {
+    return 'Excedido por $monto';
+  }
+
+  @override
+  String get planRitmoAlto => 'Ritmo de gasto superior al previsto';
+
+  @override
+  String get planPlanificado => 'Planificado';
+
+  @override
+  String planPctIngreso(int pct) {
+    return '$pct% de tu ingreso';
+  }
+
+  @override
+  String get planRegistradoMes => 'Registrado este mes';
+
+  @override
+  String get planComprometido => 'Comprometido';
+
+  @override
+  String get planComprometidoSubs => 'Suscripciones aún por cobrar';
+
+  @override
+  String get planNadaConFecha => 'Nada con fecha este mes';
+
+  @override
+  String get planDisponible => 'Disponible';
+
+  @override
+  String get planSinTocarComprometido => 'Sin tocar lo comprometido';
+
+  @override
+  String get planExcedido => 'Excedido';
+
+  @override
+  String get planContandoComprometido => 'Contando lo comprometido';
+
+  @override
+  String get planQueCuentaAqui => 'Qué cuenta aquí';
+
+  @override
+  String planTodoA(String pilar) {
+    return 'Todo a $pilar';
+  }
+
+  @override
+  String planMovidaCategoria(String cat, String pilar) {
+    return 'Todo $cat ahora cuenta en $pilar.';
+  }
+
+  @override
+  String planMovidaSub(String sub, String pilar) {
+    return '$sub ahora cuenta en $pilar.';
+  }
+
+  @override
+  String get planMovimientos => 'Movimientos';
+
+  @override
+  String planVerMovimientos(int n) {
+    return 'Ver los $n movimientos';
+  }
+
+  @override
+  String get planAportado => 'Aportado';
+
+  @override
+  String get planAportesDelMes => 'Aportes de este mes';
+
+  @override
+  String get planPendienteAportarCorto => 'Pendiente de aportar';
+
+  @override
+  String get planParaLlegar => 'Para llegar a tu plan';
+
+  @override
+  String get planAportesNoSonGasto =>
+      'Tus aportes no son gasto: salen de una cuenta y quedan guardados en tus metas o tu portafolio.';
+
+  @override
+  String get planADondeVa => 'A dónde va tu Impulso';
+
+  @override
+  String planEsteMesMonto(String monto) {
+    return '$monto este mes';
+  }
+
+  @override
+  String planAcumulado(String ahorrado, String objetivo) {
+    return 'Acumulado $ahorrado de $objetivo';
+  }
+
+  @override
+  String get planAportesPortafolio => 'Aportes a tu portafolio';
+
+  @override
+  String get planVerMetas => 'Ver mis metas';
+
+  @override
+  String get planGastosPorCategoria => 'Gastos por categoría';
+
+  @override
+  String planEsteMesTotal(String monto) {
+    return '$monto este mes';
+  }
+
+  @override
+  String get planEditar => 'Editar';
+
+  @override
+  String get planDejarEditar => 'Dejar de editar';
+
+  @override
+  String get planColCategoria => 'Categoría';
+
+  @override
+  String get planColGastado => 'Gastado';
+
+  @override
+  String get planColAsignado => 'Asignado';
+
+  @override
+  String planVerCategorias(int n) {
+    return 'Ver las $n categorías';
+  }
+
+  @override
+  String get planSinLimitesTexto =>
+      'Ponle un límite a una categoría para ver cuánto te queda. Las que no tienen límite igual cuentan en tu equilibrio.';
+
+  @override
+  String get planSinLimite => 'Sin límite';
+
+  @override
+  String get planSinLimiteTexto => 'No consumen tu presupuesto';
+
+  @override
+  String get planMasLimite => '+ Límite';
+
+  @override
+  String planLimiteDe(String cat) {
+    return 'Límite de $cat';
+  }
+
+  @override
+  String get planQuitarLimite => 'Quitar límite';
+
+  @override
+  String planMenos(String monto) {
+    return 'Bajar $monto';
+  }
+
+  @override
+  String planMas(String monto) {
+    return 'Subir $monto';
+  }
+
+  @override
+  String planCopiarLimites(String mes) {
+    return 'Copiar límites de $mes';
+  }
+
+  @override
+  String get planNadaQueCopiar => 'No había límites nuevos que copiar.';
+
+  @override
+  String planCopiadas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Se copiaron $n límites.',
+      one: 'Se copió 1 límite.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planTuHistoria => 'Tu historia';
+
+  @override
+  String planTuHistoriaTexto(String monto) {
+    return 'Gastas $monto al mes en promedio';
+  }
+
+  @override
+  String get histChip => 'Análisis histórico';
+
+  @override
+  String get histChipTexto => 'Meses cerrados. No cambia tu plan de este mes.';
+
+  @override
+  String get hist12Meses => '12 meses';
+
+  @override
+  String get histPorAnio => 'Por año';
+
+  @override
+  String get histVacio =>
+      'Aún no hay meses cerrados en este libro. Cuando termine tu primer mes con movimientos, aquí verás lo que entró contra lo que salió.';
+
+  @override
+  String get histDoceMeses => 'Doce meses';
+
+  @override
+  String get histDoceMesesTextoPen =>
+      'Lo que entró contra lo que salió, mes a mes, en soles.';
+
+  @override
+  String get histDoceMesesTextoUsd =>
+      'Lo que entró contra lo que salió, mes a mes, en dólares.';
+
+  @override
+  String get histEntro => 'Entró';
+
+  @override
+  String get histSalio => 'Salió';
+
+  @override
+  String get histEntroAlMes => 'Entró al mes';
+
+  @override
+  String get histSalioAlMes => 'Salió al mes';
+
+  @override
+  String histPromedio(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'promedio de $n meses cerrados',
+      one: 'promedio de 1 mes cerrado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get histGuardaste => 'Guardaste al mes';
+
+  @override
+  String get histTeFalto => 'Te faltó al mes';
+
+  @override
+  String histDeLoQueEntro(int pct) {
+    return '$pct% de lo que entró';
+  }
+
+  @override
+  String get histMejorMes => 'Tu mejor mes';
+
+  @override
+  String get histMasAjustado => 'El más ajustado';
+
+  @override
+  String get histAtipicos => 'Los meses que se salen de la curva';
+
+  @override
+  String get histAtipicosTexto =>
+      'No son un error de registro: el régimen peruano paga catorce sueldos al año.';
+
+  @override
+  String get histEntroMas => 'entró más';
+
+  @override
+  String get histIngresos => 'Ingresos';
+
+  @override
+  String histYTambien(String a, String b) {
+    return '$a y $b';
+  }
+
+  @override
+  String get histAnioCompleto => 'año completo';
+
+  @override
+  String histMesesCorridos(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n meses corridos',
+      one: '1 mes corrido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String histGuardado(int pct) {
+    return '$pct% guardado';
+  }
+
+  @override
+  String get histQuedo => 'Quedó';
+
+  @override
+  String get histPrimerAnio => 'primer año registrado';
+
+  @override
+  String histPuntos(String pts) {
+    return '$pts puntos vs. el anterior';
+  }
+
+  @override
+  String histNotaParcial(int anio, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n meses corridos',
+      one: '1 mes corrido',
+    );
+    return '$anio va con $_temp0, así que su total no se compara de frente con los años cerrados; la tasa de ahorro sí.';
+  }
 }

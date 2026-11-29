@@ -112,7 +112,9 @@ class Dao {
     }
     if (f.cuentaId.isNotEmpty) {
       donde.add('(cuenta_id = ? OR cuenta_destino_id = ?)');
-      args..add(f.cuentaId)..add(f.cuentaId);
+      args
+        ..add(f.cuentaId)
+        ..add(f.cuentaId);
     }
     if (f.tipo != null) {
       donde.add('tipo = ?');
@@ -129,7 +131,11 @@ class Dao {
         '(comercio LIKE ? OR descripcion LIKE ? OR notas LIKE ? OR nro_operacion LIKE ?)',
       );
       final like = '%${f.texto.trim()}%';
-      args..add(like)..add(like)..add(like)..add(like);
+      args
+        ..add(like)
+        ..add(like)
+        ..add(like)
+        ..add(like);
     }
 
     final filas = await d.query(
@@ -144,8 +150,8 @@ class Dao {
 
   Future<Movimiento?> movimiento(String id) async {
     final d = await _db;
-    final filas =
-        await d.query('movimientos', where: 'id = ?', whereArgs: [id], limit: 1);
+    final filas = await d.query('movimientos',
+        where: 'id = ?', whereArgs: [id], limit: 1);
     return filas.isEmpty ? null : Movimiento.fromMap(filas.first);
   }
 
@@ -437,7 +443,8 @@ class Dao {
 
   /// Las metas de una moneda. Como el presupuesto, la moneda no es opcional:
   /// cada libro lleva las suyas.
-  Future<List<Meta>> metas(String moneda, {bool incluirInactivas = false}) async {
+  Future<List<Meta>> metas(String moneda,
+      {bool incluirInactivas = false}) async {
     final d = await _db;
     final donde = <String>['moneda = ?'];
     final args = <Object?>[moneda];
@@ -465,8 +472,7 @@ class Dao {
   /// ahorro que si ocurrio.
   Future<void> archivarMeta(String id) async {
     final d = await _db;
-    await d.update('metas', {'activa': 0},
-        where: 'id = ?', whereArgs: [id]);
+    await d.update('metas', {'activa': 0}, where: 'id = ?', whereArgs: [id]);
   }
 
   Future<void> aportarAMeta(AporteMeta a) async {
@@ -551,6 +557,36 @@ class Dao {
         if (l.monto <= 0) continue;
         await tx.insert('presupuesto', l.toMap());
       }
+    });
+  }
+
+  /// Fija el limite de una categoria en un mes. Cero lo quita.
+  ///
+  /// Reemplaza todas las lineas de esa categoria, tambien las que apuntaban a
+  /// una subcategoria: el plan del prototipo pone limites por categoria.
+  Future<void> guardarLimite(
+    String periodo,
+    String moneda,
+    String categoria,
+    double monto,
+  ) async {
+    final d = await _db;
+    await d.transaction((tx) async {
+      await tx.delete(
+        'presupuesto',
+        where: 'periodo = ? AND moneda = ? AND categoria = ?',
+        whereArgs: [periodo, moneda, categoria],
+      );
+      if (monto <= 0) return;
+      await tx.insert(
+        'presupuesto',
+        LineaPresupuesto(
+          periodo: periodo,
+          categoria: categoria,
+          moneda: moneda,
+          monto: monto,
+        ).toMap(),
+      );
     });
   }
 

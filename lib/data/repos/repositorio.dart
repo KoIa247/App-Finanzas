@@ -79,45 +79,15 @@ class Repositorio {
   /// Inicio de un mes en un libro: tu equilibrio, «Libre para ti» y lo que
   /// necesita tu atencion.
   Future<DatosInicio> inicio(String periodo, String moneda) async {
-    final config = await dao.config();
-    final plan = PlanEquilibrio.desdeConfig(config, moneda);
-    final reglas = ReglasPilar.desdeConfig(config[clavePilares]);
-
-    final delMes = await dao.movimientos(
-      FiltroMovimientos(periodo: periodo, moneda: moneda),
-    );
-
-    var base = 0.0, disfrute = 0.0, gastos = 0.0, invertido = 0.0;
-    for (final m in delMes) {
-      if (m.tipo == TipoMovimiento.aporteInversion && m.esVivo) {
-        invertido += m.importe;
-      }
-      final g = m.gasto;
-      if (g == 0) continue;
-      gastos += g;
-      if (reglas.de(m.categoria, m.subcategoria) == Pilar.disfrute) {
-        disfrute += g;
-      } else {
-        base += g;
-      }
-    }
-
-    final metas = await avancesMetas(periodo, moneda);
-    final aportadoMetas = metas.fold(0.0, (a, x) => a + x.aportadoEnPeriodo);
-
-    final equilibrio = Equilibrio(
-      plan: plan,
-      gastoBase: redondear(base),
-      gastoDisfrute: redondear(disfrute),
-      aportado: redondear(aportadoMetas + invertido),
-    );
-
-    final hoy = hoyLima();
-    final actual = periodo == periodoActual();
-    final anio = int.tryParse(periodo.substring(0, 4)) ?? 2026;
-    final mes = int.tryParse(periodo.substring(5, 7)) ?? 1;
-    final largo = diasDelMes(anio, mes);
-    final dia = actual ? (int.tryParse(hoy.substring(8, 10)) ?? 1) : largo;
+    final m = await _mes(periodo, moneda);
+    final config = m.config;
+    final delMes = m.delMes;
+    final metas = m.metas;
+    final equilibrio = m.equilibrio;
+    final actual = m.actual;
+    final largo = m.largo;
+    final dia = m.dia;
+    final gastos = m.gastos;
 
     final anterior = await dao.movimientos(FiltroMovimientos(
       periodo: periodoAnterior(periodo),
@@ -154,11 +124,316 @@ class Repositorio {
       gastos: redondear(gastos),
       ingresoSugerido: redondear(_suma(anterior, (m) => m.ingreso)),
       alertas: alertas,
-      metaPrincipal: activas.where((x) => !x.cumplida).firstOrNull ??
-          activas.firstOrNull,
+      metaPrincipal:
+          activas.where((x) => !x.cumplida).firstOrNull ?? activas.firstOrNull,
       hayMetas: activas.isNotEmpty,
       enBancos: enBancos,
       fechaBancos: foto?.fecha ?? '',
+    );
+  }
+
+  /// Lo que Inicio y Plan calculan igual para un mes: el libro del mes, el
+  /// equilibrio entre pilares y en que dia del mes se esta.
+  Future<
+      ({
+        Map<String, String> config,
+        ReglasPilar reglas,
+        List<Movimiento> delMes,
+        List<AvanceMeta> metas,
+        double invertido,
+        double gastos,
+        Equilibrio equilibrio,
+        bool actual,
+        int dia,
+        int largo,
+      })> _mes(String periodo, String moneda) async {
+    final config = await dao.config();
+    final plan = PlanEquilibrio.desdeConfig(config, moneda);
+    final reglas = ReglasPilar.desdeConfig(config[clavePilares]);
+
+    final delMes = await dao.movimientos(
+      FiltroMovimientos(periodo: periodo, moneda: moneda),
+    );
+
+    var base = 0.0, disfrute = 0.0, gastos = 0.0, invertido = 0.0;
+    for (final m in delMes) {
+      if (m.tipo == TipoMovimiento.aporteInversion && m.esVivo) {
+        invertido += m.importe;
+      }
+      final g = m.gasto;
+      if (g == 0) continue;
+      gastos += g;
+      if (reglas.de(m.categoria, m.subcategoria) == Pilar.disfrute) {
+        disfrute += g;
+      } else {
+        base += g;
+      }
+    }
+
+    final metas = await avancesMetas(periodo, moneda);
+    final aportadoMetas = metas.fold(0.0, (a, x) => a + x.aportadoEnPeriodo);
+
+    final hoy = hoyLima();
+    final actual = periodo == periodoActual();
+    final anio = int.tryParse(periodo.substring(0, 4)) ?? 2026;
+    final mes = int.tryParse(periodo.substring(5, 7)) ?? 1;
+    final largo = diasDelMes(anio, mes);
+
+    return (
+      config: config,
+      reglas: reglas,
+      delMes: delMes,
+      metas: metas,
+      invertido: redondear(invertido),
+      gastos: redondear(gastos),
+      equilibrio: Equilibrio(
+        plan: plan,
+        gastoBase: redondear(base),
+        gastoDisfrute: redondear(disfrute),
+        aportado: redondear(aportadoMetas + invertido),
+      ),
+      actual: actual,
+      dia: actual ? (int.tryParse(hoy.substring(8, 10)) ?? 1) : largo,
+      largo: largo,
+    );
+  }
+
+  /// Las suscripciones activas del libro con lo que les toca este mes: si ya
+  /// se cobraron y en cuantos dias viene el cobro si no.
+  Future<List<({Suscripcion s, double monto, bool cobrada, int faltan})>>
+      _suscripcionesDelMes(
+    String moneda,
+    String periodo,
+    int dia,
+    Map<String, String> config,
+  ) async {
+    final todos = await dao.movimientos(FiltroMovimientos(moneda: moneda));
+    final subs = detectarSuscripciones(
+      todos,
+      forzadas: _lista(config['suscripciones_si']),
+      excluidas: _lista(config['suscripciones_no']),
+    ).where((s) => s.activa);
+    return [
+      for (final s in subs)
+        (
+          s: s,
+          monto: s.monedaOriginal == moneda && s.importeOriginal > 0
+              ? s.importeOriginal
+              : s.importeUltimo,
+          cobrada: periodoDe(s.ultimoCargo) == periodo,
+          faltan: s.diaAproximado - dia,
+        ),
+    ];
+  }
+
+  // ==========================================================================
+  //  PLAN
+  // ==========================================================================
+
+  /// Plan de un mes: limites por categoria, el equilibrio con su detalle por
+  /// pilar y lo comprometido.
+  Future<DatosPlan> plan(String periodo, String moneda) async {
+    final m = await _mes(periodo, moneda);
+    final reglas = m.reglas;
+
+    final limites = <String, double>{};
+    for (final l in await dao.presupuesto(periodo, moneda)) {
+      limites[l.categoria] = (limites[l.categoria] ?? 0) + l.monto;
+    }
+
+    final estilo = <String, Categoria>{};
+    for (final c in await dao.categorias(soloActivas: false)) {
+      estilo.putIfAbsent(c.categoria, () => c);
+    }
+
+    final porCat = <String, double>{};
+    final porSub = <String, Map<String, double>>{};
+    final gastos = <Movimiento>[];
+    var sinClasificar = 0;
+    for (final x in m.delMes) {
+      final g = x.gasto;
+      if (g == 0) continue;
+      if (g > 0) gastos.add(x);
+      final cat = x.categoria.isEmpty ? 'Sin clasificar' : x.categoria;
+      if (g > 0 && norm(cat) == 'SIN CLASIFICAR') sinClasificar++;
+      porCat[cat] = (porCat[cat] ?? 0) + g;
+      final subs = porSub.putIfAbsent(cat, () => {});
+      subs[x.subcategoria] = (subs[x.subcategoria] ?? 0) + g;
+    }
+
+    final categorias = {...porCat.keys, ...limites.keys}.map((cat) {
+      final subs = (porSub[cat] ?? {})
+          .entries
+          .where((e) => e.value.abs() > 0.004)
+          .map((e) => SubPlan(
+                subcategoria: e.key,
+                gastado: redondear(e.value),
+                pilar: reglas.de(cat, e.key),
+              ))
+          .toList()
+        ..sort((a, b) => b.gastado.compareTo(a.gastado));
+      return CategoriaPlan(
+        categoria: cat,
+        gastado: redondear(porCat[cat] ?? 0),
+        limite: redondear(limites[cat] ?? 0),
+        subs: subs,
+        icono: estilo[cat]?.icono ?? '',
+        color: estilo[cat]?.color ?? '#A19786',
+      );
+    }).toList()
+      ..sort((a, b) {
+        if (a.conLimite != b.conLimite) return a.conLimite ? -1 : 1;
+        return a.conLimite
+            ? b.uso.compareTo(a.uso)
+            : b.gastado.compareTo(a.gastado);
+      });
+
+    // Lo comprometido: las suscripciones que este mes aun no se cobraron.
+    // Solo tiene sentido en el mes en curso.
+    final subsMes =
+        await _suscripcionesDelMes(moneda, periodo, m.dia, m.config);
+    var cBase = 0.0, cDisf = 0.0;
+    var proxima = '';
+    var diasProxima = -1;
+    for (final x in subsMes) {
+      if (!m.actual || x.cobrada || x.faltan < 0) continue;
+      if (reglas.de(x.s.categoria, x.s.subcategoria) == Pilar.disfrute) {
+        cDisf += x.monto;
+      } else {
+        cBase += x.monto;
+      }
+      if (diasProxima < 0 || x.faltan < diasProxima) {
+        diasProxima = x.faltan;
+        proxima = x.s.comercio;
+      }
+    }
+
+    // El gasto medio de los meses cerrados, para «Tu historia».
+    final todos = await dao.movimientos(FiltroMovimientos(moneda: moneda));
+    final gastoMes = <String, double>{};
+    for (final x in todos) {
+      if (x.periodo.compareTo(periodoActual()) >= 0) continue;
+      final g = x.gasto;
+      if (g != 0) gastoMes[x.periodo] = (gastoMes[x.periodo] ?? 0) + g;
+    }
+    final cerrados = (gastoMes.keys.toList()..sort()).reversed.take(12);
+    final promedio = cerrados.isEmpty
+        ? 0.0
+        : cerrados.fold(0.0, (a, k) => a + gastoMes[k]!) / cerrados.length;
+
+    return DatosPlan(
+      periodo: periodo,
+      moneda: moneda,
+      esActual: m.actual,
+      dia: m.dia,
+      diasDelMes: m.largo,
+      equilibrio: m.equilibrio,
+      reglas: reglas,
+      categorias: categorias,
+      comprometido: Comprometido(
+        base: redondear(cBase),
+        disfrute: redondear(cDisf),
+      ),
+      movimientos: gastos,
+      sinClasificar: sinClasificar,
+      suscripciones: ResumenSuscripciones(
+        activas: subsMes.length,
+        mensual: redondear(subsMes.fold(0.0, (a, x) => a + x.monto)),
+        proxima: proxima,
+        diasProxima: diasProxima,
+      ),
+      metas: m.metas.where((x) => x.meta.activa).toList(),
+      invertido: m.invertido,
+      gastoTotal: m.gastos,
+      hayLimitesAnteriores:
+          (await dao.presupuesto(periodoAnterior(periodo), moneda)).isNotEmpty,
+      promedioGasto: redondear(promedio),
+    );
+  }
+
+  /// Mueve una subcategoria, o una categoria entera si [subcategoria] es
+  /// null, a otro pilar. Mover la categoria entera borra lo que se habia
+  /// decidido para cada una de sus subcategorias.
+  Future<void> moverAPilar(
+    String categoria,
+    String? subcategoria,
+    Pilar destino,
+  ) async {
+    final config = await dao.config();
+    final ajustes =
+        Map.of(ReglasPilar.desdeConfig(config[clavePilares]).ajustes);
+    if (subcategoria == null) {
+      ajustes.removeWhere((k, _) => k.startsWith('$categoria|'));
+      ajustes[categoria] = destino;
+    } else {
+      ajustes['$categoria|$subcategoria'] = destino;
+    }
+    await dao.guardarConfig(clavePilares, ReglasPilar(ajustes).aConfig());
+  }
+
+  // ==========================================================================
+  //  HISTORIAL
+  // ==========================================================================
+
+  /// Los meses cerrados de un libro: lo que entro contra lo que salio.
+  Future<DatosHistorial> historial(String moneda) async {
+    final todos = await dao.movimientos(FiltroMovimientos(moneda: moneda));
+    final actual = periodoActual();
+    final entro = <String, double>{};
+    final salio = <String, double>{};
+    final tipos = <String, Map<String, double>>{};
+    for (final x in todos) {
+      final p = x.periodo;
+      if (p.compareTo(actual) >= 0) continue;
+      if (x.ingreso > 0) {
+        entro[p] = (entro[p] ?? 0) + x.ingreso;
+        final t = tipos.putIfAbsent(p, () => {});
+        final k = x.subcategoria.isEmpty ? 'Otros' : x.subcategoria;
+        t[k] = (t[k] ?? 0) + x.ingreso;
+      }
+      final g = x.gasto;
+      if (g != 0) salio[p] = (salio[p] ?? 0) + g;
+    }
+
+    final meses = ({...entro.keys, ...salio.keys}.toList()..sort())
+        .map((p) => MesHistorial(
+              periodo: p,
+              entro: redondear(entro[p] ?? 0),
+              salio: redondear(salio[p] ?? 0),
+              ingresosPorTipo: tipos[p] ?? const {},
+            ))
+        .toList();
+    final ultimos =
+        meses.length > 12 ? meses.sublist(meses.length - 12) : meses;
+
+    final porAnio = <int, List<MesHistorial>>{};
+    for (final x in meses) {
+      porAnio
+          .putIfAbsent(int.parse(x.periodo.substring(0, 4)), () => [])
+          .add(x);
+    }
+    final anios = porAnio.entries
+        .map((e) => AnioHistorial(
+              anio: e.key,
+              meses: e.value.length,
+              entro: redondear(e.value.fold(0.0, (a, x) => a + x.entro)),
+              salio: redondear(e.value.fold(0.0, (a, x) => a + x.salio)),
+            ))
+        .toList()
+      ..sort((a, b) => a.anio.compareTo(b.anio));
+
+    // Atipico: entro al menos un 30 % mas que la mediana de los ultimos meses.
+    final ordenados = ultimos.map((x) => x.entro).toList()..sort();
+    final mediana = ordenados.isEmpty ? 0.0 : ordenados[ordenados.length ~/ 2];
+    final atipicos = ultimos.length < 4
+        ? <MesHistorial>[]
+        : ultimos.where((x) => x.entro > mediana * 1.3 + 1).toList();
+
+    return DatosHistorial(
+      moneda: moneda,
+      ultimos: ultimos,
+      anios: anios,
+      atipicos: atipicos,
     );
   }
 
@@ -186,10 +461,8 @@ class Repositorio {
     final cuentas = await dao.cuentas();
 
     // Tarjetas con pago en los proximos diez dias y consumo en este libro.
-    final deEsteLibro = cuentas
-        .where((c) => c.moneda == moneda)
-        .map((c) => c.id)
-        .toSet();
+    final deEsteLibro =
+        cuentas.where((c) => c.moneda == moneda).map((c) => c.id).toSet();
     for (final p in _proximosPagos(cuentas, delMes)) {
       if (p.diasRestantes > 10 || p.consumoDelMes <= 0.005) continue;
       if (!deEsteLibro.contains(p.cuentaId)) continue;
@@ -228,26 +501,15 @@ class Repositorio {
 
     // Suscripciones que se cobran en los proximos siete dias y que este mes
     // todavia no pasaron.
-    final todos = await dao.movimientos(FiltroMovimientos(moneda: moneda));
-    final subs = detectarSuscripciones(
-      todos,
-      forzadas: _lista(config['suscripciones_si']),
-      excluidas: _lista(config['suscripciones_no']),
-    ).where((s) => s.activa);
     final proximas = <AlertaInicio>[];
-    for (final s in subs) {
-      if (periodoDe(s.ultimoCargo) == periodo) continue;
-      final faltan = s.diaAproximado - dia;
-      if (faltan < 0 || faltan > 7) continue;
-      final monto = s.monedaOriginal == moneda && s.importeOriginal > 0
-          ? s.importeOriginal
-          : s.importeUltimo;
+    for (final x in await _suscripcionesDelMes(moneda, periodo, dia, config)) {
+      if (x.cobrada || x.faltan < 0 || x.faltan > 7) continue;
       proximas.add(AlertaInicio(
         tipo: TipoAlerta.suscripcion,
-        urgencia: 62 - faltan * 4.0,
-        nombre: s.comercio,
-        monto: monto,
-        dias: faltan,
+        urgencia: 62 - x.faltan * 4.0,
+        nombre: x.s.comercio,
+        monto: x.monto,
+        dias: x.faltan,
       ));
     }
     proximas.sort((a, b) => a.dias.compareTo(b.dias));
@@ -452,9 +714,8 @@ class Repositorio {
     }
 
     final liquidez = foto.liquidezPen + foto.liquidezUsd * tc;
-    final deuda = foto.deudaTarjetaPen +
-        foto.deudaTarjetaUsd * tc +
-        foto.otrosPasivosPen;
+    final deuda =
+        foto.deudaTarjetaPen + foto.deudaTarjetaUsd * tc + foto.otrosPasivosPen;
 
     return PosicionConsolidada(
       fecha: foto.fecha,
@@ -689,48 +950,6 @@ class Repositorio {
       ..sort((a, b) => b.porcentaje.compareTo(a.porcentaje));
   }
 
-  /// Las categorias en las que gastaste sin haberles puesto presupuesto.
-  Future<List<CorteCategoria>> gastoSinPresupuesto(
-    String periodo,
-    String moneda,
-  ) async {
-    final lineas = await dao.presupuesto(periodo, moneda);
-    final conPresupuesto = lineas.map((l) => l.categoria).toSet();
-    final movs = await dao.movimientos(
-      FiltroMovimientos(periodo: periodo, moneda: moneda),
-    );
-    final categorias = await dao.categorias();
-
-    final todos = _porCategoria(movs, categorias);
-    return todos
-        .where((c) => !conPresupuesto.contains(c.categoria))
-        .toList();
-  }
-
-  // ==========================================================================
-  //  INGRESOS
-  // ==========================================================================
-
-  Future<DistribucionIngreso> distribucionIngresos(
-    String periodo,
-    String moneda,
-  ) async {
-    final movs = await dao.movimientos(
-      FiltroMovimientos(periodo: periodo, moneda: moneda),
-    );
-    final ingresos = _suma(movs, (m) => m.ingreso);
-    final gastos = _suma(movs, (m) => m.gasto);
-    final inversion = movs
-        .where((m) => m.tipo == TipoMovimiento.aporteInversion)
-        .fold(0.0, (a, m) => a + m.importe);
-
-    return DistribucionIngreso(
-      ingresos: redondear(ingresos),
-      gastos: redondear(gastos),
-      inversion: redondear(inversion),
-    );
-  }
-
   /// Registra un ingreso a partir de una plantilla.
   Future<Movimiento> registrarIngreso({
     required PlantillaIngreso plantilla,
@@ -938,10 +1157,9 @@ class Repositorio {
       // transferencia fue gasto: si desde entonces creaste una regla para ese
       // beneficiario, esta pasada la resuelve. Sin esto la bandeja nunca se
       // vaciaba.
-      final esperandoConfirmar =
-          m.estado == EstadoMovimiento.revisar &&
-              m.motivoRevision == MotivoRevision.confirmarTransferencia &&
-              m.cuentaId.isNotEmpty;
+      final esperandoConfirmar = m.estado == EstadoMovimiento.revisar &&
+          m.motivoRevision == MotivoRevision.confirmarTransferencia &&
+          m.cuentaId.isNotEmpty;
       if (!sinCategoria && !esperandoConfirmar) continue;
 
       final crudo = MovimientoCrudo(

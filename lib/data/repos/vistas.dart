@@ -186,29 +186,6 @@ class DatosDashboard {
       .fold(0.0, (a, s) => a + s.costoAnual);
 }
 
-/// Como se repartio cada sol que entro.
-class DistribucionIngreso {
-  const DistribucionIngreso({
-    required this.ingresos,
-    required this.gastos,
-    required this.inversion,
-  });
-
-  final double ingresos;
-  final double gastos;
-  final double inversion;
-
-  double get ahorro => ingresos - gastos - inversion;
-
-  double _pct(double v) => ingresos > 0 ? (v / ingresos).clamp(0.0, 1.0) : 0;
-
-  double get pctGasto => _pct(gastos);
-
-  double get pctInversion => _pct(inversion);
-
-  double get pctAhorro => ingresos > 0 ? (ahorro / ingresos) : 0;
-}
-
 /// Lo que pide atencion en Inicio. La interfaz arma el texto: aqui solo van
 /// los datos, para que el idioma no viva en el repositorio.
 enum TipoAlerta { tarjeta, excedido, revisar, suscripcion, impulso }
@@ -291,4 +268,243 @@ class DatosInicio {
 
   /// Sin ingreso planificado no hay de donde calcular nada.
   bool get sinDatos => !equilibrio.plan.tieneIngreso;
+}
+
+/// Una subcategoria dentro del plan del mes.
+class SubPlan {
+  const SubPlan({
+    required this.subcategoria,
+    required this.gastado,
+    required this.pilar,
+  });
+
+  final String subcategoria;
+  final double gastado;
+  final Pilar pilar;
+}
+
+/// Una categoria dentro del plan del mes: lo gastado, su limite y en que
+/// pilares cuenta cada subcategoria.
+class CategoriaPlan {
+  const CategoriaPlan({
+    required this.categoria,
+    required this.gastado,
+    required this.limite,
+    required this.subs,
+    this.icono = '',
+    this.color = '#A19786',
+  });
+
+  final String categoria;
+  final double gastado;
+
+  /// Cero es sin limite.
+  final double limite;
+  final List<SubPlan> subs;
+  final String icono;
+  final String color;
+
+  bool get conLimite => limite > 0;
+  bool get excedida => conLimite && gastado > limite + 0.005;
+  double get disponible => limite - gastado;
+  double get uso => limite > 0 ? gastado / limite : 0;
+
+  double gastadoEn(Pilar p) =>
+      subs.where((s) => s.pilar == p).fold(0.0, (a, s) => a + s.gastado);
+}
+
+/// Lo que ya tiene fecha este mes y todavia no paso, por pilar. Por ahora
+/// son las suscripciones que faltan cobrar.
+class Comprometido {
+  const Comprometido({this.base = 0, this.disfrute = 0, this.impulso = 0});
+
+  final double base;
+  final double disfrute;
+  final double impulso;
+
+  double de(Pilar p) => switch (p) {
+        Pilar.base => base,
+        Pilar.disfrute => disfrute,
+        Pilar.impulso => impulso,
+      };
+}
+
+/// El resumen de suscripciones que Plan muestra en una fila.
+class ResumenSuscripciones {
+  const ResumenSuscripciones({
+    this.activas = 0,
+    this.mensual = 0,
+    this.proxima = '',
+    this.diasProxima = -1,
+  });
+
+  final int activas;
+  final double mensual;
+  final String proxima;
+
+  /// -1 si no hay ninguna por cobrar este mes.
+  final int diasProxima;
+}
+
+/// Todo lo que pinta Plan en «Este mes».
+class DatosPlan {
+  const DatosPlan({
+    required this.periodo,
+    required this.moneda,
+    required this.esActual,
+    required this.dia,
+    required this.diasDelMes,
+    required this.equilibrio,
+    required this.reglas,
+    required this.categorias,
+    required this.comprometido,
+    required this.movimientos,
+    required this.sinClasificar,
+    required this.suscripciones,
+    required this.metas,
+    required this.invertido,
+    required this.gastoTotal,
+    required this.hayLimitesAnteriores,
+    required this.promedioGasto,
+  });
+
+  final String periodo;
+  final String moneda;
+  final bool esActual;
+  final int dia;
+  final int diasDelMes;
+  final Equilibrio equilibrio;
+  final ReglasPilar reglas;
+
+  /// Todas las categorias con gasto o con limite, de mayor uso a menor.
+  final List<CategoriaPlan> categorias;
+  final Comprometido comprometido;
+
+  /// Los gastos del mes, de mas reciente a mas antiguo.
+  final List<Movimiento> movimientos;
+  final int sinClasificar;
+  final ResumenSuscripciones suscripciones;
+
+  /// Las metas activas con lo que se les aporto este mes.
+  final List<AvanceMeta> metas;
+
+  /// Aportes a inversiones del mes.
+  final double invertido;
+
+  /// Todo lo gastado en el mes, con o sin limite.
+  final double gastoTotal;
+
+  /// Si el mes anterior tiene limites que se puedan copiar.
+  final bool hayLimitesAnteriores;
+
+  /// El gasto medio de los meses cerrados, para la fila de «Tu historia».
+  final double promedioGasto;
+
+  /// Que parte del mes ya paso. En un mes cerrado, todo.
+  double get avance => dia / diasDelMes;
+
+  Iterable<CategoriaPlan> get conLimite => categorias.where((c) => c.conLimite);
+  Iterable<CategoriaPlan> get sinLimite =>
+      categorias.where((c) => !c.conLimite && c.gastado > 0.004);
+
+  double get asignado => conLimite.fold(0.0, (a, c) => a + c.limite);
+  double get gastadoConLimite => conLimite.fold(0.0, (a, c) => a + c.gastado);
+  double get gastadoSinLimite => sinLimite.fold(0.0, (a, c) => a + c.gastado);
+  double get disponible => asignado - gastadoConLimite;
+
+  List<CategoriaPlan> get excedidas =>
+      conLimite.where((c) => c.excedida).toList();
+
+  /// Lo que del ingreso planificado no tiene destino: ni limite ni Impulso.
+  double get sinAsignar =>
+      equilibrio.plan.ingreso - asignado - equilibrio.planDe(Pilar.impulso);
+
+  /// Lo que queda de un pilar descontando tambien lo comprometido. La fila y
+  /// su detalle dicen la misma cifra.
+  double restoDe(Pilar p) =>
+      equilibrio.planDe(p) - equilibrio.usado(p) - comprometido.de(p);
+
+  /// Gastar mas de doce puntos por delante del avance del mes.
+  bool ritmoAlto(Pilar p) =>
+      esActual &&
+      p != Pilar.impulso &&
+      restoDe(p) >= 0 &&
+      equilibrio.ejecucion(p) > avance + 0.12;
+
+  Iterable<Movimiento> movimientosDe(Pilar p) => movimientos.where(
+      (m) => p != Pilar.impulso && reglas.de(m.categoria, m.subcategoria) == p);
+}
+
+/// Un mes del historial: lo que entro contra lo que salio.
+class MesHistorial {
+  const MesHistorial({
+    required this.periodo,
+    required this.entro,
+    required this.salio,
+    this.ingresosPorTipo = const {},
+  });
+
+  final String periodo;
+  final double entro;
+  final double salio;
+
+  /// Ingresos del mes por subcategoria, para nombrar los meses atipicos.
+  final Map<String, double> ingresosPorTipo;
+
+  double get quedo => entro - salio;
+}
+
+/// Un anio del historial.
+class AnioHistorial {
+  const AnioHistorial({
+    required this.anio,
+    required this.meses,
+    required this.entro,
+    required this.salio,
+  });
+
+  final int anio;
+
+  /// Cuantos meses cerrados tiene. Doce es un anio completo.
+  final int meses;
+  final double entro;
+  final double salio;
+
+  double get quedo => entro - salio;
+  double get tasa => entro > 0 ? quedo / entro : 0;
+}
+
+/// «Historial» de Plan: solo meses cerrados.
+class DatosHistorial {
+  const DatosHistorial({
+    required this.moneda,
+    required this.ultimos,
+    required this.anios,
+    required this.atipicos,
+  });
+
+  final String moneda;
+
+  /// Los ultimos doce meses cerrados con movimientos, del mas viejo al mas
+  /// nuevo.
+  final List<MesHistorial> ultimos;
+  final List<AnioHistorial> anios;
+
+  /// Meses en que entro bastante mas de lo normal. En Peru casi siempre son
+  /// la gratificacion y la CTS.
+  final List<MesHistorial> atipicos;
+
+  bool get vacio => ultimos.isEmpty;
+
+  double get entroMedio =>
+      vacio ? 0 : ultimos.fold(0.0, (a, m) => a + m.entro) / ultimos.length;
+  double get salioMedio =>
+      vacio ? 0 : ultimos.fold(0.0, (a, m) => a + m.salio) / ultimos.length;
+  double get quedoMedio => entroMedio - salioMedio;
+  double get tasaMedia => entroMedio > 0 ? quedoMedio / entroMedio : 0;
+
+  MesHistorial? get mejor =>
+      vacio ? null : ultimos.reduce((a, b) => b.quedo > a.quedo ? b : a);
+  MesHistorial? get masAjustado =>
+      vacio ? null : ultimos.reduce((a, b) => b.quedo < a.quedo ? b : a);
 }

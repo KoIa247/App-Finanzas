@@ -49,7 +49,7 @@ de ese codigo, que lleva meses probado contra correos reales del BCP.
 ## Como correrlo
 
 Hace falta **Flutter 3.27 o mas nuevo**. Verificado contra Flutter 3.47.3 y
-Dart 3.13.3: `flutter analyze` sin observaciones, **98 pruebas en verde** y APK
+Dart 3.13.3: `flutter analyze` sin observaciones, **106 pruebas en verde** y APK
 de release compilado (55.5 MB, arm64-v8a + armeabi-v7a + x86_64).
 
 Las carpetas `android/` e `ios/` estan en `.gitignore` porque las genera la
@@ -261,7 +261,7 @@ La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP 
 |---|---|
 | **Inicio** | «Libre para ti», tu equilibrio entre Base, Disfrute e Impulso, lo que necesita tu atencion y tu proxima meta. |
 | **Actividad** | El historial del mes, con busqueda y filtros. |
-| **Plan** | Por ahora, el presupuesto por categoria. El Plan completo del v44 (calendario, historial, suscripciones, deseos) es la fase 2. |
+| **Plan** | «Este mes»: presupuesto disponible, tu equilibrio con el detalle de cada pilar (y el boton para mudar una categoria entre Base y Disfrute) y los limites por categoria. «Historial»: doce meses, los meses que se salen de la curva y cada anio. El Calendario, la proyeccion, la lista de deseos y los Insights llegan en la fase 2b. |
 | **Metas** | Cada una con su anillo, su plazo y su aporte de un toque. |
 | **Mi dinero** | Cuentas, Tarjetas e Inversiones en tres pestanias. |
 

@@ -4,38 +4,48 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/formato.dart';
 import '../../core/tema.dart';
-import '../../data/repos/vistas.dart';
 import '../../domain/equilibrio.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/nenufar.dart';
-import 'pantalla_inicio.dart';
+import '../../widgets/piezas.dart';
 
 /// «Ajustar tu equilibrio»: el ingreso del mes y como se reparte.
+///
+/// [sugerido] es lo que entro el mes anterior: se ofrece como ingreso. Cero
+/// si no se sabe.
 Future<void> abrirAjusteEquilibrio(
-  BuildContext context,
-  WidgetRef ref,
-  DatosInicio d,
-) {
+  BuildContext context, {
+  required String moneda,
+  required PlanEquilibrio plan,
+  double sugerido = 0,
+}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => _HojaEquilibrio(d),
+    builder: (_) =>
+        _HojaEquilibrio(moneda: moneda, plan: plan, sugerido: sugerido),
   );
 }
 
 class _HojaEquilibrio extends ConsumerStatefulWidget {
-  const _HojaEquilibrio(this.d);
+  const _HojaEquilibrio({
+    required this.moneda,
+    required this.plan,
+    required this.sugerido,
+  });
 
-  final DatosInicio d;
+  final String moneda;
+  final PlanEquilibrio plan;
+  final double sugerido;
 
   @override
   ConsumerState<_HojaEquilibrio> createState() => _Estado();
 }
 
 class _Estado extends ConsumerState<_HojaEquilibrio> {
-  late final PlanEquilibrio _inicial = widget.d.equilibrio.plan;
+  late final PlanEquilibrio _inicial = widget.plan;
   late final _ingreso = TextEditingController(
     text: _inicial.tieneIngreso ? _inicial.ingreso.toStringAsFixed(2) : '',
   );
@@ -67,7 +77,7 @@ class _Estado extends ConsumerState<_HojaEquilibrio> {
     );
     await ref
         .read(repositorioProvider)
-        .guardarPlanEquilibrio(widget.d.moneda, plan);
+        .guardarPlanEquilibrio(widget.moneda, plan);
     ref.read(revisionProvider.notifier).refrescar();
     if (!mounted) return;
     final l = L10n.of(context);
@@ -80,8 +90,8 @@ class _Estado extends ConsumerState<_HojaEquilibrio> {
   Widget build(BuildContext context) {
     final l = L10n.of(context);
     final t = context.tokens;
-    final moneda = widget.d.moneda;
-    final sugerido = widget.d.ingresoSugerido;
+    final moneda = widget.moneda;
+    final sugerido = widget.sugerido;
 
     return Padding(
       padding: EdgeInsets.only(
