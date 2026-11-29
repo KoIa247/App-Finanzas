@@ -39,6 +39,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  # Los textos en espanol e ingles viven en lib/l10n/*.arb. No es codegen de
+  # build_runner: lo genera el propio flutter al hacer pub get o run.
+  generate: true
+
   assets:
     # La rana de Leep. Es una silueta con alfa: se pinta con el color que
     # toque en cada tema, no trae color propio.

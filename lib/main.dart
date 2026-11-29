@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/tema.dart';
 import 'features/shell/caparazon.dart';
+import 'l10n/app_localizations.dart';
 import 'providers.dart';
 
 Future<void> main() async {
@@ -31,11 +32,12 @@ class AppFinanzas extends ConsumerWidget {
       themeMode: ref.watch(temaProvider),
       theme: construirTema(Brightness.light),
       darkTheme: construirTema(Brightness.dark),
-      // La app esta pensada para Peru: el castellano es el idioma, no una
-      // traduccion opcional.
-      locale: const Locale('es', 'PE'),
-      supportedLocales: const [Locale('es', 'PE'), Locale('es')],
+      // La app esta pensada para Peru: castellano de fabrica, con el ingles
+      // del prototipo para quien lo elija en el cajon.
+      locale: ref.watch(idiomaProvider),
+      supportedLocales: const [Locale('es', 'PE'), Locale('es'), Locale('en')],
       localizationsDelegates: const [
+        L10n.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,

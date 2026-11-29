@@ -49,7 +49,7 @@ de ese codigo, que lleva meses probado contra correos reales del BCP.
 ## Como correrlo
 
 Hace falta **Flutter 3.27 o mas nuevo**. Verificado contra Flutter 3.47.3 y
-Dart 3.13.3: `flutter analyze` sin observaciones, **85 pruebas en verde** y APK
+Dart 3.13.3: `flutter analyze` sin observaciones, **98 pruebas en verde** y APK
 de release compilado (55.5 MB, arm64-v8a + armeabi-v7a + x86_64).
 
 Las carpetas `android/` e `ios/` estan en `.gitignore` porque las genera la
@@ -255,23 +255,42 @@ numero bonito y falso.
 
 ## Las pantallas
 
-La barra inferior lleva cinco y el resto vive donde nace, como en el
-prototipo de Leep.
+La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP para socio (v44)`):
 
 | En la barra | |
 |---|---|
-| **Resumen** | Lo disponible del mes manda la portada, no el patrimonio. Debajo, lo que entro y lo que vas ahorrando. |
-| **Movimientos** | Historial, Tarjetas y Cuentas en tres pestanias. |
-| **Presupuesto** | Por categoria, con el estado en segunda persona: "te quedan" o "te pasaste por". |
+| **Inicio** | «Libre para ti», tu equilibrio entre Base, Disfrute e Impulso, lo que necesita tu atencion y tu proxima meta. |
+| **Actividad** | El historial del mes, con busqueda y filtros. |
+| **Plan** | Por ahora, el presupuesto por categoria. El Plan completo del v44 (calendario, historial, suscripciones, deseos) es la fase 2. |
 | **Metas** | Cada una con su anillo, su plazo y su aporte de un toque. |
-| **Invertir** | Posiciones y aportes. |
+| **Mi dinero** | Cuentas, Tarjetas e Inversiones en tres pestanias. |
 
 | Donde nacen | |
 |---|---|
-| **Revisar** | Desde su aviso en el Resumen. |
-| **Registro manual** | Desde el boton flotante. Gasto en efectivo e ingreso, que son los dos agujeros que el correo no cubre. |
-| **Categorias, Suscripciones, Perfil, Accesibilidad, Fuentes de datos, Ajustes** | Desde el cajon lateral. |
+| **Revisar** | Desde su aviso en Inicio. |
+| **Registro manual** | Desde el boton redondo «+». |
+| **Categorias, Suscripciones, Perfil, Fuentes de datos, Accesibilidad, Ajustes** | Desde el cajon, que tambien elige tema e idioma. |
 | **Onboarding** | La primera vez, y se puede saltar entero. |
+
+### «Libre para ti» y los tres pilares
+
+Es la formula del prototipo (`lib/domain/equilibrio.dart`): del ingreso
+planificado se reserva lo mayor entre el plan y lo ya usado de Base e Impulso,
+y se resta lo gastado en Disfrute. Base y Disfrute salen del gasto de cada
+categoria; Impulso, de los aportes a metas e inversiones. El ingreso y el
+reparto (50 · 30 · 20 de fabrica) se fijan por libro desde Inicio y se guardan
+en `config`.
+
+El prototipo ademas limita la cifra por la caja (saldo en bancos menos tarjetas
+y reservas). Esa mitad espera a que Mi dinero calcule saldos por cuenta.
+
+## Idiomas
+
+Castellano de fabrica e ingles desde el cajon. Los textos viven en
+`lib/l10n/app_es.arb` (la plantilla) y `app_en.arb`; las traducciones salen del
+diccionario del prototipo (`quipu-i18n.js`). `flutter pub get` genera las
+clases: no hace falta `build_runner`. Las pantallas que aun no se pasaron al
+v44 siguen con sus textos en castellano dentro del codigo.
 
 ## Dos libros, uno por moneda
 
@@ -320,9 +339,8 @@ Cubren lo que de verdad se puede romper sin que nadie se de cuenta:
   las metas si; el patrimonio sigue consolidando a soles. El prototipo dice que
   cada moneda deberia llevar su propio portafolio, pero eso toca la tabla
   `patrimonio` y va aparte.
-- **Ingles.** El prototipo trae su diccionario en `quipu-i18n.js`, pero los
-  textos de la app estan escritos en el codigo y `main.dart` fija `es_PE`.
-  Hace falta sacarlos a ARB antes de poder cambiar de idioma.
+- **Ingles en todas las pantallas.** Inicio, la barra y el cajon ya estan en
+  ARB. El resto se pasa a medida que cada pantalla llega al v44.
 - **Las fuentes que el prototipo dibuja y no existen.** SBS, BCRP, SMV, BVL y
   el valor cuota de AFP. La pantalla de Fuentes solo lista lo que de verdad se
   consulta hoy.

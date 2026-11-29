@@ -11,21 +11,43 @@ import '../core/tema.dart';
 /// La regla del pliego: de 76 a 16 px, y por debajo de 40 va en un solo tono,
 /// que es lo que hace esto siempre (no hay version a dos tintas todavia).
 class MarcaLeep extends StatelessWidget {
-  const MarcaLeep({super.key, this.tamanio = 28, this.color});
+  const MarcaLeep({
+    super.key,
+    this.tamanio = 28,
+    this.color,
+    this.conBoca = false,
+  });
 
   final double tamanio;
   final Color? color;
 
+  /// La boca en verde claro encima de la silueta, como la rana de la barra
+  /// superior del prototipo.
+  final bool conBoca;
+
+  /// El verde de la boca. Es el mismo en los dos temas.
+  static const colorBoca = Color(0xFF4F9A68);
+
+  Widget _capa(String asset, Color c) => Image.asset(
+        asset,
+        width: tamanio,
+        height: tamanio,
+        color: c,
+        filterQuality: FilterQuality.medium,
+        // Si el asset falta, la app no se cae por un logo.
+        errorBuilder: (_, __, ___) => SizedBox(width: tamanio, height: tamanio),
+      );
+
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/marca/leep-mark.png',
-      width: tamanio,
-      height: tamanio,
-      color: color ?? context.tokens.marca,
-      filterQuality: FilterQuality.medium,
-      // Si el asset falta, la app no se cae por un logo.
-      errorBuilder: (_, __, ___) => SizedBox(width: tamanio, height: tamanio),
+    final silueta =
+        _capa('assets/marca/leep-mark.png', color ?? context.tokens.marca);
+    if (!conBoca) return silueta;
+    return Stack(
+      children: [
+        silueta,
+        _capa('assets/marca/leep-mark-boca.png', colorBoca),
+      ],
     );
   }
 }

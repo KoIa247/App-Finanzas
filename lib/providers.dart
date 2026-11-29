@@ -135,12 +135,12 @@ final temaProvider = NotifierProvider<TemaNotifier, ThemeMode>(TemaNotifier.new)
 class TemaNotifier extends Notifier<ThemeMode> {
   static const _clave = 'tema';
 
-  /// Oscuro de fabrica, como el prototipo, que arranca en `tema: 'oscuro'`.
-  /// Quien prefiera otra cosa la elige en el cajon y se le respeta.
+  /// Automatico de fabrica, como el prototipo v44 (`tema: 'auto'`): sigue
+  /// al telefono. Quien prefiera otra cosa la elige en el cajon.
   @override
   ThemeMode build() {
     _cargar();
-    return ThemeMode.dark;
+    return ThemeMode.system;
   }
 
   Future<void> _cargar() async {
@@ -149,7 +149,7 @@ class TemaNotifier extends Notifier<ThemeMode> {
     if (v == null) return;
     state = ThemeMode.values.firstWhere(
       (m) => m.name == v,
-      orElse: () => ThemeMode.dark,
+      orElse: () => ThemeMode.system,
     );
   }
 
@@ -157,6 +157,34 @@ class TemaNotifier extends Notifier<ThemeMode> {
     state = modo;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_clave, modo.name);
+  }
+}
+
+/// El idioma de la app. Castellano de fabrica: la app esta pensada para
+/// Peru. El ingles es para quien lo prefiera, no una traduccion del telefono.
+final idiomaProvider =
+    NotifierProvider<IdiomaNotifier, Locale>(IdiomaNotifier.new);
+
+class IdiomaNotifier extends Notifier<Locale> {
+  static const _clave = 'idioma';
+  static const espanol = Locale('es', 'PE');
+  static const ingles = Locale('en');
+
+  @override
+  Locale build() {
+    _cargar();
+    return espanol;
+  }
+
+  Future<void> _cargar() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getString(_clave) == 'en') state = ingles;
+  }
+
+  Future<void> cambiar(Locale l) async {
+    state = l.languageCode == 'en' ? ingles : espanol;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_clave, state.languageCode);
   }
 }
 
@@ -209,6 +237,13 @@ final dashboardProvider = FutureProvider<DatosDashboard>((ref) {
   return ref
       .watch(repositorioProvider)
       .dashboard(ref.watch(periodoProvider), ref.watch(monedaProvider));
+});
+
+final inicioProvider = FutureProvider<DatosInicio>((ref) {
+  ref.watch(revisionProvider);
+  return ref
+      .watch(repositorioProvider)
+      .inicio(ref.watch(periodoProvider), ref.watch(monedaProvider));
 });
 
 final cuentasProvider = FutureProvider<List<Cuenta>>((ref) {

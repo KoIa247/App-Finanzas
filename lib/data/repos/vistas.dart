@@ -1,3 +1,5 @@
+import '../../domain/equilibrio.dart';
+import '../../domain/meta.dart';
 import '../../domain/finanzas.dart';
 import '../../domain/movimiento.dart';
 
@@ -205,4 +207,88 @@ class DistribucionIngreso {
   double get pctInversion => _pct(inversion);
 
   double get pctAhorro => ingresos > 0 ? (ahorro / ingresos) : 0;
+}
+
+/// Lo que pide atencion en Inicio. La interfaz arma el texto: aqui solo van
+/// los datos, para que el idioma no viva en el repositorio.
+enum TipoAlerta { tarjeta, excedido, revisar, suscripcion, impulso }
+
+class AlertaInicio {
+  const AlertaInicio({
+    required this.tipo,
+    required this.urgencia,
+    this.nombre = '',
+    this.monto = 0,
+    this.dias = 0,
+    this.cantidad = 0,
+    this.nombres = const [],
+    this.pct = 0,
+  });
+
+  final TipoAlerta tipo;
+
+  /// Mas alto va primero. Las escalas son las del prototipo.
+  final double urgencia;
+
+  final String nombre;
+  final double monto;
+  final int dias;
+  final int cantidad;
+  final List<String> nombres;
+  final double pct;
+}
+
+/// Todo lo que pinta Inicio, de una sola pasada.
+class DatosInicio {
+  const DatosInicio({
+    required this.periodo,
+    required this.moneda,
+    required this.esActual,
+    required this.dia,
+    required this.diasDelMes,
+    required this.equilibrio,
+    required this.ingresosReales,
+    required this.gastos,
+    required this.ingresoSugerido,
+    required this.alertas,
+    required this.metaPrincipal,
+    required this.hayMetas,
+    required this.enBancos,
+    required this.fechaBancos,
+  });
+
+  final String periodo;
+  final String moneda;
+  final bool esActual;
+
+  /// Dia de hoy dentro del mes. En meses cerrados, el ultimo.
+  final int dia;
+  final int diasDelMes;
+
+  final Equilibrio equilibrio;
+
+  /// Lo que de verdad entro en el mes, para avisar si supera al plan.
+  final double ingresosReales;
+
+  /// Todo el gasto del mes, neto de devoluciones.
+  final double gastos;
+
+  /// Lo que entro el mes anterior. Es la sugerencia al fijar el ingreso.
+  final double ingresoSugerido;
+
+  final List<AlertaInicio> alertas;
+  final AvanceMeta? metaPrincipal;
+  final bool hayMetas;
+
+  /// Liquidez del ultimo registro de Mi dinero en este libro. Null si nunca
+  /// se registro.
+  final double? enBancos;
+  final String fechaBancos;
+
+  int get diasRestantes => diasDelMes - dia + 1;
+
+  LibreParaTi get libre => LibreParaTi.de(equilibrio);
+
+  /// Sin ingreso planificado no hay de donde calcular nada.
+  bool get sinDatos => !equilibrio.plan.tieneIngreso;
 }

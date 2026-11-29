@@ -3,6 +3,7 @@ import '../../core/numeros.dart';
 import '../../core/texto.dart';
 import '../../domain/catalogo.dart';
 import '../../domain/enums.dart';
+import '../../domain/equilibrio.dart';
 import '../../domain/finanzas.dart';
 import '../../domain/meta.dart';
 import '../../domain/movimiento.dart';
@@ -69,6 +70,203 @@ class Repositorio {
       cobertura: _cobertura(delMes, periodo),
       pendientes: (await dao.pendientesRevision()).length,
     );
+  }
+
+  // ==========================================================================
+  //  INICIO
+  // ==========================================================================
+
+  /// Inicio de un mes en un libro: tu equilibrio, «Libre para ti» y lo que
+  /// necesita tu atencion.
+  Future<DatosInicio> inicio(String periodo, String moneda) async {
+    final config = await dao.config();
+    final plan = PlanEquilibrio.desdeConfig(config, moneda);
+    final reglas = ReglasPilar.desdeConfig(config[clavePilares]);
+
+    final delMes = await dao.movimientos(
+      FiltroMovimientos(periodo: periodo, moneda: moneda),
+    );
+
+    var base = 0.0, disfrute = 0.0, gastos = 0.0, invertido = 0.0;
+    for (final m in delMes) {
+      if (m.tipo == TipoMovimiento.aporteInversion && m.esVivo) {
+        invertido += m.importe;
+      }
+      final g = m.gasto;
+      if (g == 0) continue;
+      gastos += g;
+      if (reglas.de(m.categoria, m.subcategoria) == Pilar.disfrute) {
+        disfrute += g;
+      } else {
+        base += g;
+      }
+    }
+
+    final metas = await avancesMetas(periodo, moneda);
+    final aportadoMetas = metas.fold(0.0, (a, x) => a + x.aportadoEnPeriodo);
+
+    final equilibrio = Equilibrio(
+      plan: plan,
+      gastoBase: redondear(base),
+      gastoDisfrute: redondear(disfrute),
+      aportado: redondear(aportadoMetas + invertido),
+    );
+
+    final hoy = hoyLima();
+    final actual = periodo == periodoActual();
+    final anio = int.tryParse(periodo.substring(0, 4)) ?? 2026;
+    final mes = int.tryParse(periodo.substring(5, 7)) ?? 1;
+    final largo = diasDelMes(anio, mes);
+    final dia = actual ? (int.tryParse(hoy.substring(8, 10)) ?? 1) : largo;
+
+    final anterior = await dao.movimientos(FiltroMovimientos(
+      periodo: periodoAnterior(periodo),
+      moneda: moneda,
+      tipo: TipoMovimiento.ingreso,
+    ));
+
+    final alertas = actual
+        ? await _alertasInicio(
+            moneda: moneda,
+            delMes: delMes,
+            periodo: periodo,
+            dia: dia,
+            config: config,
+            equilibrio: equilibrio,
+            avanceMes: dia / largo,
+          )
+        : <AlertaInicio>[];
+
+    final foto = await dao.ultimaFotoPatrimonio();
+    final enBancos = foto == null
+        ? null
+        : (moneda == 'USD' ? foto.liquidezUsd : foto.liquidezPen);
+
+    final activas = metas.where((x) => x.meta.activa).toList();
+    return DatosInicio(
+      periodo: periodo,
+      moneda: moneda,
+      esActual: actual,
+      dia: dia,
+      diasDelMes: largo,
+      equilibrio: equilibrio,
+      ingresosReales: redondear(_suma(delMes, (m) => m.ingreso)),
+      gastos: redondear(gastos),
+      ingresoSugerido: redondear(_suma(anterior, (m) => m.ingreso)),
+      alertas: alertas,
+      metaPrincipal: activas.where((x) => !x.cumplida).firstOrNull ??
+          activas.firstOrNull,
+      hayMetas: activas.isNotEmpty,
+      enBancos: enBancos,
+      fechaBancos: foto?.fecha ?? '',
+    );
+  }
+
+  /// La clave de `config` donde se guardan los pilares que el usuario movio.
+  static const clavePilares = 'pilares';
+
+  Future<void> guardarPlanEquilibrio(String moneda, PlanEquilibrio p) async {
+    await dao.guardarConfig(
+        PlanEquilibrio.claveIngreso(moneda), redondear(p.ingreso).toString());
+    await dao.guardarConfig(PlanEquilibrio.clavePct(moneda), p.pctConfig);
+  }
+
+  /// Lo que pide atencion hoy, de lo mas urgente a lo menos. Las urgencias
+  /// son las del prototipo, para que el orden se sienta igual.
+  Future<List<AlertaInicio>> _alertasInicio({
+    required String moneda,
+    required String periodo,
+    required List<Movimiento> delMes,
+    required int dia,
+    required Map<String, String> config,
+    required Equilibrio equilibrio,
+    required double avanceMes,
+  }) async {
+    final out = <AlertaInicio>[];
+    final cuentas = await dao.cuentas();
+
+    // Tarjetas con pago en los proximos diez dias y consumo en este libro.
+    final deEsteLibro = cuentas
+        .where((c) => c.moneda == moneda)
+        .map((c) => c.id)
+        .toSet();
+    for (final p in _proximosPagos(cuentas, delMes)) {
+      if (p.diasRestantes > 10 || p.consumoDelMes <= 0.005) continue;
+      if (!deEsteLibro.contains(p.cuentaId)) continue;
+      out.add(AlertaInicio(
+        tipo: TipoAlerta.tarjeta,
+        urgencia: p.diasRestantes <= 0 ? 100 : 92 - p.diasRestantes * 3.0,
+        nombre: p.nombre,
+        monto: p.consumoDelMes,
+        dias: p.diasRestantes,
+      ));
+    }
+
+    final excedidos =
+        (await avancesPresupuesto(periodo, moneda)).where((a) => a.excedido);
+    if (excedidos.isNotEmpty) {
+      out.add(AlertaInicio(
+        tipo: TipoAlerta.excedido,
+        urgencia: 86,
+        cantidad: excedidos.length,
+        nombres: excedidos.map((a) => a.etiqueta).toList(),
+        monto: redondear(
+            excedidos.fold(0.0, (s, a) => s + a.gastado - a.presupuestado)),
+      ));
+    }
+
+    final pendientes = (await dao.pendientesRevision())
+        .where((m) => m.moneda == moneda)
+        .length;
+    if (pendientes > 0) {
+      out.add(AlertaInicio(
+        tipo: TipoAlerta.revisar,
+        urgencia: 80,
+        cantidad: pendientes,
+      ));
+    }
+
+    // Suscripciones que se cobran en los proximos siete dias y que este mes
+    // todavia no pasaron.
+    final todos = await dao.movimientos(FiltroMovimientos(moneda: moneda));
+    final subs = detectarSuscripciones(
+      todos,
+      forzadas: _lista(config['suscripciones_si']),
+      excluidas: _lista(config['suscripciones_no']),
+    ).where((s) => s.activa);
+    final proximas = <AlertaInicio>[];
+    for (final s in subs) {
+      if (periodoDe(s.ultimoCargo) == periodo) continue;
+      final faltan = s.diaAproximado - dia;
+      if (faltan < 0 || faltan > 7) continue;
+      final monto = s.monedaOriginal == moneda && s.importeOriginal > 0
+          ? s.importeOriginal
+          : s.importeUltimo;
+      proximas.add(AlertaInicio(
+        tipo: TipoAlerta.suscripcion,
+        urgencia: 62 - faltan * 4.0,
+        nombre: s.comercio,
+        monto: monto,
+        dias: faltan,
+      ));
+    }
+    proximas.sort((a, b) => a.dias.compareTo(b.dias));
+    out.addAll(proximas.take(3));
+
+    // Impulso pendiente, solo pasada la mitad del mes: antes es normal.
+    final pendiente = equilibrio.impulsoPendiente;
+    if (equilibrio.plan.tieneIngreso && pendiente > 0.005 && avanceMes >= 0.5) {
+      final plan = equilibrio.planDe(Pilar.impulso);
+      out.add(AlertaInicio(
+        tipo: TipoAlerta.impulso,
+        urgencia: 34,
+        monto: redondear(pendiente),
+        pct: plan > 0 ? equilibrio.aportado / plan : 0,
+      ));
+    }
+
+    out.sort((a, b) => b.urgencia.compareTo(a.urgencia));
+    return out;
   }
 
   double _suma(List<Movimiento> movs, double Function(Movimiento) f) =>

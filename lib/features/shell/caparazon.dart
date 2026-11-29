@@ -1,75 +1,101 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/fechas.dart';
+import '../../core/fechas_idioma.dart';
 import '../../core/tema.dart';
+import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
-import '../ajustes/pantalla_accesibilidad.dart';
-import '../ajustes/pantalla_fuentes.dart';
-import '../ajustes/pantalla_perfil.dart';
-import '../ajustes/pantalla_ajustes.dart';
-import '../dashboard/pantalla_dashboard.dart';
-import '../inversiones/pantalla_inversiones.dart';
 import '../../widgets/animaciones.dart';
 import '../../widgets/marca.dart';
+import '../ajustes/pantalla_accesibilidad.dart';
+import '../ajustes/pantalla_ajustes.dart';
+import '../ajustes/pantalla_fuentes.dart';
+import '../ajustes/pantalla_perfil.dart';
 import '../categorias/pantalla_categorias.dart';
-import '../onboarding/pantalla_onboarding.dart';
+import '../inicio/pantalla_inicio.dart';
 import '../metas/pantalla_metas.dart';
+import '../mi_dinero/pantalla_mi_dinero.dart';
 import '../movimientos/pantalla_movimientos.dart';
+import '../onboarding/pantalla_onboarding.dart';
 import '../presupuesto/pantalla_presupuesto.dart';
-import '../suscripciones/pantalla_suscripciones.dart';
 import '../revision/pantalla_revision.dart';
+import '../suscripciones/pantalla_suscripciones.dart';
 import 'registro_manual.dart';
 
-/// Las secciones de la app. El prototipo tiene ocho; en un telefono solo caben
-/// cinco en la barra inferior, asi que las tres restantes viven en "Mas".
+/// Las secciones de la app.
+///
+/// Las cinco primeras son la barra de abajo del prototipo v44: Inicio,
+/// Actividad, Plan, Metas y Mi dinero. El resto son pantallas a las que se
+/// entra desde donde nacen (Revisar desde su aviso en Inicio) o desde el cajon.
 enum Seccion {
-  dashboard('Resumen', Icons.dashboard_outlined, Icons.dashboard),
-  movimientos('Movimientos', Icons.receipt_long_outlined, Icons.receipt_long),
-  presupuesto('Presupuesto', Icons.pie_chart_outline, Icons.pie_chart),
-  metas('Metas', Icons.flag_outlined, Icons.flag),
-  revision('Revisar', Icons.rule_outlined, Icons.rule),
-  categorias('Categorias', Icons.label_outline, Icons.label),
-  suscripciones('Suscripciones', Icons.autorenew_outlined, Icons.autorenew),
-  accesibilidad('Accesibilidad', Icons.accessibility_new_outlined, Icons.accessibility_new),
-  perfil('Perfil', Icons.person_outline, Icons.person),
-  fuentes('Fuentes de datos', Icons.cloud_outlined, Icons.cloud),
-  inversiones('Inversiones', Icons.trending_up_outlined, Icons.trending_up),
-  ajustes('Ajustes', Icons.settings_outlined, Icons.settings);
+  inicio(Icons.home_outlined, Icons.home_rounded),
+  actividad(Icons.swap_horiz_rounded, Icons.swap_horiz_rounded),
+  plan(Icons.pie_chart_outline_rounded, Icons.pie_chart_rounded),
+  metas(Icons.flag_outlined, Icons.flag_rounded),
+  miDinero(Icons.account_balance_wallet_outlined,
+      Icons.account_balance_wallet_rounded),
+  revision(Icons.rule_outlined, Icons.rule),
+  categorias(Icons.label_outline, Icons.label),
+  suscripciones(Icons.autorenew_outlined, Icons.autorenew),
+  perfil(Icons.person_outline, Icons.person),
+  fuentes(Icons.cloud_outlined, Icons.cloud),
+  accesibilidad(Icons.accessibility_new_outlined, Icons.accessibility_new),
+  ajustes(Icons.settings_outlined, Icons.settings);
 
-  const Seccion(this.titulo, this.icono, this.iconoActivo);
+  const Seccion(this.icono, this.iconoActivo);
 
-  final String titulo;
   final IconData icono;
   final IconData iconoActivo;
 
+  String titulo(L10n l) => switch (this) {
+        Seccion.inicio => l.navInicio,
+        Seccion.actividad => l.navActividad,
+        Seccion.plan => l.navPlan,
+        Seccion.metas => l.navMetas,
+        Seccion.miDinero => l.navMiDinero,
+        Seccion.revision => l.secRevisar,
+        Seccion.categorias => l.secCategorias,
+        Seccion.suscripciones => l.secSuscripciones,
+        Seccion.perfil => l.secPerfil,
+        Seccion.fuentes => l.secFuentes,
+        Seccion.accesibilidad => l.secAccesibilidad,
+        Seccion.ajustes => l.secAjustes,
+      };
+
   Widget get pantalla => switch (this) {
-        Seccion.dashboard => const PantallaDashboard(),
-        Seccion.movimientos => const PantallaMovimientos(),
-        Seccion.presupuesto => const PantallaPresupuesto(),
+        Seccion.inicio => const PantallaInicio(),
+        Seccion.actividad => const PantallaMovimientos(),
+        Seccion.plan => const PantallaPresupuesto(),
         Seccion.metas => const PantallaMetas(),
+        Seccion.miDinero => const PantallaMiDinero(),
         Seccion.revision => const PantallaRevision(),
         Seccion.categorias => const PantallaCategorias(),
         Seccion.suscripciones => const PantallaSuscripciones(),
-        Seccion.accesibilidad => const PantallaAccesibilidad(),
         Seccion.perfil => const PantallaPerfil(),
         Seccion.fuentes => const PantallaFuentes(),
-        Seccion.inversiones => const PantallaInversiones(),
+        Seccion.accesibilidad => const PantallaAccesibilidad(),
         Seccion.ajustes => const PantallaAjustes(),
       };
+
+  bool get enBarra => index < 5;
+
+  /// Las que dependen del mes elegido llevan el selector en la barra de
+  /// arriba. Metas y Mi dinero no: miran todo, no un mes.
+  bool get conMes =>
+      this == Seccion.inicio ||
+      this == Seccion.actividad ||
+      this == Seccion.plan;
+
+  /// Inicio saluda en vez de titularse.
+  bool get conTitulo => enBarra && this != Seccion.inicio;
 }
 
-/// Las que van en la barra inferior del telefono.
-///
-/// El prototipo baja de ocho secciones planas a cinco en la barra, y manda el
-/// resto a donde nacen: Revisar se entra desde el aviso del Resumen, Cuentas y
-/// Ajustes desde el cajon.
 const List<Seccion> _barra = [
-  Seccion.dashboard,
-  Seccion.movimientos,
-  Seccion.presupuesto,
+  Seccion.inicio,
+  Seccion.actividad,
+  Seccion.plan,
   Seccion.metas,
-  Seccion.inversiones,
+  Seccion.miDinero,
 ];
 
 final seccionProvider =
@@ -77,7 +103,7 @@ final seccionProvider =
 
 class SeccionNotifier extends Notifier<Seccion> {
   @override
-  Seccion build() => Seccion.dashboard;
+  Seccion build() => Seccion.inicio;
 
   void ir(Seccion s) => state = s;
 }
@@ -101,107 +127,207 @@ class _EstadoCaparazon extends ConsumerState<Caparazon> {
     // Mientras no se sepa, no se muestra nada: ensenar la app y taparla un
     // instante despues con el onboarding se ve peor que esperar.
     if (config == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(body: Center(child: RanaCargando(tamanio: 30)));
     }
     if (!_saltado && (config[claveOnboarding] ?? '').isEmpty) {
       return PantallaOnboarding(
         alTerminar: () => setState(() => _saltado = true),
       );
     }
-    return _Caparazon();
+    return const _Caparazon();
   }
 }
 
 class _Caparazon extends ConsumerWidget {
+  const _Caparazon();
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final seccion = ref.watch(seccionProvider);
-    final ancho = MediaQuery.sizeOf(context).width;
-    final esAncho = ancho >= 900;
+    final esAncho = MediaQuery.sizeOf(context).width >= 900;
     final t = context.tokens;
+    final l = L10n.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 12,
-        leading: _barra.contains(seccion)
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: 'Volver al resumen',
-                onPressed: () =>
-                    ref.read(seccionProvider.notifier).ir(Seccion.dashboard),
+    return PopScope(
+      // El boton de atras del telefono vuelve a Inicio antes de cerrar la app.
+      canPop: seccion == Seccion.inicio,
+      onPopInvokedWithResult: (hecho, _) {
+        if (!hecho) ref.read(seccionProvider.notifier).ir(Seccion.inicio);
+      },
+      child: Scaffold(
+        drawer: esAncho ? null : const _Cajon(),
+        body: SafeArea(
+          bottom: false,
+          child: Row(
+            children: [
+              if (esAncho) const _Riel(),
+              Expanded(
+                child: Column(
+                  children: [
+                    _BarraSuperior(seccion),
+                    if (seccion.conTitulo || !seccion.enBarra)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(24, 6, 24, 4),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            seccion.titulo(l),
+                            style: TextStyle(
+                              fontFamily: fuenteTitular,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 25,
+                              height: 1.15,
+                              letterSpacing: -0.6,
+                              color: t.tinta,
+                            ),
+                          ),
+                        ),
+                      ),
+                    Expanded(child: seccion.pantalla),
+                  ],
+                ),
               ),
-        // El titulo se encoge antes que cortarse: con el segmentado de moneda
-        // y el mes al lado, "Presupuesto" no entra a tamanio completo y
-        // quedaba en "Presupues".
-        // Sin titulo, como el prototipo: en su barra solo viven el menu, el
-        // cambio de moneda, la rana y el mes. El nombre de la seccion ya lo
-        // dice la barra de abajo o el encabezado de la propia pantalla, y
-        // quitarlo es lo que le deja sitio a la rana en el centro.
-        title: const SizedBox.shrink(),
-        // El ojo no va aqui: en el prototipo cada seccion tiene el suyo, al
-        // lado de las cifras que tapa. Uno global en la barra ademas no
-        // entraba junto al segmentado y al mes.
-        // El orden del prototipo: la moneda, la rana y el mes.
-        actions: const [
-          _SelectorMoneda(),
-          _BotonSync(),
-          _SelectorPeriodo(),
-          SizedBox(width: 4),
-        ],
-      ),
-      drawer: esAncho ? null : const _Menu(),
-      body: Row(
-        children: [
-          if (esAncho) const _Rail(),
-          Expanded(
-            child: SafeArea(
-              top: false,
-              child: seccion.pantalla,
-            ),
+            ],
           ),
-        ],
+        ),
+        floatingActionButton: seccion.enBarra
+            ? FloatingActionButton(
+                tooltip: l.registrarMovimiento,
+                onPressed: () => abrirRegistroManual(context, ref),
+                backgroundColor: t.marca,
+                foregroundColor: t.marcaTinta,
+                elevation: 3,
+                shape: const CircleBorder(),
+                child: const Icon(Icons.add_rounded, size: 30),
+              )
+            : null,
+        // Las secciones que no estan en la barra son pantallas a las que se
+        // entra, no pestanias: llevan flecha de volver y no barra.
+        bottomNavigationBar: esAncho || !seccion.enBarra
+            ? null
+            : NavigationBar(
+                selectedIndex: _barra.indexOf(seccion),
+                onDestinationSelected: (i) =>
+                    ref.read(seccionProvider.notifier).ir(_barra[i]),
+                indicatorShape: const CircleBorder(),
+                destinations: [
+                  for (final s in _barra)
+                    NavigationDestination(
+                      icon: Icon(s.icono),
+                      selectedIcon: Icon(s.iconoActivo, color: t.bueno),
+                      label: s.titulo(l),
+                    ),
+                ],
+              ),
       ),
-      floatingActionButton: seccion == Seccion.dashboard ||
-              seccion == Seccion.movimientos
-          ? FloatingActionButton.extended(
-              onPressed: () => abrirRegistroManual(context, ref),
-              icon: const Icon(Icons.add),
-              label: const Text('Gasto'),
-              backgroundColor: t.marca,
-              foregroundColor: t.marcaTinta,
-            )
-          : null,
-      // Las secciones que no estan en la barra son pantallas a las que se
-      // entra, no pestanias: en el prototipo llevan flecha de volver y no
-      // barra. Ademas NavigationBar no sabe mostrarse sin nada elegido, asi
-      // que dejarla encendida obligaba a marcar Resumen estando en otra.
-      bottomNavigationBar: esAncho || !_barra.contains(seccion)
-          ? null
-          : NavigationBar(
-              selectedIndex: _barra.indexOf(seccion),
-              onDestinationSelected: (i) =>
-                  ref.read(seccionProvider.notifier).ir(_barra[i]),
-              destinations: [
-                for (final s in _barra)
-                  NavigationDestination(
-                    icon: Icon(s.icono),
-                    selectedIcon: Icon(s.iconoActivo),
-                    label: s.titulo,
-                  ),
-              ],
-            ),
     );
   }
 }
 
-class _Rail extends ConsumerWidget {
-  const _Rail();
+/// La barra de arriba del prototipo: el menu, el libro, la rana al centro y
+/// el mes. Fuera de la barra de abajo, el menu se vuelve flecha de volver.
+class _BarraSuperior extends StatelessWidget {
+  const _BarraSuperior(this.seccion);
+
+  final Seccion seccion;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 64,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Row(
+              children: [
+                if (seccion.enBarra)
+                  const _BotonMenu()
+                else
+                  const _BotonVolver(),
+                const SizedBox(width: 10),
+                const _SelectorMoneda(),
+                const Spacer(),
+                if (seccion.conMes) const _SelectorPeriodo(),
+              ],
+            ),
+          ),
+          const _BotonSync(),
+        ],
+      ),
+    );
+  }
+}
+
+class _BotonRedondo extends StatelessWidget {
+  const _BotonRedondo({
+    required this.icono,
+    required this.tooltip,
+    required this.alTocar,
+  });
+
+  final IconData icono;
+  final String tooltip;
+  final VoidCallback alTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: t.superficie2,
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: alTocar,
+          child: SizedBox.square(
+            dimension: 44,
+            child: Icon(icono, size: 20, color: t.tinta),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BotonMenu extends StatelessWidget {
+  const _BotonMenu();
+
+  @override
+  Widget build(BuildContext context) {
+    // En pantallas anchas no hay cajon: el riel ya muestra todo.
+    if (MediaQuery.sizeOf(context).width >= 900) return const SizedBox.shrink();
+    return _BotonRedondo(
+      icono: Icons.tune_rounded,
+      tooltip: L10n.of(context).abrirMenu,
+      alTocar: () => Scaffold.of(context).openDrawer(),
+    );
+  }
+}
+
+class _BotonVolver extends ConsumerWidget {
+  const _BotonVolver();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return _BotonRedondo(
+      icono: Icons.arrow_back_rounded,
+      tooltip: L10n.of(context).volver,
+      alTocar: () => ref.read(seccionProvider.notifier).ir(Seccion.inicio),
+    );
+  }
+}
+
+class _Riel extends ConsumerWidget {
+  const _Riel();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final seccion = ref.watch(seccionProvider);
     final t = context.tokens;
+    final l = L10n.of(context);
     return NavigationRail(
       backgroundColor: t.superficie,
       selectedIndex: Seccion.values.indexOf(seccion),
@@ -213,21 +339,24 @@ class _Rail extends ConsumerWidget {
           NavigationRailDestination(
             icon: Icon(s.icono),
             selectedIcon: Icon(s.iconoActivo),
-            label: Text(s.titulo),
+            label: Text(s.titulo(l)),
           ),
       ],
     );
   }
 }
 
-class _Menu extends ConsumerWidget {
-  const _Menu();
+/// El cajon: lo que no vive en la barra, mas el tema y el idioma.
+class _Cajon extends ConsumerWidget {
+  const _Cajon();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final seccion = ref.watch(seccionProvider);
     final auth = ref.watch(autenticacionProvider);
+    final idioma = ref.watch(idiomaProvider);
     final t = context.tokens;
+    final l = L10n.of(context);
 
     return Drawer(
       backgroundColor: t.superficie,
@@ -256,7 +385,7 @@ class _Menu extends ConsumerWidget {
                       children: [
                         Text('Leep', style: context.texto.titleMedium),
                         Text(
-                          auth.conectado ? auth.correo : 'Sin conectar',
+                          auth.conectado ? auth.correo : l.syncConectar,
                           style: context.texto.bodySmall,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -272,11 +401,10 @@ class _Menu extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 children: [
-                  for (final s in Seccion.values)
+                  for (final s in Seccion.values.where((s) => !s.enBarra))
                     ListTile(
-                      leading:
-                          Icon(s == seccion ? s.iconoActivo : s.icono),
-                      title: Text(s.titulo),
+                      leading: Icon(s == seccion ? s.iconoActivo : s.icono),
+                      title: Text(s.titulo(l)),
                       selected: s == seccion,
                       selectedColor: t.marca,
                       onTap: () {
@@ -289,13 +417,14 @@ class _Menu extends ConsumerWidget {
             ),
             Divider(color: t.borde),
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
               child: SegmentedButton<ThemeMode>(
                 segments: const [
                   ButtonSegment(
                       value: ThemeMode.light, icon: Icon(Icons.light_mode)),
                   ButtonSegment(
-                      value: ThemeMode.system, icon: Icon(Icons.brightness_auto)),
+                      value: ThemeMode.system,
+                      icon: Icon(Icons.brightness_auto)),
                   ButtonSegment(
                       value: ThemeMode.dark, icon: Icon(Icons.dark_mode)),
                 ],
@@ -305,6 +434,20 @@ class _Menu extends ConsumerWidget {
                     ref.read(temaProvider.notifier).cambiar(v.first),
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
+              child: SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(value: 'es', label: Text('Español')),
+                  ButtonSegment(value: 'en', label: Text('English')),
+                ],
+                selected: {idioma.languageCode},
+                showSelectedIcon: false,
+                onSelectionChanged: (v) => ref
+                    .read(idiomaProvider.notifier)
+                    .cambiar(Locale(v.first)),
+              ),
+            ),
           ],
         ),
       ),
@@ -312,9 +455,8 @@ class _Menu extends ConsumerWidget {
   }
 }
 
-/// Selector de mes. Vive en la barra superior porque casi todas las pantallas
-/// dependen de el.
-/// El cambio de libro: un segmentado S/ | $, como en el prototipo.
+/// El cambio de libro: S/ | $ con la pastilla que se desliza, como en el
+/// prototipo.
 ///
 /// No es un filtro con dos estados escondidos detras de un toque: las dos
 /// monedas se ven siempre, porque cada una es una contabilidad entera y hay
@@ -326,51 +468,66 @@ class _SelectorMoneda extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final moneda = ref.watch(monedaProvider);
     final t = context.tokens;
+    final l = L10n.of(context);
+    final esUsd = moneda == 'USD';
 
-    Widget gajo(String valor, String etiqueta) {
-      final activo = moneda == valor;
-      return Semantics(
-        selected: activo,
-        button: true,
-        label: valor == 'PEN' ? 'Libro en soles' : 'Libro en dolares',
-        child: InkWell(
-          borderRadius: BorderRadius.circular(radioPastilla),
-          onTap: () => ref.read(monedaProvider.notifier).cambiar(valor),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            curve: Curves.easeOut,
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 5),
-            decoration: BoxDecoration(
-              color: activo ? t.marca : Colors.transparent,
-              borderRadius: BorderRadius.circular(radioPastilla),
-            ),
-            child: Text(
-              etiqueta,
-              style: context.texto.titleSmall?.copyWith(
-                color: activo ? t.marcaTinta : t.apagado,
-                fontSize: 13,
+    Widget gajo(String etiqueta, bool activo) => SizedBox(
+          width: 40,
+          child: Center(
+            child: AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 200),
+              style: TextStyle(
+                fontFamily: fuenteTexto,
+                fontWeight: FontWeight.w600,
+                fontSize: 12.5,
+                color: activo ? t.marcaTinta : t.tinta.withValues(alpha: 0.6),
               ),
+              child: Text(etiqueta),
             ),
           ),
-        ),
-      );
-    }
+        );
 
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 9),
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: t.superficie2,
-        borderRadius: BorderRadius.circular(radioPastilla),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [gajo('PEN', 'S/'), gajo('USD', r'$')],
+    return Semantics(
+      button: true,
+      toggled: esUsd,
+      label: esUsd ? l.libroDolares : l.libroSoles,
+      child: GestureDetector(
+        onTap: () => ref.read(monedaProvider.notifier).alternar(),
+        child: Container(
+          height: 44,
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            color: t.superficie2,
+            borderRadius: BorderRadius.circular(radioPastilla),
+          ),
+          child: Stack(
+            children: [
+              AnimatedAlign(
+                duration: const Duration(milliseconds: 280),
+                curve: const Cubic(0.3, 0.7, 0.3, 1.15),
+                alignment:
+                    esUsd ? Alignment.centerRight : Alignment.centerLeft,
+                child: Container(
+                  width: 40,
+                  decoration: BoxDecoration(
+                    color: t.marca,
+                    borderRadius: BorderRadius.circular(radioPastilla),
+                  ),
+                ),
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [gajo('S/', !esUsd), gajo(r'$', esUsd)],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
+/// El mes, en una pastilla con borde. Casi todo depende de el.
 class _SelectorPeriodo extends ConsumerWidget {
   const _SelectorPeriodo();
 
@@ -378,21 +535,48 @@ class _SelectorPeriodo extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final periodo = ref.watch(periodoProvider);
     final periodos = ref.watch(periodosProvider).valueOrNull ?? [periodo];
+    final t = context.tokens;
 
     return PopupMenuButton<String>(
-      tooltip: 'Cambiar mes',
+      tooltip: L10n.of(context).cambiarMes,
+      position: PopupMenuPosition.under,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      color: t.superficie,
       onSelected: (p) => ref.read(periodoProvider.notifier).cambiar(p),
       itemBuilder: (_) => [
         for (final p in periodos)
-          PopupMenuItem(value: p, child: Text(periodoLegible(p))),
+          PopupMenuItem(
+            value: p,
+            child: Text(
+              periodoCortoL(context, p),
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 12.5,
+                color: p == periodo ? t.bueno : t.tinta,
+              ),
+            ),
+          ),
       ],
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(
+          border: Border.all(color: t.tinta.withValues(alpha: 0.16)),
+          borderRadius: BorderRadius.circular(radioPastilla),
+        ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(periodoCorto(periodo), style: context.texto.titleSmall),
-            const Icon(Icons.arrow_drop_down, size: 20),
+            Text(
+              periodoCortoL(context, periodo),
+              style: TextStyle(
+                fontFamily: fuenteTexto,
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+                color: t.tinta,
+              ),
+            ),
+            const SizedBox(width: 5),
+            Icon(Icons.keyboard_arrow_down_rounded, size: 16, color: t.tinta),
           ],
         ),
       ),
@@ -400,7 +584,6 @@ class _SelectorPeriodo extends ConsumerWidget {
   }
 }
 
-/// Boton de sincronizar, con su estado.
 /// La rana como boton: se aplasta al tocarla y salta mientras sincroniza.
 ///
 /// El prototipo le da `transform:scale(.88)` al pulsarla, con origen abajo,
@@ -449,7 +632,7 @@ class _EstadoRanaBoton extends State<_RanaBoton> {
                 alignment: Alignment.bottomCenter,
                 child: Opacity(
                   opacity: widget.apagada ? 0.45 : 1,
-                  child: MarcaLeep(tamanio: 24, color: t.marca),
+                  child: MarcaLeep(tamanio: 27, color: t.bueno, conBoca: true),
                 ),
               ),
             ),
@@ -467,18 +650,16 @@ class _BotonSync extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final estado = ref.watch(syncProvider);
     final conectado = ref.watch(sesionProvider).valueOrNull ?? false;
+    final l = L10n.of(context);
 
     // La rana es el boton de sincronizar, no un adorno: en el prototipo se
     // toca para volver a leer el correo y salta mientras lo hace.
     if (estado is SyncCorriendo) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10),
-        child: Center(child: RanaCargando(tamanio: 24)),
-      );
+      return const RanaCargando(tamanio: 24);
     }
 
     return _RanaBoton(
-      tooltip: conectado ? 'Volver a leer tu correo' : 'Conecta tu Gmail',
+      tooltip: conectado ? l.syncLeer : l.syncConectar,
       apagada: !conectado,
       alTocar: () async {
         if (!conectado) {
@@ -490,8 +671,8 @@ class _BotonSync extends ConsumerWidget {
         final r = ref.read(syncProvider);
         final mensaje = switch (r) {
           SyncListo(:final resultado) => resultado.registrados > 0
-              ? '${resultado.registrados} movimiento(s) nuevos'
-              : 'Todo al dia. Nada nuevo que registrar.',
+              ? l.syncNuevos(resultado.registrados)
+              : l.syncNada,
           SyncFallo(:final mensaje) => mensaje,
           _ => '',
         };
@@ -501,7 +682,7 @@ class _BotonSync extends ConsumerWidget {
             content: Text(mensaje),
             action: r is SyncListo
                 ? SnackBarAction(
-                    label: 'Detalle',
+                    label: l.syncDetalle,
                     onPressed: () => _verDetalle(context, r.resultado.resumen),
                   )
                 : null,
@@ -512,15 +693,16 @@ class _BotonSync extends ConsumerWidget {
   }
 
   void _verDetalle(BuildContext context, String texto) {
+    final l = L10n.of(context);
     showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Ultima sincronizacion'),
+        title: Text(l.syncUltima),
         content: Text(texto),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cerrar'),
+            child: Text(l.cerrar),
           ),
         ],
       ),

@@ -30,6 +30,11 @@ class Tokens {
     required this.serio,
     required this.critico,
     required this.serie,
+    required this.heroBrillo,
+    required this.heroHondo,
+    required this.heroHoja,
+    required this.disfrute,
+    required this.impulso,
   });
 
   final Color plano;
@@ -62,6 +67,30 @@ class Tokens {
   /// Paleta categorica para los graficos.
   final List<Color> serie;
 
+  /// El degradado de la tarjeta de Inicio, de su brillo arriba a la izquierda
+  /// a su fondo abajo. El medio es [portada].
+  final Color heroBrillo;
+  final Color heroHondo;
+
+  /// El nenufar que enmarca la tarjeta de Inicio.
+  final Color heroHoja;
+
+  /// La tinta de Disfrute e Impulso sobre superficie: el color de su cifra.
+  /// La de Base es [bueno].
+  final Color disfrute;
+  final Color impulso;
+
+  /// El relleno de las barras de cada pilar. No cambia con el tema.
+  static const pilarBase = Color(0xFF3F8A5A);
+  static const pilarDisfrute = Color(0xFFB4887A);
+  static const pilarImpulso = Color(0xFF7AA7C7);
+
+  /// La barra de un pilar que se paso de su plan.
+  static const pilarExcedido = Color(0xFFC2566F);
+
+  /// La menta de los textos chicos sobre el verde de la portada.
+  static const menta = Color(0xFF86C79A);
+
   static const claro = Tokens(
     plano: Color(0xFFF5EAD8),
     superficie: Color(0xFFFBF5EC),
@@ -88,6 +117,11 @@ class Tokens {
       Color(0xFF22306B),
       Color(0xFF33383A),
     ],
+    heroBrillo: Color(0xFF256842),
+    heroHondo: Color(0xFF174B2D),
+    heroHoja: Color(0xFF2B6C46),
+    disfrute: Color(0xFF85574A),
+    impulso: Color(0xFF264A6A),
   );
 
   static const oscuro = Tokens(
@@ -116,6 +150,11 @@ class Tokens {
       Color(0xFF9DAEEA),
       Color(0xFFB9C0C4),
     ],
+    heroBrillo: Color(0xFF1A4D2C),
+    heroHondo: Color(0xFF0B2914),
+    heroHoja: Color(0xFF1F5032),
+    disfrute: Color(0xFFE2C2B7),
+    impulso: Color(0xFFACC9E6),
   );
 
   /// Color de una categoria a partir del hex que guarda el catalogo.
@@ -289,9 +328,18 @@ ThemeData construirTema(Brightness brillo) {
       indicatorColor: t.marca.withValues(alpha: 0.16),
       height: 68,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-      labelTextStyle: WidgetStatePropertyAll(
-        TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: t.tinta2),
+      // La pestania activa: el icono en un circulo verde palido y la etiqueta
+      // en verde y mas gruesa, como en el prototipo.
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (s) => TextStyle(
+          fontFamily: fuenteTexto,
+          fontSize: 11,
+          fontWeight:
+              s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w600,
+          color: s.contains(WidgetState.selected) ? t.bueno : t.tinta2,
+        ),
       ),
+      iconTheme: WidgetStatePropertyAll(IconThemeData(color: t.tinta2)),
     ),
     chipTheme: ChipThemeData(
       backgroundColor: t.superficie2,
