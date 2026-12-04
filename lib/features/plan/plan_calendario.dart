@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/fechas.dart';
-import '../../core/fechas_idioma.dart';
 import '../../core/formato.dart';
 import '../../core/tema.dart';
 import '../../data/repos/vistas.dart';
@@ -155,8 +154,7 @@ class _Contenido extends ConsumerWidget {
                         ),
                         if (conSaldo)
                           Text(
-                            l.enBancosRegistro(
-                                fechaCortaL(context, d.fechaSaldo)),
+                            l.enBancosRegistrado,
                             style: _tenue(context, 11),
                           ),
                       ],

@@ -195,7 +195,7 @@ class L10nEs extends L10n {
 
   @override
   String get notaSoloPlan =>
-      'Sale de tu plan: lo que planificaste para Base e Impulso queda reservado y lo que gastaste en Disfrute ya salió. Tus saldos todavía no entran en esta cifra.';
+      'Sin saldos conocidos en tus cuentas, sale solo de tu plan. Complétalos en Mi dinero.';
 
   @override
   String extraIngreso(String monto) {
@@ -206,16 +206,11 @@ class L10nEs extends L10n {
   String get enBancosHoy => 'En bancos hoy';
 
   @override
-  String enBancosRegistro(String fecha) {
-    return 'Tu último registro · $fecha';
-  }
-
-  @override
-  String get enBancosSin => 'Aún no registras tus saldos';
+  String get enBancosSin => 'Aún no añades cuentas con saldo';
 
   @override
   String get enBancosNota =>
-      'Es lo que anotaste en Mi dinero, no una consulta a tu banco.';
+      'Saldo inicial más lo que registraste. No es una consulta a tu banco: confírmalo en Mi dinero cuando quieras.';
 
   @override
   String get sinDatosTitulo => 'Aún no podemos calcularlo';
@@ -2487,4 +2482,328 @@ class L10nEs extends L10n {
   @override
   String get desBorrarComprado =>
       'Se borran sus precios. El movimiento de la compra, si lo registraste, se queda.';
+
+  @override
+  String notaCaja(String deuda) {
+    return 'Limitado por tu saldo: de lo que tienes en tus cuentas descontamos lo que debes en tarjetas ($deuda) y lo que falta de Base e Impulso.';
+  }
+
+  @override
+  String notaCajaCobro(String monto) {
+    return 'Contamos $monto de ingreso programado que aún no llega.';
+  }
+
+  @override
+  String get notaPlanManda => 'Tus cuentas alcanzan: la cifra la pone tu plan.';
+
+  @override
+  String get enBancosRegistrado => 'Saldo inicial más lo que registraste';
+
+  @override
+  String enBancosConCobro(String monto) {
+    return 'Saldo registrado · llegan $monto este mes';
+  }
+
+  @override
+  String get enBancosFaltaSaldo => 'Falta el saldo de alguna cuenta';
+
+  @override
+  String get mdPatrimonio => 'Patrimonio neto';
+
+  @override
+  String get mdInmediato => 'De uso inmediato';
+
+  @override
+  String get mdInmovilizado => 'Inmovilizado';
+
+  @override
+  String get mdDeudaTarjetas => 'Deuda tarjetas';
+
+  @override
+  String get mdParaUsarHoy => 'para usar hoy';
+
+  @override
+  String mdDesconocidas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cuentas sin saldo no suman: complétalas abajo.',
+      one: '1 cuenta sin saldo no suma: complétala abajo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdTransferir => 'Transferir';
+
+  @override
+  String get mdPagarTarjeta => 'Pagar tarjeta';
+
+  @override
+  String get mdAportar => 'Aportar';
+
+  @override
+  String get mdAnadir => 'Añadir';
+
+  @override
+  String mdAjenas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n cuentas que operas no son tuyas: no suman ni registran movimientos.',
+      one: '1 cuenta que operas no es tuya: no suma ni registra movimientos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdParaUsar => 'Para usar cuando quieras';
+
+  @override
+  String get mdGuardado => 'Guardado hasta una fecha';
+
+  @override
+  String get mdAnadirCuenta => 'Añadir cuenta';
+
+  @override
+  String get mdAnadirTarjeta => 'Añadir tarjeta';
+
+  @override
+  String get mdSinCuentas =>
+      'Añade tus cuentas con el saldo que ves hoy en tu banco. Desde ahí, LEEP suma y resta lo que registras para saber cuánto tienes.';
+
+  @override
+  String get mdSinTarjetas =>
+      'Añade tus tarjetas con sus últimos 4 dígitos: así cada correo del banco cae en la suya y sabes cuánto debes.';
+
+  @override
+  String get mdSinSaldo => 'Sin saldo';
+
+  @override
+  String get mdPlazoFijo => 'Plazo fijo';
+
+  @override
+  String get mdCorriente => 'Día a día';
+
+  @override
+  String get mdAhorro => 'Ahorro';
+
+  @override
+  String get mdEfectivo => 'Efectivo';
+
+  @override
+  String get mdCredito => 'Crédito';
+
+  @override
+  String get mdDebito => 'Débito';
+
+  @override
+  String get mdDebitoTitulo => 'Tarjetas de débito';
+
+  @override
+  String get mdDebitoNota =>
+      'Una tarjeta de débito usa la plata de su cuenta: no lleva saldo propio.';
+
+  @override
+  String get mdDebesHoy => 'Debes hoy';
+
+  @override
+  String mdLineaLibre(String libre, String linea) {
+    return '$libre libres de tu línea de $linea';
+  }
+
+  @override
+  String mdPagasEl(String fecha, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'en $n días',
+      one: 'mañana',
+      zero: 'hoy',
+    );
+    return 'Pagas el $fecha · $_temp0';
+  }
+
+  @override
+  String get mdRegistrarPago => 'Registrar pago';
+
+  @override
+  String get mdVerDetalle => 'Ver detalle';
+
+  @override
+  String get mdCicloEnCurso => 'Ciclo en curso: consumos y pagos';
+
+  @override
+  String get mdEditarCuenta => 'Editar';
+
+  @override
+  String get mdNuevaCuenta => 'Nueva cuenta';
+
+  @override
+  String get mdNuevaTarjeta => 'Nueva tarjeta';
+
+  @override
+  String get mdNuevaSub =>
+      'Con el saldo que ves hoy en tu banco. Si no lo sabes, déjalo vacío: queda como desconocido, nunca como cero.';
+
+  @override
+  String get mdNombreHint => 'Cuenta sueldo, Visa Oro…';
+
+  @override
+  String get mdBanco => 'Banco';
+
+  @override
+  String get mdTipo => 'Tipo';
+
+  @override
+  String get mdUltimos4 => 'Últimos 4 dígitos';
+
+  @override
+  String get mdUltimos4Ayuda =>
+      'Es lo que conecta cada correo del banco con esta cuenta.';
+
+  @override
+  String get mdSaldoHoy => 'Saldo de hoy';
+
+  @override
+  String get mdSaldoAyuda =>
+      'El saldo inicial no cuenta como ingreso. Lo que registres después con fecha anterior no lo cambia.';
+
+  @override
+  String get mdDeudaHoy => 'Deuda de hoy';
+
+  @override
+  String get mdDeudaAyuda =>
+      'Lo que debes hoy en la tarjeta, según tu banco. Vacío arranca en cero y suma lo que llega por el correo.';
+
+  @override
+  String get mdLinea => 'Línea de crédito';
+
+  @override
+  String get mdDiaCierre => 'Día de cierre';
+
+  @override
+  String get mdDiaPago => 'Día de pago';
+
+  @override
+  String get mdActiva => 'Activa';
+
+  @override
+  String get mdNoEsMio => 'Este dinero no es mío';
+
+  @override
+  String get mdNoEsMioSub =>
+      'Para cuentas que operas pero son de otra persona. Sus operaciones no se registran.';
+
+  @override
+  String get mdCuentaCreada => 'Cuenta añadida.';
+
+  @override
+  String get mdCuentaGuardada => 'Cuenta guardada.';
+
+  @override
+  String mdAnulados(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Se quitaron $n movimientos de tus totales.',
+      one: 'Se quitó 1 movimiento de tus totales.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdSaldo => 'Saldo';
+
+  @override
+  String get mdSinSaldoTexto =>
+      'Esta cuenta no tiene saldo inicial: no suma a tu patrimonio ni a «Libre para ti». Ponle el saldo que ves hoy en tu banco.';
+
+  @override
+  String mdSaldoInicial(String cuando) {
+    return 'Saldo inicial · $cuando';
+  }
+
+  @override
+  String mdSaldoVerificado(String cuando) {
+    return 'Saldo verificado · $cuando';
+  }
+
+  @override
+  String get mdSinDeudaInicial => 'Sin deuda inicial';
+
+  @override
+  String get mdDesdeEntonces => 'Movimientos desde entonces';
+
+  @override
+  String mdMovimientosN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n movimientos',
+      one: '1 movimiento',
+      zero: 'ninguno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdAnteriores => 'Registros anteriores';
+
+  @override
+  String get mdAnterioresSaldo => 'no mueven el saldo: ya estaban en él';
+
+  @override
+  String get mdAnterioresDeuda => 'ya estaban en tu deuda';
+
+  @override
+  String get mdNoConsulta =>
+      'Saldo inicial más lo que registraste. No es una consulta a tu banco.';
+
+  @override
+  String get mdConfirmarSaldo => 'Confirmar saldo';
+
+  @override
+  String get mdPonerSaldo => 'Poner saldo';
+
+  @override
+  String get mdConfirmarTexto =>
+      'Escribe lo que ves hoy en tu banco. Pasa a ser el punto de partida: lo anterior ya no lo mueve.';
+
+  @override
+  String get mdSaldoConfirmado => 'Saldo verificado.';
+
+  @override
+  String get mdUltimosMovimientos => 'Últimos movimientos';
+
+  @override
+  String get mdTransferirSub => 'Entre tus cuentas: no es ingreso ni gasto.';
+
+  @override
+  String get mdPagoSub =>
+      'Baja tu deuda y tu cuenta. No es un gasto nuevo: las compras ya contaron.';
+
+  @override
+  String get mdTarjeta => 'Tarjeta';
+
+  @override
+  String get mdDesde => 'Desde';
+
+  @override
+  String get mdHacia => 'Hacia';
+
+  @override
+  String mdTodoLoQueDebes(String monto) {
+    return 'Todo lo que debes: $monto';
+  }
+
+  @override
+  String get mdMismaCuenta => 'Elige dos cuentas distintas.';
+
+  @override
+  String get mdPagoRegistrado => 'Pago registrado.';
+
+  @override
+  String get mdTransferenciaRegistrada => 'Transferencia registrada.';
 }

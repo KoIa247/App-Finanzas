@@ -13,6 +13,7 @@ import '../../domain/meta.dart';
 import '../../domain/movimiento.dart';
 import '../../domain/programado.dart';
 import '../../domain/proyeccion.dart';
+import '../../domain/saldos.dart';
 import '../clasificador/motor_reglas.dart';
 import '../clasificador/suscripciones.dart';
 import '../fx/tipo_cambio.dart';
@@ -31,52 +32,6 @@ class Repositorio {
   // ==========================================================================
   //  DASHBOARD
   // ==========================================================================
-
-  /// El tablero de un mes en una moneda.
-  ///
-  /// Hay un libro por moneda y no se mezclan, asi que el tablero siempre mira
-  /// uno solo: sumar soles con dolares daria un numero que no existe.
-  Future<DatosDashboard> dashboard(String periodo, String moneda) async {
-    final config = await dao.config();
-    final respaldoTc =
-        double.tryParse(config['tc_por_defecto'] ?? '3.75') ?? 3.75;
-    final tc = await fx.para(hoyLima(), respaldo: respaldoTc);
-
-    final cuentas = await dao.cuentas();
-    final categorias = await dao.categorias();
-    final delMes = await dao.movimientos(
-      FiltroMovimientos(periodo: periodo, moneda: moneda),
-    );
-    final todos = await dao.movimientos(FiltroMovimientos(moneda: moneda));
-
-    final ingresos = _suma(delMes, (m) => m.ingreso);
-    final gastos = _suma(delMes, (m) => m.gasto);
-
-    final lineas = await dao.presupuesto(periodo, moneda);
-    final presupuestado = lineas.fold(0.0, (a, l) => a + l.monto);
-
-    return DatosDashboard(
-      periodo: periodo,
-      moneda: moneda,
-      ingresos: redondear(ingresos),
-      gastos: redondear(gastos),
-      presupuestado: redondear(presupuestado),
-      porCategoria: _porCategoria(delMes, categorias),
-      porMedio: _porMedio(delMes, cuentas),
-      evolucion: _evolucion(todos, periodo, 12),
-      ultimos: delMes.take(8).toList(),
-      posicion: await _posicion(tc),
-      avances: await avancesPresupuesto(periodo, moneda),
-      proximosPagos: _proximosPagos(cuentas, delMes),
-      suscripciones: detectarSuscripciones(
-        todos,
-        forzadas: _lista(config['suscripciones_si']),
-        excluidas: _lista(config['suscripciones_no']),
-      ),
-      cobertura: _cobertura(delMes, periodo),
-      pendientes: (await dao.pendientesRevision()).length,
-    );
-  }
 
   // ==========================================================================
   //  INICIO
@@ -113,10 +68,22 @@ class Repositorio {
           )
         : <AlertaInicio>[];
 
-    final foto = await dao.ultimaFotoPatrimonio();
-    final enBancos = foto == null
-        ? null
-        : (moneda == 'USD' ? foto.liquidezUsd : foto.liquidezPen);
+    // La caja: lo de uso inmediato con saldo conocido, la deuda de las
+    // tarjetas y el ingreso programado que llega antes de fin de mes.
+    final s = await saldosDe(moneda);
+    final hayCaja = s.saldos.any((x) => !x.esTarjeta && !x.inmovilizada) &&
+        s.saldos
+            .where((x) => !x.esTarjeta && !x.inmovilizada)
+            .every((x) => x.conocido);
+    var porCobrar = 0.0;
+    if (actual && hayCaja) {
+      final cal = await calendario(moneda, dias: largo - dia);
+      for (final d in cal.calendario.dias) {
+        for (final e in d.eventos) {
+          if (e.entra && e.cuenta) porCobrar += e.monto!;
+        }
+      }
+    }
 
     final activas = metas.where((x) => x.meta.activa).toList();
     return DatosInicio(
@@ -133,8 +100,15 @@ class Repositorio {
       metaPrincipal:
           activas.where((x) => !x.cumplida).firstOrNull ?? activas.firstOrNull,
       hayMetas: activas.isNotEmpty,
-      enBancos: enBancos,
-      fechaBancos: foto?.fecha ?? '',
+      enBancos: hayCaja ? redondear(s.patrimonio.inmediato) : null,
+      cuentasSinSaldo: s.patrimonio.desconocidas,
+      caja: hayCaja
+          ? CajaLibre(
+              enBancos: s.patrimonio.inmediato,
+              deudaTarjetas: s.patrimonio.deudaTarjetas,
+              porCobrar: redondear(porCobrar),
+            )
+          : null,
     );
   }
 
@@ -447,15 +421,17 @@ class Repositorio {
       ));
     }
 
-    final foto = await dao.ultimaFotoPatrimonio();
-    final saldo = foto == null
-        ? null
-        : (moneda == 'USD' ? foto.liquidezUsd : foto.liquidezPen);
+    final s = await saldosDe(moneda);
+    final usables =
+        s.saldos.where((x) => !x.esTarjeta && !x.inmovilizada).toList();
+    final saldo = usables.isNotEmpty && usables.every((x) => x.conocido)
+        ? redondear(s.patrimonio.inmediato)
+        : null;
 
     return DatosCalendario(
       moneda: moneda,
       calendario: Calendario.armar(eventos, saldoInicial: saldo),
-      fechaSaldo: foto?.fecha ?? '',
+      fechaSaldo: saldo == null ? '' : hoyLima(),
       pendientes: (await dao.pendientesRevision())
           .where((x) => x.moneda == moneda)
           .length,
@@ -747,6 +723,141 @@ class Repositorio {
     );
   }
 
+  // ==========================================================================
+  //  MI DINERO
+  // ==========================================================================
+
+  /// El saldo de cada cuenta del libro y el patrimonio que suman.
+  Future<({List<SaldoCuenta> saldos, Patrimonio patrimonio})> saldosDe(
+    String moneda,
+  ) async {
+    final periodo = periodoActual();
+    final cuentas = (await dao.cuentas())
+        .where((c) => c.moneda == moneda && llevaSaldo(c))
+        .toList();
+    final movs = await dao.movimientos();
+    final porCuenta = <String, List<Movimiento>>{};
+    for (final m in movs) {
+      porCuenta.putIfAbsent(m.cuentaId, () => []).add(m);
+      if (m.cuentaDestinoId.isNotEmpty && m.cuentaDestinoId != m.cuentaId) {
+        porCuenta.putIfAbsent(m.cuentaDestinoId, () => []).add(m);
+      }
+    }
+    final saldos = [
+      for (final c in cuentas)
+        calcularSaldo(c, porCuenta[c.id] ?? const [], periodo: periodo),
+    ];
+    final inversiones = (await posiciones())
+        .where((p) => p.moneda == moneda)
+        .fold(0.0, (a, p) => a + p.valorActual);
+    return (
+      saldos: saldos,
+      patrimonio: Patrimonio.de(saldos, inversiones: redondear(inversiones)),
+    );
+  }
+
+  /// Mi dinero: patrimonio, cuentas, tarjetas con su ciclo.
+  Future<DatosMiDinero> miDinero(String moneda) async {
+    final s = await saldosDe(moneda);
+    final hoy = DateTime.parse(hoyLima());
+    final todas = await dao.cuentas();
+    final movs = await dao.movimientos(FiltroMovimientos(moneda: moneda));
+    final ciclos = <String, CicloTarjeta>{};
+    for (final t in s.saldos.where((x) => x.esTarjeta)) {
+      final c = t.cuenta;
+      DateTime? cierre;
+      if ((c.diaCierre ?? 0) > 0) {
+        var f = DateTime(hoy.year, hoy.month, c.diaCierre!.clamp(1, 28));
+        if (!f.isBefore(hoy)) f = DateTime(hoy.year, hoy.month - 1, f.day);
+        cierre = f;
+      }
+      DateTime? pago;
+      if ((c.diaPago ?? 0) > 0) {
+        var f = DateTime(hoy.year, hoy.month, c.diaPago!.clamp(1, 28));
+        if (f.isBefore(hoy)) f = DateTime(hoy.year, hoy.month + 1, f.day);
+        pago = f;
+      }
+      final desde = cierre == null
+          ? '${periodoActual()}-01'
+          : '${cierre.year.toString().padLeft(4, '0')}-${cierre.month.toString().padLeft(2, '0')}-${cierre.day.toString().padLeft(2, '0')}';
+      ciclos[c.id] = CicloTarjeta(
+        ultimoCierre: cierre,
+        proximoPago: pago,
+        movimientos: movs
+            .where((m) =>
+                (m.cuentaId == c.id || m.cuentaDestinoId == c.id) &&
+                m.fecha.compareTo(desde) > 0 &&
+                efectoEn(m, c) != 0)
+            .toList(),
+      );
+    }
+    return DatosMiDinero(
+      moneda: moneda,
+      saldos: s.saldos,
+      patrimonio: s.patrimonio,
+      ciclos: ciclos,
+      debito: todas
+          .where((c) =>
+              c.moneda == moneda &&
+              c.activa &&
+              c.tipo == TipoCuenta.tarjetaDebito)
+          .toList(),
+      ajenas: todas.where((c) => !c.esPropia && c.activa).length,
+    );
+  }
+
+  /// «Confirmar saldo»: lo que ves en tu banco pasa a ser el punto de
+  /// partida. Lo que registres despues con fecha anterior ya no lo mueve.
+  Future<void> confirmarSaldo(Cuenta c, double saldo) => dao.guardarCuenta(
+        c.copyWith(
+          saldoInicial: redondear(saldo),
+          fechaSaldoInicial: ahoraLima(),
+        ),
+      );
+
+  /// Una transferencia entre tus cuentas: no es ingreso ni gasto.
+  Future<void> transferir({
+    required Cuenta origen,
+    required Cuenta destino,
+    required double monto,
+    String? fecha,
+  }) =>
+      crearMovimiento(
+        tipo: TipoMovimiento.transferencia,
+        importe: monto,
+        comercio: destino.nombre,
+        descripcion: '${origen.nombre} → ${destino.nombre}',
+        moneda: origen.moneda,
+        categoria: 'Movimientos internos',
+        subcategoria: 'Transferencia entre cuentas',
+        cuentaId: origen.id,
+        cuentaDestinoId: destino.id,
+        medioPago: MedioPago.transferencia,
+        fecha: fecha,
+      );
+
+  /// El pago de una tarjeta: baja la deuda y la cuenta de origen. No es un
+  /// gasto nuevo: las compras ya contaron al hacerse.
+  Future<void> pagarTarjeta({
+    required Cuenta origen,
+    required Cuenta tarjeta,
+    required double monto,
+    String? fecha,
+  }) =>
+      crearMovimiento(
+        tipo: TipoMovimiento.pagoTarjeta,
+        importe: monto,
+        comercio: tarjeta.nombre,
+        descripcion: '${origen.nombre} → ${tarjeta.nombre}',
+        moneda: tarjeta.moneda,
+        categoria: 'Movimientos internos',
+        subcategoria: 'Pago de tarjeta',
+        cuentaId: origen.id,
+        cuentaDestinoId: tarjeta.id,
+        medioPago: MedioPago.transferencia,
+        fecha: fecha,
+      );
+
   Future<void> guardarProgramado(Programado p) => dao.guardarProgramado(p);
 
   Future<void> borrarProgramado(String id) => dao.borrarProgramado(id);
@@ -955,99 +1066,6 @@ class Repositorio {
       .where((x) => x.isNotEmpty)
       .toList();
 
-  List<CorteCategoria> _porCategoria(
-    List<Movimiento> movs,
-    List<Categoria> categorias,
-  ) {
-    final colores = <String, String>{};
-    final iconos = <String, String>{};
-    for (final c in categorias) {
-      colores.putIfAbsent(c.categoria, () => c.color);
-      iconos.putIfAbsent(c.categoria, () => c.icono);
-    }
-
-    final totales = <String, double>{};
-    final cuentas = <String, int>{};
-    for (final m in movs) {
-      final g = m.gasto;
-      if (g == 0) continue;
-      final k = m.categoria.isEmpty ? 'Sin clasificar' : m.categoria;
-      totales[k] = (totales[k] ?? 0) + g;
-      cuentas[k] = (cuentas[k] ?? 0) + 1;
-    }
-
-    final out = totales.entries
-        .where((e) => e.value > 0)
-        .map((e) => CorteCategoria(
-              categoria: e.key,
-              monto: redondear(e.value),
-              color: colores[e.key] ?? '#94A3B8',
-              icono: iconos[e.key] ?? '',
-              movimientos: cuentas[e.key] ?? 0,
-            ))
-        .toList()
-      ..sort((a, b) => b.monto.compareTo(a.monto));
-    return out;
-  }
-
-  /// Cuanto consumiste con cada medio de pago.
-  ///
-  /// Los pagos de tarjeta y las transferencias entre cuentas propias no cuentan
-  /// aqui porque no son consumo: mover plata de un bolsillo a otro no es gastar.
-  List<ConsumoMedio> _porMedio(List<Movimiento> movs, List<Cuenta> cuentas) {
-    final totales = <String, double>{};
-    final conteo = <String, int>{};
-
-    for (final m in movs) {
-      if (m.gasto <= 0) continue;
-      final k = m.cuentaId.isEmpty ? '(sin cuenta)' : m.cuentaId;
-      totales[k] = (totales[k] ?? 0) + m.gasto;
-      conteo[k] = (conteo[k] ?? 0) + 1;
-    }
-
-    final porId = {for (final c in cuentas) c.id: c};
-    final out = totales.entries.map((e) {
-      final c = porId[e.key];
-      return ConsumoMedio(
-        cuentaId: e.key,
-        nombre: c?.nombre ?? 'Sin cuenta asignada',
-        tipo: c?.tipo ?? '',
-        monto: redondear(e.value),
-        ultimos4: c?.ultimos4 ?? '',
-        movimientos: conteo[e.key] ?? 0,
-        lineaCredito: c?.lineaCredito ?? 0,
-        diaPago: c?.diaPago,
-      );
-    }).toList()
-      ..sort((a, b) => b.monto.compareTo(a.monto));
-    return out;
-  }
-
-  List<PuntoMes> _evolucion(List<Movimiento> movs, String hasta, int n) {
-    final periodos = <String>[];
-    var p = hasta;
-    for (var i = 0; i < n; i++) {
-      periodos.insert(0, p);
-      p = periodoAnterior(p);
-    }
-
-    final ingresos = <String, double>{};
-    final gastos = <String, double>{};
-    for (final m in movs) {
-      final k = m.periodo;
-      ingresos[k] = (ingresos[k] ?? 0) + m.ingreso;
-      gastos[k] = (gastos[k] ?? 0) + m.gasto;
-    }
-
-    return periodos
-        .map((k) => PuntoMes(
-              periodo: k,
-              ingresos: redondear(ingresos[k] ?? 0),
-              gastos: redondear(gastos[k] ?? 0),
-            ))
-        .toList();
-  }
-
   /// Los pagos de tarjeta que se vienen, ordenados por cercania.
   List<ProximoPago> _proximosPagos(
     List<Cuenta> cuentas,
@@ -1083,64 +1101,6 @@ class Repositorio {
     }).toList()
       ..sort((a, b) => a.diasRestantes.compareTo(b.diasRestantes));
     return out;
-  }
-
-  Cobertura _cobertura(List<Movimiento> movs, String periodo) {
-    final anio = int.tryParse(periodo.substring(0, 4)) ?? 2026;
-    final mes =
-        periodo.length >= 7 ? (int.tryParse(periodo.substring(5, 7)) ?? 1) : 1;
-    final hoy = hoyLima();
-
-    // Para el mes en curso solo cuentan los dias transcurridos: reprocharle al
-    // usuario que le falten los correos del 25 cuando hoy es 9 seria absurdo.
-    final total = periodo == periodoActual()
-        ? (int.tryParse(hoy.substring(8, 10)) ?? 1)
-        : diasDelMes(anio, mes);
-
-    final dias = movs.map((m) => m.fecha).toSet();
-    final porCorreo = movs.where((m) => m.fuente == Fuente.email).length;
-
-    return Cobertura(
-      diasConMovimiento: dias.length,
-      diasDelPeriodo: total,
-      movimientosPorCorreo: porCorreo,
-      movimientosManuales: movs.length - porCorreo,
-    );
-  }
-
-  Future<PosicionConsolidada> _posicion(double tc) async {
-    final foto = await dao.ultimaFotoPatrimonio();
-    final inversiones = await posiciones();
-    final invPen = inversiones.fold(0.0, (a, p) {
-      final v = p.valorActual;
-      return a + (p.moneda == 'PEN' ? v : v * tc);
-    });
-
-    if (foto == null) {
-      return PosicionConsolidada(
-        fecha: '',
-        liquidezPen: 0,
-        deudaPen: 0,
-        inversionesPen: redondear(invPen),
-        neto: redondear(invPen),
-        tipoCambio: tc,
-        hayFoto: false,
-      );
-    }
-
-    final liquidez = foto.liquidezPen + foto.liquidezUsd * tc;
-    final deuda =
-        foto.deudaTarjetaPen + foto.deudaTarjetaUsd * tc + foto.otrosPasivosPen;
-
-    return PosicionConsolidada(
-      fecha: foto.fecha,
-      liquidezPen: redondear(liquidez + foto.otrosActivosPen),
-      deudaPen: redondear(deuda),
-      inversionesPen: redondear(invPen),
-      neto: redondear(foto.netoPen(tc, inversionesPen: invPen)),
-      tipoCambio: tc,
-      notas: foto.notas,
-    );
   }
 
   /// Arma un presupuesto con el promedio de los ultimos meses.
@@ -1417,6 +1377,7 @@ class Repositorio {
     String categoria = '',
     String subcategoria = '',
     String cuentaId = '',
+    String cuentaDestinoId = '',
     String medioPago = MedioPago.efectivo,
     String descripcion = '',
     String notas = '',
@@ -1461,6 +1422,7 @@ class Repositorio {
       categoria: cat,
       subcategoria: sub,
       cuentaId: cuentaId,
+      cuentaDestinoId: cuentaDestinoId,
       medioPago: medioPago,
       importePen: redondear(
           await fx.aSoles(importe, moneda, fecha: f, respaldo: respaldoTc)),

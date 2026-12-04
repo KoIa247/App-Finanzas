@@ -477,8 +477,11 @@ class _DetalleLibre extends StatelessWidget {
             ),
           const SizedBox(height: 4),
           Text(
-            '${l.notaReservado(p(lib.baseReservado), p(lib.impulsoReservado))} '
-            '${l.notaSoloPlan}',
+            lib.porCaja
+                ? '${l.notaCaja(p(d.caja!.deudaTarjetas))}'
+                    '${lib.porCobrar > 0 ? ' ${l.notaCajaCobro(p(lib.porCobrar))}' : ''}'
+                : '${l.notaReservado(p(lib.baseReservado), p(lib.impulsoReservado))} '
+                    '${lib.libreCaja == null ? l.notaSoloPlan : l.notaPlanManda}',
             style: TextStyle(fontSize: 11, height: 1.5, color: tenue),
           ),
         ],
@@ -501,6 +504,7 @@ class _FilaBancos extends ConsumerWidget {
     final ink = HeroColores.tinta(context);
     final tenue = ink.withValues(alpha: 0.62);
     final hay = d.enBancos != null;
+    String p(double v) => plataQuiza(v, moneda: d.moneda, tapado: tapado);
 
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 24, 12, 12),
@@ -575,9 +579,12 @@ class _FilaBancos extends ConsumerWidget {
                           const SizedBox(height: 3),
                           Text(
                             hay
-                                ? l.enBancosRegistro(
-                                    fechaCortaL(context, d.fechaBancos))
-                                : l.enBancosSin,
+                                ? (d.caja != null && d.caja!.porCobrar > 0
+                                    ? l.enBancosConCobro(p(d.caja!.porCobrar))
+                                    : l.enBancosRegistrado)
+                                : d.cuentasSinSaldo > 0
+                                    ? l.enBancosFaltaSaldo
+                                    : l.enBancosSin,
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w500,

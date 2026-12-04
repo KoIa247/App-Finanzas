@@ -49,7 +49,7 @@ de ese codigo, que lleva meses probado contra correos reales del BCP.
 ## Como correrlo
 
 Hace falta **Flutter 3.27 o mas nuevo**. Verificado contra Flutter 3.47.3 y
-Dart 3.13.3: `flutter analyze` sin observaciones, **147 pruebas en verde** y APK
+Dart 3.13.3: `flutter analyze` sin observaciones, **155 pruebas en verde** y APK
 de release compilado (55.5 MB, arm64-v8a + armeabi-v7a + x86_64).
 
 Las carpetas `android/` e `ios/` estan en `.gitignore` porque las genera la
@@ -240,16 +240,22 @@ Por eso hay tres barreras, de la mas fuerte a la mas debil:
 3. **Huella** de banco, dia, importe, moneda, comercio y tarjeta. Atrapa los
    reenvios donde el banco cambia el id.
 
-### Por que los saldos los escribes tu
+### De donde sale el saldo de una cuenta
 
-La app **no** deriva tu saldo sumando correos, y es a proposito. El banco no
-notifica el abono del sueldo ni lo que pagas en efectivo, asi que un saldo
-calculado solo con correos siempre estaria mal, y estaria mal en silencio.
+Del saldo que escribes al crearla (el que ves ese dia en tu banco) mas todo lo
+que se registra despues: los correos, lo que anotas a mano, transferencias y
+pagos de tarjeta. Es la regla del prototipo v44, en `lib/domain/saldos.dart`:
 
-Lo que si es exacto y automatico son tus **gastos**, sus categorias y tu
-presupuesto. El patrimonio neto lo copias de la app de tu banco cuando quieras.
-Cuando un mes tiene pocos correos, el Dashboard te lo dice en vez de mostrar un
-numero bonito y falso.
+- Ese saldo ya incluye todo lo anterior. Un registro anotado despues con una
+  fecha anterior cuenta en su mes, pero no vuelve a mover el saldo.
+- «Confirmar saldo» lo pone al dia con tu banco cuando quieras: pasa a ser el
+  nuevo punto de partida.
+- Una cuenta sin saldo queda como desconocida, nunca como cero, y no suma al
+  patrimonio ni a «Libre para ti».
+- La deuda de una tarjeta suma sus compras y resta sus pagos y devoluciones.
+
+No es una consulta al banco: el banco no notifica todo (el sueldo, el
+efectivo), y por eso esta confirmar el saldo.
 
 ---
 
@@ -263,7 +269,7 @@ La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP 
 | **Actividad** | El historial del mes, con busqueda y filtros. |
 | **Plan** | «Este mes»: presupuesto disponible, tu equilibrio con el detalle de cada pilar (y el boton para mudar una categoria entre Base y Disfrute) y los limites por categoria. «Historial»: doce meses, los meses que se salen de la curva y cada anio. «Calendario»: los proximos 30 dias con lo que programaste (sueldo, alquiler, aportes a metas), las suscripciones y los vencimientos de tarjeta, dia por dia y con lo que te quedaria. «Asi cerraras tu mes»: el gasto estimado al cierre con su rango, el grafico dia a dia, como cerraria cada pilar, un simulador de «que pasaria si» y la explicacion de la cuenta. «Deseos» (arriba a la derecha): lo que quieres comprar, con los precios que anotas, un precio objetivo, un plan de compra, su impacto en tu presupuesto y «Ya lo compre». LEEP no consulta tiendas: los precios los anotas tu. |
 | **Metas** | Cada una con su anillo, su plazo y su aporte de un toque. |
-| **Mi dinero** | Cuentas, Tarjetas e Inversiones en tres pestanias. |
+| **Mi dinero** | El patrimonio neto del libro (de uso inmediato, inmovilizado, inversiones, menos la deuda de tarjetas) y Cuentas, Tarjetas e Inversiones. Cada cuenta tiene su saldo y cada tarjeta su deuda, con transferir, pagar tarjeta y confirmar saldo. |
 
 | Donde nacen | |
 |---|---|
@@ -336,10 +342,6 @@ Cubren lo que de verdad se puede romper sin que nadie se de cuenta:
 - **Exportar a CSV.**
 - **Dividir un movimiento** ya esta en el repositorio
   (`Repositorio.dividirMovimiento`) pero todavia no tiene pantalla.
-- **El patrimonio no se parte por moneda.** Los movimientos, el presupuesto y
-  las metas si; el patrimonio sigue consolidando a soles. El prototipo dice que
-  cada moneda deberia llevar su propio portafolio, pero eso toca la tabla
-  `patrimonio` y va aparte.
 - **Ingles en todas las pantallas.** Inicio, la barra y el cajon ya estan en
   ARB. El resto se pasa a medida que cada pantalla llega al v44.
 - **Las fuentes que el prototipo dibuja y no existen.** SBS, BCRP, SMV, BVL y

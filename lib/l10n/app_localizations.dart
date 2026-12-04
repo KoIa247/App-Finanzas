@@ -406,7 +406,7 @@ abstract class L10n {
   /// No description provided for @notaSoloPlan.
   ///
   /// In es, this message translates to:
-  /// **'Sale de tu plan: lo que planificaste para Base e Impulso queda reservado y lo que gastaste en Disfrute ya salió. Tus saldos todavía no entran en esta cifra.'**
+  /// **'Sin saldos conocidos en tus cuentas, sale solo de tu plan. Complétalos en Mi dinero.'**
   String get notaSoloPlan;
 
   /// No description provided for @extraIngreso.
@@ -421,22 +421,16 @@ abstract class L10n {
   /// **'En bancos hoy'**
   String get enBancosHoy;
 
-  /// No description provided for @enBancosRegistro.
-  ///
-  /// In es, this message translates to:
-  /// **'Tu último registro · {fecha}'**
-  String enBancosRegistro(String fecha);
-
   /// No description provided for @enBancosSin.
   ///
   /// In es, this message translates to:
-  /// **'Aún no registras tus saldos'**
+  /// **'Aún no añades cuentas con saldo'**
   String get enBancosSin;
 
   /// No description provided for @enBancosNota.
   ///
   /// In es, this message translates to:
-  /// **'Es lo que anotaste en Mi dinero, no una consulta a tu banco.'**
+  /// **'Saldo inicial más lo que registraste. No es una consulta a tu banco: confírmalo en Mi dinero cuando quieras.'**
   String get enBancosNota;
 
   /// No description provided for @sinDatosTitulo.
@@ -3841,6 +3835,516 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Se borran sus precios. El movimiento de la compra, si lo registraste, se queda.'**
   String get desBorrarComprado;
+
+  /// No description provided for @notaCaja.
+  ///
+  /// In es, this message translates to:
+  /// **'Limitado por tu saldo: de lo que tienes en tus cuentas descontamos lo que debes en tarjetas ({deuda}) y lo que falta de Base e Impulso.'**
+  String notaCaja(String deuda);
+
+  /// No description provided for @notaCajaCobro.
+  ///
+  /// In es, this message translates to:
+  /// **'Contamos {monto} de ingreso programado que aún no llega.'**
+  String notaCajaCobro(String monto);
+
+  /// No description provided for @notaPlanManda.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus cuentas alcanzan: la cifra la pone tu plan.'**
+  String get notaPlanManda;
+
+  /// No description provided for @enBancosRegistrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo inicial más lo que registraste'**
+  String get enBancosRegistrado;
+
+  /// No description provided for @enBancosConCobro.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo registrado · llegan {monto} este mes'**
+  String enBancosConCobro(String monto);
+
+  /// No description provided for @enBancosFaltaSaldo.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta el saldo de alguna cuenta'**
+  String get enBancosFaltaSaldo;
+
+  /// No description provided for @mdPatrimonio.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrimonio neto'**
+  String get mdPatrimonio;
+
+  /// No description provided for @mdInmediato.
+  ///
+  /// In es, this message translates to:
+  /// **'De uso inmediato'**
+  String get mdInmediato;
+
+  /// No description provided for @mdInmovilizado.
+  ///
+  /// In es, this message translates to:
+  /// **'Inmovilizado'**
+  String get mdInmovilizado;
+
+  /// No description provided for @mdDeudaTarjetas.
+  ///
+  /// In es, this message translates to:
+  /// **'Deuda tarjetas'**
+  String get mdDeudaTarjetas;
+
+  /// No description provided for @mdParaUsarHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'para usar hoy'**
+  String get mdParaUsarHoy;
+
+  /// No description provided for @mdDesconocidas.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 cuenta sin saldo no suma: complétala abajo.} other{{n} cuentas sin saldo no suman: complétalas abajo.}}'**
+  String mdDesconocidas(int n);
+
+  /// No description provided for @mdTransferir.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferir'**
+  String get mdTransferir;
+
+  /// No description provided for @mdPagarTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagar tarjeta'**
+  String get mdPagarTarjeta;
+
+  /// No description provided for @mdAportar.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportar'**
+  String get mdAportar;
+
+  /// No description provided for @mdAnadir.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get mdAnadir;
+
+  /// No description provided for @mdAjenas.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 cuenta que operas no es tuya: no suma ni registra movimientos.} other{{n} cuentas que operas no son tuyas: no suman ni registran movimientos.}}'**
+  String mdAjenas(int n);
+
+  /// No description provided for @mdParaUsar.
+  ///
+  /// In es, this message translates to:
+  /// **'Para usar cuando quieras'**
+  String get mdParaUsar;
+
+  /// No description provided for @mdGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado hasta una fecha'**
+  String get mdGuardado;
+
+  /// No description provided for @mdAnadirCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir cuenta'**
+  String get mdAnadirCuenta;
+
+  /// No description provided for @mdAnadirTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir tarjeta'**
+  String get mdAnadirTarjeta;
+
+  /// No description provided for @mdSinCuentas.
+  ///
+  /// In es, this message translates to:
+  /// **'Añade tus cuentas con el saldo que ves hoy en tu banco. Desde ahí, LEEP suma y resta lo que registras para saber cuánto tienes.'**
+  String get mdSinCuentas;
+
+  /// No description provided for @mdSinTarjetas.
+  ///
+  /// In es, this message translates to:
+  /// **'Añade tus tarjetas con sus últimos 4 dígitos: así cada correo del banco cae en la suya y sabes cuánto debes.'**
+  String get mdSinTarjetas;
+
+  /// No description provided for @mdSinSaldo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin saldo'**
+  String get mdSinSaldo;
+
+  /// No description provided for @mdPlazoFijo.
+  ///
+  /// In es, this message translates to:
+  /// **'Plazo fijo'**
+  String get mdPlazoFijo;
+
+  /// No description provided for @mdCorriente.
+  ///
+  /// In es, this message translates to:
+  /// **'Día a día'**
+  String get mdCorriente;
+
+  /// No description provided for @mdAhorro.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro'**
+  String get mdAhorro;
+
+  /// No description provided for @mdEfectivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectivo'**
+  String get mdEfectivo;
+
+  /// No description provided for @mdCredito.
+  ///
+  /// In es, this message translates to:
+  /// **'Crédito'**
+  String get mdCredito;
+
+  /// No description provided for @mdDebito.
+  ///
+  /// In es, this message translates to:
+  /// **'Débito'**
+  String get mdDebito;
+
+  /// No description provided for @mdDebitoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjetas de débito'**
+  String get mdDebitoTitulo;
+
+  /// No description provided for @mdDebitoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Una tarjeta de débito usa la plata de su cuenta: no lleva saldo propio.'**
+  String get mdDebitoNota;
+
+  /// No description provided for @mdDebesHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes hoy'**
+  String get mdDebesHoy;
+
+  /// No description provided for @mdLineaLibre.
+  ///
+  /// In es, this message translates to:
+  /// **'{libre} libres de tu línea de {linea}'**
+  String mdLineaLibre(String libre, String linea);
+
+  /// No description provided for @mdPagasEl.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagas el {fecha} · {n, plural, =0{hoy} =1{mañana} other{en {n} días}}'**
+  String mdPagasEl(String fecha, int n);
+
+  /// No description provided for @mdRegistrarPago.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar pago'**
+  String get mdRegistrarPago;
+
+  /// No description provided for @mdVerDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver detalle'**
+  String get mdVerDetalle;
+
+  /// No description provided for @mdCicloEnCurso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ciclo en curso: consumos y pagos'**
+  String get mdCicloEnCurso;
+
+  /// No description provided for @mdEditarCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get mdEditarCuenta;
+
+  /// No description provided for @mdNuevaCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva cuenta'**
+  String get mdNuevaCuenta;
+
+  /// No description provided for @mdNuevaTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva tarjeta'**
+  String get mdNuevaTarjeta;
+
+  /// No description provided for @mdNuevaSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Con el saldo que ves hoy en tu banco. Si no lo sabes, déjalo vacío: queda como desconocido, nunca como cero.'**
+  String get mdNuevaSub;
+
+  /// No description provided for @mdNombreHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta sueldo, Visa Oro…'**
+  String get mdNombreHint;
+
+  /// No description provided for @mdBanco.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco'**
+  String get mdBanco;
+
+  /// No description provided for @mdTipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get mdTipo;
+
+  /// No description provided for @mdUltimos4.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos 4 dígitos'**
+  String get mdUltimos4;
+
+  /// No description provided for @mdUltimos4Ayuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Es lo que conecta cada correo del banco con esta cuenta.'**
+  String get mdUltimos4Ayuda;
+
+  /// No description provided for @mdSaldoHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo de hoy'**
+  String get mdSaldoHoy;
+
+  /// No description provided for @mdSaldoAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'El saldo inicial no cuenta como ingreso. Lo que registres después con fecha anterior no lo cambia.'**
+  String get mdSaldoAyuda;
+
+  /// No description provided for @mdDeudaHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Deuda de hoy'**
+  String get mdDeudaHoy;
+
+  /// No description provided for @mdDeudaAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que debes hoy en la tarjeta, según tu banco. Vacío arranca en cero y suma lo que llega por el correo.'**
+  String get mdDeudaAyuda;
+
+  /// No description provided for @mdLinea.
+  ///
+  /// In es, this message translates to:
+  /// **'Línea de crédito'**
+  String get mdLinea;
+
+  /// No description provided for @mdDiaCierre.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de cierre'**
+  String get mdDiaCierre;
+
+  /// No description provided for @mdDiaPago.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de pago'**
+  String get mdDiaPago;
+
+  /// No description provided for @mdActiva.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa'**
+  String get mdActiva;
+
+  /// No description provided for @mdNoEsMio.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dinero no es mío'**
+  String get mdNoEsMio;
+
+  /// No description provided for @mdNoEsMioSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Para cuentas que operas pero son de otra persona. Sus operaciones no se registran.'**
+  String get mdNoEsMioSub;
+
+  /// No description provided for @mdCuentaCreada.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta añadida.'**
+  String get mdCuentaCreada;
+
+  /// No description provided for @mdCuentaGuardada.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta guardada.'**
+  String get mdCuentaGuardada;
+
+  /// No description provided for @mdAnulados.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Se quitó 1 movimiento de tus totales.} other{Se quitaron {n} movimientos de tus totales.}}'**
+  String mdAnulados(int n);
+
+  /// No description provided for @mdSaldo.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo'**
+  String get mdSaldo;
+
+  /// No description provided for @mdSinSaldoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta cuenta no tiene saldo inicial: no suma a tu patrimonio ni a «Libre para ti». Ponle el saldo que ves hoy en tu banco.'**
+  String get mdSinSaldoTexto;
+
+  /// No description provided for @mdSaldoInicial.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo inicial · {cuando}'**
+  String mdSaldoInicial(String cuando);
+
+  /// No description provided for @mdSaldoVerificado.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo verificado · {cuando}'**
+  String mdSaldoVerificado(String cuando);
+
+  /// No description provided for @mdSinDeudaInicial.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin deuda inicial'**
+  String get mdSinDeudaInicial;
+
+  /// No description provided for @mdDesdeEntonces.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos desde entonces'**
+  String get mdDesdeEntonces;
+
+  /// No description provided for @mdMovimientosN.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =0{ninguno} =1{1 movimiento} other{{n} movimientos}}'**
+  String mdMovimientosN(int n);
+
+  /// No description provided for @mdAnteriores.
+  ///
+  /// In es, this message translates to:
+  /// **'Registros anteriores'**
+  String get mdAnteriores;
+
+  /// No description provided for @mdAnterioresSaldo.
+  ///
+  /// In es, this message translates to:
+  /// **'no mueven el saldo: ya estaban en él'**
+  String get mdAnterioresSaldo;
+
+  /// No description provided for @mdAnterioresDeuda.
+  ///
+  /// In es, this message translates to:
+  /// **'ya estaban en tu deuda'**
+  String get mdAnterioresDeuda;
+
+  /// No description provided for @mdNoConsulta.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo inicial más lo que registraste. No es una consulta a tu banco.'**
+  String get mdNoConsulta;
+
+  /// No description provided for @mdConfirmarSaldo.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar saldo'**
+  String get mdConfirmarSaldo;
+
+  /// No description provided for @mdPonerSaldo.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner saldo'**
+  String get mdPonerSaldo;
+
+  /// No description provided for @mdConfirmarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe lo que ves hoy en tu banco. Pasa a ser el punto de partida: lo anterior ya no lo mueve.'**
+  String get mdConfirmarTexto;
+
+  /// No description provided for @mdSaldoConfirmado.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo verificado.'**
+  String get mdSaldoConfirmado;
+
+  /// No description provided for @mdUltimosMovimientos.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos movimientos'**
+  String get mdUltimosMovimientos;
+
+  /// No description provided for @mdTransferirSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre tus cuentas: no es ingreso ni gasto.'**
+  String get mdTransferirSub;
+
+  /// No description provided for @mdPagoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja tu deuda y tu cuenta. No es un gasto nuevo: las compras ya contaron.'**
+  String get mdPagoSub;
+
+  /// No description provided for @mdTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjeta'**
+  String get mdTarjeta;
+
+  /// No description provided for @mdDesde.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde'**
+  String get mdDesde;
+
+  /// No description provided for @mdHacia.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacia'**
+  String get mdHacia;
+
+  /// No description provided for @mdTodoLoQueDebes.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo lo que debes: {monto}'**
+  String mdTodoLoQueDebes(String monto);
+
+  /// No description provided for @mdMismaCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige dos cuentas distintas.'**
+  String get mdMismaCuenta;
+
+  /// No description provided for @mdPagoRegistrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago registrado.'**
+  String get mdPagoRegistrado;
+
+  /// No description provided for @mdTransferenciaRegistrada.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencia registrada.'**
+  String get mdTransferenciaRegistrada;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

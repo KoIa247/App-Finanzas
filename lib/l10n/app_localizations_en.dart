@@ -195,7 +195,7 @@ class L10nEn extends L10n {
 
   @override
   String get notaSoloPlan =>
-      'It comes from your plan: what you planned for Base and Boost stays reserved, and what you spent on Joy is already gone. Your balances aren\'t part of this figure yet.';
+      'Without known balances in your accounts, it comes only from your plan. Fill them in in My money.';
 
   @override
   String extraIngreso(String monto) {
@@ -206,16 +206,11 @@ class L10nEn extends L10n {
   String get enBancosHoy => 'In your banks today';
 
   @override
-  String enBancosRegistro(String fecha) {
-    return 'Your last record · $fecha';
-  }
-
-  @override
-  String get enBancosSin => 'You haven\'t recorded your balances yet';
+  String get enBancosSin => 'You haven\'t added accounts with a balance yet';
 
   @override
   String get enBancosNota =>
-      'It\'s what you noted in My money, not a query to your bank.';
+      'Starting balance plus what you recorded. It isn\'t a query to your bank: confirm it in My money whenever you like.';
 
   @override
   String get sinDatosTitulo => 'We can\'t calculate it yet';
@@ -2474,4 +2469,333 @@ class L10nEn extends L10n {
   @override
   String get desBorrarComprado =>
       'Its prices are deleted. The purchase transaction, if you recorded it, stays.';
+
+  @override
+  String notaCaja(String deuda) {
+    return 'Limited by your balance: from what is in your accounts we subtract what you owe on cards ($deuda) and what Base and Boost still need.';
+  }
+
+  @override
+  String notaCajaCobro(String monto) {
+    return 'We count $monto of scheduled income that hasn\'t arrived yet.';
+  }
+
+  @override
+  String get notaPlanManda =>
+      'Your accounts cover it: your plan sets the figure.';
+
+  @override
+  String get enBancosRegistrado => 'Starting balance plus what you recorded';
+
+  @override
+  String enBancosConCobro(String monto) {
+    return 'Recorded balance · $monto coming this month';
+  }
+
+  @override
+  String get enBancosFaltaSaldo => 'Some account is missing its balance';
+
+  @override
+  String get mdPatrimonio => 'Net worth';
+
+  @override
+  String get mdInmediato => 'Ready to use';
+
+  @override
+  String get mdInmovilizado => 'Locked away';
+
+  @override
+  String get mdDeudaTarjetas => 'Card debt';
+
+  @override
+  String get mdParaUsarHoy => 'usable today';
+
+  @override
+  String mdDesconocidas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n accounts without a balance aren\'t counted: fill them in below.',
+      one: '1 account without a balance isn\'t counted: fill it in below.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdTransferir => 'Transfer';
+
+  @override
+  String get mdPagarTarjeta => 'Pay card';
+
+  @override
+  String get mdAportar => 'Contribute';
+
+  @override
+  String get mdAnadir => 'Add';
+
+  @override
+  String mdAjenas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n accounts you operate aren\'t yours: they don\'t count or record transactions.',
+      one:
+          '1 account you operate isn\'t yours: it doesn\'t count or record transactions.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdParaUsar => 'Use whenever you want';
+
+  @override
+  String get mdGuardado => 'Saved until a date';
+
+  @override
+  String get mdAnadirCuenta => 'Add account';
+
+  @override
+  String get mdAnadirTarjeta => 'Add card';
+
+  @override
+  String get mdSinCuentas =>
+      'Add your accounts with the balance you see in your bank today. From there, LEEP adds and subtracts what you record to know how much you have.';
+
+  @override
+  String get mdSinTarjetas =>
+      'Add your cards with their last 4 digits: that way each bank email lands on the right one and you know what you owe.';
+
+  @override
+  String get mdSinSaldo => 'No balance';
+
+  @override
+  String get mdPlazoFijo => 'Fixed-term deposit';
+
+  @override
+  String get mdCorriente => 'Checking';
+
+  @override
+  String get mdAhorro => 'Savings';
+
+  @override
+  String get mdEfectivo => 'Cash';
+
+  @override
+  String get mdCredito => 'Credit';
+
+  @override
+  String get mdDebito => 'Debit';
+
+  @override
+  String get mdDebitoTitulo => 'Debit cards';
+
+  @override
+  String get mdDebitoNota =>
+      'A debit card uses its account\'s money: it has no balance of its own.';
+
+  @override
+  String get mdDebesHoy => 'You owe today';
+
+  @override
+  String mdLineaLibre(String libre, String linea) {
+    return '$libre free on your $linea line';
+  }
+
+  @override
+  String mdPagasEl(String fecha, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'in $n days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return 'Due $fecha · $_temp0';
+  }
+
+  @override
+  String get mdRegistrarPago => 'Record payment';
+
+  @override
+  String get mdVerDetalle => 'See details';
+
+  @override
+  String get mdCicloEnCurso => 'Current cycle: purchases and payments';
+
+  @override
+  String get mdEditarCuenta => 'Edit';
+
+  @override
+  String get mdNuevaCuenta => 'New account';
+
+  @override
+  String get mdNuevaTarjeta => 'New card';
+
+  @override
+  String get mdNuevaSub =>
+      'With the balance you see in your bank today. If you don\'t know it, leave it empty: it stays unknown, never zero.';
+
+  @override
+  String get mdNombreHint => 'Salary account, Visa Gold…';
+
+  @override
+  String get mdBanco => 'Bank';
+
+  @override
+  String get mdTipo => 'Type';
+
+  @override
+  String get mdUltimos4 => 'Last 4 digits';
+
+  @override
+  String get mdUltimos4Ayuda =>
+      'It\'s what links each bank email to this account.';
+
+  @override
+  String get mdSaldoHoy => 'Today\'s balance';
+
+  @override
+  String get mdSaldoAyuda =>
+      'A starting balance never counts as income. Anything you record later with an earlier date won\'t change it.';
+
+  @override
+  String get mdDeudaHoy => 'Today\'s debt';
+
+  @override
+  String get mdDeudaAyuda =>
+      'What you owe on the card today, per your bank. Empty starts at zero and adds what comes by email.';
+
+  @override
+  String get mdLinea => 'Credit line';
+
+  @override
+  String get mdDiaCierre => 'Closing day';
+
+  @override
+  String get mdDiaPago => 'Payment day';
+
+  @override
+  String get mdActiva => 'Active';
+
+  @override
+  String get mdNoEsMio => 'This money isn\'t mine';
+
+  @override
+  String get mdNoEsMioSub =>
+      'For accounts you operate that belong to someone else. Their transactions aren\'t recorded.';
+
+  @override
+  String get mdCuentaCreada => 'Account added.';
+
+  @override
+  String get mdCuentaGuardada => 'Account saved.';
+
+  @override
+  String mdAnulados(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions removed from your totals.',
+      one: '1 transaction removed from your totals.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdSaldo => 'Balance';
+
+  @override
+  String get mdSinSaldoTexto =>
+      'This account has no starting balance: it doesn\'t count toward your net worth or «Yours to spend». Enter the balance you see in your bank today.';
+
+  @override
+  String mdSaldoInicial(String cuando) {
+    return 'Starting balance · $cuando';
+  }
+
+  @override
+  String mdSaldoVerificado(String cuando) {
+    return 'Verified balance · $cuando';
+  }
+
+  @override
+  String get mdSinDeudaInicial => 'No starting debt';
+
+  @override
+  String get mdDesdeEntonces => 'Transactions since then';
+
+  @override
+  String mdMovimientosN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions',
+      one: '1 transaction',
+      zero: 'none',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mdAnteriores => 'Earlier entries';
+
+  @override
+  String get mdAnterioresSaldo =>
+      'don\'t move the balance: they were already in it';
+
+  @override
+  String get mdAnterioresDeuda => 'were already in your debt';
+
+  @override
+  String get mdNoConsulta =>
+      'Starting balance plus what you recorded. It isn\'t a query to your bank.';
+
+  @override
+  String get mdConfirmarSaldo => 'Confirm balance';
+
+  @override
+  String get mdPonerSaldo => 'Set balance';
+
+  @override
+  String get mdConfirmarTexto =>
+      'Enter what you see in your bank today. It becomes the starting point: earlier entries won\'t move it.';
+
+  @override
+  String get mdSaldoConfirmado => 'Balance verified.';
+
+  @override
+  String get mdUltimosMovimientos => 'Latest transactions';
+
+  @override
+  String get mdTransferirSub =>
+      'Between your accounts: it isn\'t income or spending.';
+
+  @override
+  String get mdPagoSub =>
+      'Lowers your debt and your account. It isn\'t new spending: the purchases already counted.';
+
+  @override
+  String get mdTarjeta => 'Card';
+
+  @override
+  String get mdDesde => 'From';
+
+  @override
+  String get mdHacia => 'To';
+
+  @override
+  String mdTodoLoQueDebes(String monto) {
+    return 'All you owe: $monto';
+  }
+
+  @override
+  String get mdMismaCuenta => 'Choose two different accounts.';
+
+  @override
+  String get mdPagoRegistrado => 'Payment recorded.';
+
+  @override
+  String get mdTransferenciaRegistrada => 'Transfer recorded.';
 }

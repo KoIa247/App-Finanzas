@@ -231,13 +231,6 @@ class RevisionNotifier extends Notifier<int> {
 //  DATOS DERIVADOS
 // ============================================================================
 
-final dashboardProvider = FutureProvider<DatosDashboard>((ref) {
-  ref.watch(revisionProvider);
-  return ref
-      .watch(repositorioProvider)
-      .dashboard(ref.watch(periodoProvider), ref.watch(monedaProvider));
-});
-
 final inicioProvider = FutureProvider<DatosInicio>((ref) {
   ref.watch(revisionProvider);
   return ref
@@ -260,6 +253,11 @@ final calendarioProvider = FutureProvider<DatosCalendario>((ref) {
 final proyeccionProvider = FutureProvider<DatosProyeccion>((ref) {
   ref.watch(revisionProvider);
   return ref.watch(repositorioProvider).proyeccion(ref.watch(monedaProvider));
+});
+
+final miDineroProvider = FutureProvider<DatosMiDinero>((ref) {
+  ref.watch(revisionProvider);
+  return ref.watch(repositorioProvider).miDinero(ref.watch(monedaProvider));
 });
 
 final deseosProvider = FutureProvider<DatosDeseos>((ref) {
@@ -335,11 +333,6 @@ final metasProvider = FutureProvider<List<AvanceMeta>>((ref) {
 final posicionesProvider = FutureProvider<List<PosicionInversion>>((ref) {
   ref.watch(revisionProvider);
   return ref.watch(repositorioProvider).posiciones();
-});
-
-final patrimonioProvider = FutureProvider<List<FotoPatrimonio>>((ref) {
-  ref.watch(revisionProvider);
-  return ref.watch(daoProvider).patrimonio();
 });
 
 /// Filtros de la pantalla de movimientos.

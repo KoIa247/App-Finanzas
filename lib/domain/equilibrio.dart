@@ -197,6 +197,22 @@ class Equilibrio {
       math.max(0, planDe(Pilar.impulso) - aportado);
 }
 
+/// Lo que hay en caja para limitar «Libre para ti».
+class CajaLibre {
+  const CajaLibre({
+    required this.enBancos,
+    this.deudaTarjetas = 0,
+    this.porCobrar = 0,
+  });
+
+  /// En cuentas de uso inmediato.
+  final double enBancos;
+  final double deudaTarjetas;
+
+  /// Ingreso programado entre hoy y fin de mes.
+  final double porCobrar;
+}
+
 /// Por que «Libre para ti» quedo en rojo. Se nombra la causa mas grande.
 enum CausaDeficit { base, impulso, disfrute }
 
@@ -207,13 +223,16 @@ enum CausaDeficit { base, impulso, disfrute }
 /// reserva lo mayor entre el plan y lo ya usado de Base e Impulso, y se resta
 /// lo que ya se gasto en Disfrute.
 ///
-/// El prototipo ademas la limita por la caja (saldo en bancos menos tarjetas
-/// y reservas). Esta app todavia no calcula saldos por cuenta, asi que esa
-/// segunda mitad queda fuera hasta que Mi dinero la tenga: mejor una cifra
-/// que dice de donde sale que una que mezcla un saldo viejo.
+/// Y la limita por la caja (`libreCaja`): lo que hay en tus cuentas, mas el
+/// ingreso programado que llega antes de fin de mes, menos la deuda de las
+/// tarjetas y lo que falta de Base e Impulso. Manda la menor de las dos.
+/// Sin saldos conocidos, solo vale el plan.
 class LibreParaTi {
   const LibreParaTi._({
     required this.libre,
+    required this.librePlan,
+    required this.libreCaja,
+    required this.porCobrar,
     required this.baseReservado,
     required this.impulsoReservado,
     required this.gastadoDisfrute,
@@ -221,13 +240,27 @@ class LibreParaTi {
     required this.exceso,
   });
 
-  factory LibreParaTi.de(Equilibrio e) {
+  factory LibreParaTi.de(Equilibrio e, {CajaLibre? caja}) {
     final ing = e.plan.ingreso;
     final basePlan = e.planDe(Pilar.base);
     final impPlan = e.planDe(Pilar.impulso);
     final baseRes = math.max(basePlan, e.gastoBase);
     final impRes = math.max(impPlan, e.aportado);
-    final libre = ing - baseRes - impRes - e.gastoDisfrute;
+    final librePlan = ing - baseRes - impRes - e.gastoDisfrute;
+
+    double? libreCaja;
+    if (caja != null) {
+      final baseRest = math.max(0.0, basePlan - e.gastoBase);
+      final impRest = math.max(0.0, impPlan - e.aportado);
+      libreCaja = caja.enBancos +
+          caja.porCobrar -
+          caja.deudaTarjetas -
+          baseRest -
+          impRest;
+    }
+    final libre = libreCaja != null && libreCaja < librePlan
+        ? libreCaja
+        : librePlan;
 
     CausaDeficit? causa;
     var exceso = 0.0;
@@ -249,6 +282,9 @@ class LibreParaTi {
 
     return LibreParaTi._(
       libre: libre,
+      librePlan: librePlan,
+      libreCaja: libreCaja,
+      porCobrar: caja?.porCobrar ?? 0,
       baseReservado: baseRes,
       impulsoReservado: impRes,
       gastadoDisfrute: e.gastoDisfrute,
@@ -258,6 +294,18 @@ class LibreParaTi {
   }
 
   final double libre;
+
+  /// Lo que deja el plan.
+  final double librePlan;
+
+  /// Lo que deja la caja. Null sin saldos conocidos.
+  final double? libreCaja;
+
+  /// Ingreso programado que todavia no llega este mes.
+  final double porCobrar;
+
+  /// Si la cifra la puso la caja y no el plan.
+  bool get porCaja => libreCaja != null && libreCaja! < librePlan;
   final double baseReservado;
   final double impulsoReservado;
   final double gastadoDisfrute;

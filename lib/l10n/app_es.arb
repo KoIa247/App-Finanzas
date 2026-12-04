@@ -127,7 +127,7 @@
       }
     }
   },
-  "notaSoloPlan": "Sale de tu plan: lo que planificaste para Base e Impulso queda reservado y lo que gastaste en Disfrute ya salió. Tus saldos todavía no entran en esta cifra.",
+  "notaSoloPlan": "Sin saldos conocidos en tus cuentas, sale solo de tu plan. Complétalos en Mi dinero.",
   "extraIngreso": "Entró {monto} más de lo planificado. Súbelo en tu plan si quieres sumarlo a Libre para ti.",
   "@extraIngreso": {
     "placeholders": {
@@ -137,16 +137,8 @@
     }
   },
   "enBancosHoy": "En bancos hoy",
-  "enBancosRegistro": "Tu último registro · {fecha}",
-  "@enBancosRegistro": {
-    "placeholders": {
-      "fecha": {
-        "type": "String"
-      }
-    }
-  },
-  "enBancosSin": "Aún no registras tus saldos",
-  "enBancosNota": "Es lo que anotaste en Mi dinero, no una consulta a tu banco.",
+  "enBancosSin": "Aún no añades cuentas con saldo",
+  "enBancosNota": "Saldo inicial más lo que registraste. No es una consulta a tu banco: confírmalo en Mi dinero cuando quieras.",
   "sinDatosTitulo": "Aún no podemos calcularlo",
   "sinDatosTexto": "Necesitamos tu ingreso del mes y tus primeros gastos. Mientras tanto, no te mostramos una cifra inventada.",
   "fijarIngreso": "Fijar mi ingreso",
@@ -2080,5 +2072,180 @@
   "desBorrar": "Borrar",
   "desBorrarTitulo": "¿Borrar este producto?",
   "desBorrarTexto": "Se borran también los precios que anotaste.",
-  "desBorrarComprado": "Se borran sus precios. El movimiento de la compra, si lo registraste, se queda."
+  "desBorrarComprado": "Se borran sus precios. El movimiento de la compra, si lo registraste, se queda.",
+  "notaCaja": "Limitado por tu saldo: de lo que tienes en tus cuentas descontamos lo que debes en tarjetas ({deuda}) y lo que falta de Base e Impulso.",
+  "@notaCaja": {
+    "placeholders": {
+      "deuda": {
+        "type": "String"
+      }
+    }
+  },
+  "notaCajaCobro": "Contamos {monto} de ingreso programado que aún no llega.",
+  "@notaCajaCobro": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "notaPlanManda": "Tus cuentas alcanzan: la cifra la pone tu plan.",
+  "enBancosRegistrado": "Saldo inicial más lo que registraste",
+  "enBancosConCobro": "Saldo registrado · llegan {monto} este mes",
+  "@enBancosConCobro": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "enBancosFaltaSaldo": "Falta el saldo de alguna cuenta",
+  "mdPatrimonio": "Patrimonio neto",
+  "mdInmediato": "De uso inmediato",
+  "mdInmovilizado": "Inmovilizado",
+  "mdDeudaTarjetas": "Deuda tarjetas",
+  "mdParaUsarHoy": "para usar hoy",
+  "mdDesconocidas": "{n, plural, =1{1 cuenta sin saldo no suma: complétala abajo.} other{{n} cuentas sin saldo no suman: complétalas abajo.}}",
+  "@mdDesconocidas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mdTransferir": "Transferir",
+  "mdPagarTarjeta": "Pagar tarjeta",
+  "mdAportar": "Aportar",
+  "mdAnadir": "Añadir",
+  "mdAjenas": "{n, plural, =1{1 cuenta que operas no es tuya: no suma ni registra movimientos.} other{{n} cuentas que operas no son tuyas: no suman ni registran movimientos.}}",
+  "@mdAjenas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mdParaUsar": "Para usar cuando quieras",
+  "mdGuardado": "Guardado hasta una fecha",
+  "mdAnadirCuenta": "Añadir cuenta",
+  "mdAnadirTarjeta": "Añadir tarjeta",
+  "mdSinCuentas": "Añade tus cuentas con el saldo que ves hoy en tu banco. Desde ahí, LEEP suma y resta lo que registras para saber cuánto tienes.",
+  "mdSinTarjetas": "Añade tus tarjetas con sus últimos 4 dígitos: así cada correo del banco cae en la suya y sabes cuánto debes.",
+  "mdSinSaldo": "Sin saldo",
+  "mdPlazoFijo": "Plazo fijo",
+  "mdCorriente": "Día a día",
+  "mdAhorro": "Ahorro",
+  "mdEfectivo": "Efectivo",
+  "mdCredito": "Crédito",
+  "mdDebito": "Débito",
+  "mdDebitoTitulo": "Tarjetas de débito",
+  "mdDebitoNota": "Una tarjeta de débito usa la plata de su cuenta: no lleva saldo propio.",
+  "mdDebesHoy": "Debes hoy",
+  "mdLineaLibre": "{libre} libres de tu línea de {linea}",
+  "@mdLineaLibre": {
+    "placeholders": {
+      "libre": {
+        "type": "String"
+      },
+      "linea": {
+        "type": "String"
+      }
+    }
+  },
+  "mdPagasEl": "Pagas el {fecha} · {n, plural, =0{hoy} =1{mañana} other{en {n} días}}",
+  "@mdPagasEl": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mdRegistrarPago": "Registrar pago",
+  "mdVerDetalle": "Ver detalle",
+  "mdCicloEnCurso": "Ciclo en curso: consumos y pagos",
+  "mdEditarCuenta": "Editar",
+  "mdNuevaCuenta": "Nueva cuenta",
+  "mdNuevaTarjeta": "Nueva tarjeta",
+  "mdNuevaSub": "Con el saldo que ves hoy en tu banco. Si no lo sabes, déjalo vacío: queda como desconocido, nunca como cero.",
+  "mdNombreHint": "Cuenta sueldo, Visa Oro…",
+  "mdBanco": "Banco",
+  "mdTipo": "Tipo",
+  "mdUltimos4": "Últimos 4 dígitos",
+  "mdUltimos4Ayuda": "Es lo que conecta cada correo del banco con esta cuenta.",
+  "mdSaldoHoy": "Saldo de hoy",
+  "mdSaldoAyuda": "El saldo inicial no cuenta como ingreso. Lo que registres después con fecha anterior no lo cambia.",
+  "mdDeudaHoy": "Deuda de hoy",
+  "mdDeudaAyuda": "Lo que debes hoy en la tarjeta, según tu banco. Vacío arranca en cero y suma lo que llega por el correo.",
+  "mdLinea": "Línea de crédito",
+  "mdDiaCierre": "Día de cierre",
+  "mdDiaPago": "Día de pago",
+  "mdActiva": "Activa",
+  "mdNoEsMio": "Este dinero no es mío",
+  "mdNoEsMioSub": "Para cuentas que operas pero son de otra persona. Sus operaciones no se registran.",
+  "mdCuentaCreada": "Cuenta añadida.",
+  "mdCuentaGuardada": "Cuenta guardada.",
+  "mdAnulados": "{n, plural, =1{Se quitó 1 movimiento de tus totales.} other{Se quitaron {n} movimientos de tus totales.}}",
+  "@mdAnulados": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mdSaldo": "Saldo",
+  "mdSinSaldoTexto": "Esta cuenta no tiene saldo inicial: no suma a tu patrimonio ni a «Libre para ti». Ponle el saldo que ves hoy en tu banco.",
+  "mdSaldoInicial": "Saldo inicial · {cuando}",
+  "@mdSaldoInicial": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
+  "mdSaldoVerificado": "Saldo verificado · {cuando}",
+  "@mdSaldoVerificado": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
+  "mdSinDeudaInicial": "Sin deuda inicial",
+  "mdDesdeEntonces": "Movimientos desde entonces",
+  "mdMovimientosN": "{n, plural, =0{ninguno} =1{1 movimiento} other{{n} movimientos}}",
+  "@mdMovimientosN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mdAnteriores": "Registros anteriores",
+  "mdAnterioresSaldo": "no mueven el saldo: ya estaban en él",
+  "mdAnterioresDeuda": "ya estaban en tu deuda",
+  "mdNoConsulta": "Saldo inicial más lo que registraste. No es una consulta a tu banco.",
+  "mdConfirmarSaldo": "Confirmar saldo",
+  "mdPonerSaldo": "Poner saldo",
+  "mdConfirmarTexto": "Escribe lo que ves hoy en tu banco. Pasa a ser el punto de partida: lo anterior ya no lo mueve.",
+  "mdSaldoConfirmado": "Saldo verificado.",
+  "mdUltimosMovimientos": "Últimos movimientos",
+  "mdTransferirSub": "Entre tus cuentas: no es ingreso ni gasto.",
+  "mdPagoSub": "Baja tu deuda y tu cuenta. No es un gasto nuevo: las compras ya contaron.",
+  "mdTarjeta": "Tarjeta",
+  "mdDesde": "Desde",
+  "mdHacia": "Hacia",
+  "mdTodoLoQueDebes": "Todo lo que debes: {monto}",
+  "@mdTodoLoQueDebes": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "mdMismaCuenta": "Elige dos cuentas distintas.",
+  "mdPagoRegistrado": "Pago registrado.",
+  "mdTransferenciaRegistrada": "Transferencia registrada."
 }
