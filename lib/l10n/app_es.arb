@@ -518,7 +518,6 @@
   },
   "planRegistradoMes": "Registrado este mes",
   "planComprometido": "Comprometido",
-  "planComprometidoSubs": "Suscripciones aún por cobrar",
   "planNadaConFecha": "Nada con fecha este mes",
   "planDisponible": "Disponible",
   "planSinTocarComprometido": "Sin tocar lo comprometido",
@@ -752,5 +751,146 @@
         "type": "int"
       }
     }
-  }
+  },
+  "planCalendario": "Calendario",
+  "planComprometidoNota": "Suscripciones y pagos programados por venir",
+  "planProgramado": "Programado",
+  "planProgramadoNota": "Aportes con fecha este mes",
+  "calTituloPen": "Próximos 30 días · libro en soles",
+  "calTituloUsd": "Próximos 30 días · libro en dólares",
+  "calSaldoHoy": "Saldo hoy",
+  "calEn30": "En 30 días",
+  "calSiTodoSale": "Si todo sale como está programado",
+  "calSinIngresos": "Sin ingresos programados",
+  "calEntran": "Entran",
+  "calSalen": "Salen",
+  "calSinSaldo": "Registra tus saldos en Mi dinero y te diremos cuánto te quedaría cada día.",
+  "calSinImporte": "{n, plural, =1{1 movimiento sin importe confirmado no entra en la cuenta.} other{{n} movimientos sin importe confirmado no entran en la cuenta.}}",
+  "@calSinImporte": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calFalta": "Podrías necesitar {monto} adicionales para cubrir tus pagos del {fecha}. Sale solo de montos confirmados.",
+  "@calFalta": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "calPendientes": "{n, plural, =1{1 movimiento del correo por revisar. No entra hasta que lo confirmes.} other{{n} movimientos del correo por revisar. No entran hasta que los confirmes.}}",
+  "@calPendientes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calSinIngresosTexto": "Sin ingresos programados: programa tu sueldo para ver cuánto te quedaría.",
+  "calVacio": "Nada con fecha en los próximos 30 días. Programa tu sueldo, el alquiler o un aporte y aquí verás cuándo entra y sale cada cosa.",
+  "calPie": "Lo programado no crea movimientos: cuando llegue, regístralo como siempre. Los pagos de tarjeta salen según tu estado de cuenta. Soles y dólares nunca se suman.",
+  "calManana": "Mañana",
+  "calQuedaria": "Quedaría {monto}",
+  "@calQuedaria": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "calNeto": "Neto {monto}",
+  "@calNeto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "calUnaVez": "Una vez",
+  "calCadaMes": "Cada mes",
+  "calCadaQuincena": "Cada quincena",
+  "calCadaAnio": "Cada año",
+  "calSuscripcion": "Suscripción",
+  "calTarjeta": "Vence el pago",
+  "calAMeta": "a {meta}",
+  "@calAMeta": {
+    "placeholders": {
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "calSinImporteCorto": "Sin importe",
+  "calSegunEstado": "según tu estado de cuenta",
+  "calNoEntra": "no entra en la cuenta",
+  "calPasaMeta": "pasa a tu meta",
+  "calPagoTarjeta": "Pago de {tarjeta}",
+  "@calPagoTarjeta": {
+    "placeholders": {
+      "tarjeta": {
+        "type": "String"
+      }
+    }
+  },
+  "progTitulo": "Programar un movimiento",
+  "progTituloEditar": "Editar movimiento programado",
+  "progSubPen": "Se guarda en tu libro en soles. No crea ningún movimiento hasta que ocurra.",
+  "progSubUsd": "Se guarda en tu libro en dólares. No crea ningún movimiento hasta que ocurra.",
+  "progIngreso": "Ingreso",
+  "progGasto": "Gasto",
+  "progAporte": "Aporte a meta",
+  "progMeta": "Meta",
+  "progSinMetas": "Aún no tienes metas. Créala en Metas y vuelve a programar su aporte.",
+  "progNombre": "Nombre",
+  "progNombreIngreso": "Sueldo, cliente, alquiler cobrado…",
+  "progNombreGasto": "Alquiler, colegio, cuota…",
+  "progNombreAporte": "Aporte a tu meta",
+  "progMonto": "Monto",
+  "progMontoNota": "Si aún no sabes el monto, déjalo vacío: se verá como «Sin importe» y no entrará en la cuenta.",
+  "progCategoria": "Categoría",
+  "progSinCategoria": "Sin categoría (cuenta en Base)",
+  "progCadaCuanto": "Cada cuánto",
+  "progUna": "Una vez",
+  "progMensual": "Mensual",
+  "progQuincenal": "Quincenal",
+  "progAnual": "Anual",
+  "progDia": "Día del mes",
+  "progSeraEl": "Será el {fecha}",
+  "@progSeraEl": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "progProximoCae": "El próximo cae el {fecha}",
+  "@progProximoCae": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "progProgramar": "Programar",
+  "progGuardar": "Guardar cambios",
+  "progQuitar": "Quitar del calendario",
+  "progPrimeroMeta": "Primero crea una meta",
+  "progPonleNombre": "Ponle nombre",
+  "progAporteA": "Aporte a {meta}",
+  "@progAporteA": {
+    "placeholders": {
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "progAgregado": "Lo agregamos a tu calendario.",
+  "progActualizado": "Calendario actualizado.",
+  "progQuitado": "Lo quitamos del calendario."
 }

@@ -3,10 +3,12 @@ import '../../core/numeros.dart';
 import '../../core/texto.dart';
 import '../../domain/catalogo.dart';
 import '../../domain/enums.dart';
+import '../../domain/calendario.dart';
 import '../../domain/equilibrio.dart';
 import '../../domain/finanzas.dart';
 import '../../domain/meta.dart';
 import '../../domain/movimiento.dart';
+import '../../domain/programado.dart';
 import '../clasificador/motor_reglas.dart';
 import '../clasificador/suscripciones.dart';
 import '../fx/tipo_cambio.dart';
@@ -308,6 +310,27 @@ class Repositorio {
       }
     }
 
+    // Y lo programado en el Calendario que cae entre hoy y fin de mes. Un
+    // ingreso no se compromete: es lo que llega.
+    var cImp = 0.0;
+    if (m.actual) {
+      final hoy = DateTime.parse(hoyLima());
+      final quedan = m.largo - m.dia;
+      for (final x in await dao.programados(moneda)) {
+        if (!x.conMonto || x.tipo == TipoProgramado.ingreso) continue;
+        final veces = x.ocurrencias(hoy, quedan).length;
+        if (veces == 0) continue;
+        final monto = x.monto! * veces;
+        if (x.tipo == TipoProgramado.aporte) {
+          cImp += monto;
+        } else if (reglas.de(x.categoria, x.subcategoria) == Pilar.disfrute) {
+          cDisf += monto;
+        } else {
+          cBase += monto;
+        }
+      }
+    }
+
     // El gasto medio de los meses cerrados, para «Tu historia».
     final todos = await dao.movimientos(FiltroMovimientos(moneda: moneda));
     final gastoMes = <String, double>{};
@@ -333,6 +356,7 @@ class Repositorio {
       comprometido: Comprometido(
         base: redondear(cBase),
         disfrute: redondear(cDisf),
+        impulso: redondear(cImp),
       ),
       movimientos: gastos,
       sinClasificar: sinClasificar,
@@ -350,6 +374,94 @@ class Repositorio {
       promedioGasto: redondear(promedio),
     );
   }
+
+  // ==========================================================================
+  //  CALENDARIO
+  // ==========================================================================
+
+  /// Los proximos [dias] de un libro: lo programado, las suscripciones y los
+  /// pagos de tarjeta.
+  Future<DatosCalendario> calendario(String moneda, {int dias = 30}) async {
+    final config = await dao.config();
+    final hoy = DateTime.parse(hoyLima());
+    final periodo = periodoActual();
+    final dia = hoy.day;
+    final eventos = <EventoCalendario>[];
+
+    final metas = {for (final x in await dao.metas(moneda)) x.id: x.nombre};
+    final programados = await dao.programados(moneda);
+    for (final x in programados) {
+      final tipo = switch (x.tipo) {
+        TipoProgramado.ingreso => TipoEvento.ingreso,
+        TipoProgramado.gasto => TipoEvento.gasto,
+        TipoProgramado.aporte => TipoEvento.aporte,
+      };
+      for (final f in x.ocurrencias(hoy, dias)) {
+        eventos.add(EventoCalendario(
+          fecha: f,
+          tipo: tipo,
+          titulo: x.nombre,
+          monto: x.conMonto ? x.monto : null,
+          recurrencia: x.recurrencia,
+          programado: x,
+          detalle: metas[x.metaId] ?? '',
+        ));
+      }
+    }
+
+    // Suscripciones: su dia de cada mes, salvo la de este mes si ya se cobro.
+    final fin = hoy.add(Duration(days: dias));
+    for (final x in await _suscripcionesDelMes(moneda, periodo, dia, config)) {
+      for (final k in [0, 1, 2]) {
+        if (k == 0 && x.cobrada) continue;
+        final ultimo = DateTime(hoy.year, hoy.month + k + 1, 0).day;
+        final f = DateTime(
+            hoy.year, hoy.month + k, x.s.diaAproximado.clamp(1, ultimo));
+        if (f.isBefore(hoy) || f.isAfter(fin)) continue;
+        eventos.add(EventoCalendario(
+          fecha: f,
+          tipo: TipoEvento.suscripcion,
+          titulo: x.s.comercio,
+          monto: x.monto,
+        ));
+      }
+    }
+
+    // Pagos de tarjeta: la fecha se sabe, el monto es el del estado de cuenta
+    // y esta app todavia no lo calcula. Se muestran sin importe.
+    final cuentas = await dao.cuentas();
+    final delMes = await dao
+        .movimientos(FiltroMovimientos(periodo: periodo, moneda: moneda));
+    final deEsteLibro =
+        cuentas.where((c) => c.moneda == moneda).map((c) => c.id).toSet();
+    for (final p in _proximosPagos(cuentas, delMes)) {
+      if (!deEsteLibro.contains(p.cuentaId) || p.diasRestantes > dias) continue;
+      eventos.add(EventoCalendario(
+        fecha: hoy.add(Duration(days: p.diasRestantes)),
+        tipo: TipoEvento.tarjeta,
+        titulo: p.nombre,
+      ));
+    }
+
+    final foto = await dao.ultimaFotoPatrimonio();
+    final saldo = foto == null
+        ? null
+        : (moneda == 'USD' ? foto.liquidezUsd : foto.liquidezPen);
+
+    return DatosCalendario(
+      moneda: moneda,
+      calendario: Calendario.armar(eventos, saldoInicial: saldo),
+      fechaSaldo: foto?.fecha ?? '',
+      pendientes: (await dao.pendientesRevision())
+          .where((x) => x.moneda == moneda)
+          .length,
+      metas: metas,
+    );
+  }
+
+  Future<void> guardarProgramado(Programado p) => dao.guardarProgramado(p);
+
+  Future<void> borrarProgramado(String id) => dao.borrarProgramado(id);
 
   /// Mueve una subcategoria, o una categoria entera si [subcategoria] es
   /// null, a otro pilar. Mover la categoria entera borra lo que se habia

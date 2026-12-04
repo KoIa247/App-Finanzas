@@ -252,6 +252,11 @@ final planProvider = FutureProvider<DatosPlan>((ref) {
       .plan(ref.watch(periodoProvider), ref.watch(monedaProvider));
 });
 
+final calendarioProvider = FutureProvider<DatosCalendario>((ref) {
+  ref.watch(revisionProvider);
+  return ref.watch(repositorioProvider).calendario(ref.watch(monedaProvider));
+});
+
 final historialProvider = FutureProvider<DatosHistorial>((ref) {
   ref.watch(revisionProvider);
   return ref.watch(repositorioProvider).historial(ref.watch(monedaProvider));

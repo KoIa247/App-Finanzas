@@ -629,9 +629,6 @@ class L10nEn extends L10n {
   String get planComprometido => 'Committed';
 
   @override
-  String get planComprometidoSubs => 'Subscriptions still to be charged';
-
-  @override
   String get planNadaConFecha => 'Nothing scheduled this month';
 
   @override
@@ -919,4 +916,251 @@ class L10nEn extends L10n {
     );
     return '$anio has $_temp0, so its total doesn\'t compare head-on with closed years; the savings rate does.';
   }
+
+  @override
+  String get planCalendario => 'Calendar';
+
+  @override
+  String get planComprometidoNota =>
+      'Subscriptions and scheduled payments to come';
+
+  @override
+  String get planProgramado => 'Scheduled';
+
+  @override
+  String get planProgramadoNota => 'Contributions dated this month';
+
+  @override
+  String get calTituloPen => 'Next 30 days · soles book';
+
+  @override
+  String get calTituloUsd => 'Next 30 days · dollars book';
+
+  @override
+  String get calSaldoHoy => 'Balance today';
+
+  @override
+  String get calEn30 => 'In 30 days';
+
+  @override
+  String get calSiTodoSale => 'If everything goes as scheduled';
+
+  @override
+  String get calSinIngresos => 'No scheduled income';
+
+  @override
+  String get calEntran => 'In';
+
+  @override
+  String get calSalen => 'Out';
+
+  @override
+  String get calSinSaldo =>
+      'Record your balances in My money and we\'ll tell you how much you\'d have left each day.';
+
+  @override
+  String calSinImporte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items without a confirmed amount aren\'t counted.',
+      one: '1 item without a confirmed amount isn\'t counted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calFalta(String monto, String fecha) {
+    return 'You might need $monto more to cover your payments on $fecha. It only uses confirmed amounts.';
+  }
+
+  @override
+  String calPendientes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n email transactions to review. They aren\'t counted until you confirm them.',
+      one:
+          '1 email transaction to review. It isn\'t counted until you confirm it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calSinIngresosTexto =>
+      'No scheduled income: schedule your salary to see how much you\'d have left.';
+
+  @override
+  String get calVacio =>
+      'Nothing dated in the next 30 days. Schedule your salary, rent or a contribution and you\'ll see here when each one comes in or goes out.';
+
+  @override
+  String get calPie =>
+      'Scheduled items don\'t create transactions: when they happen, record them as usual. Card payments follow your statement. Soles and dollars are never added together.';
+
+  @override
+  String get calManana => 'Tomorrow';
+
+  @override
+  String calQuedaria(String monto) {
+    return 'You\'d have $monto';
+  }
+
+  @override
+  String calNeto(String monto) {
+    return 'Net $monto';
+  }
+
+  @override
+  String get calUnaVez => 'Once';
+
+  @override
+  String get calCadaMes => 'Every month';
+
+  @override
+  String get calCadaQuincena => 'Every two weeks';
+
+  @override
+  String get calCadaAnio => 'Every year';
+
+  @override
+  String get calSuscripcion => 'Subscription';
+
+  @override
+  String get calTarjeta => 'Payment due';
+
+  @override
+  String calAMeta(String meta) {
+    return 'to $meta';
+  }
+
+  @override
+  String get calSinImporteCorto => 'No amount';
+
+  @override
+  String get calSegunEstado => 'per your statement';
+
+  @override
+  String get calNoEntra => 'isn\'t counted';
+
+  @override
+  String get calPasaMeta => 'goes to your goal';
+
+  @override
+  String calPagoTarjeta(String tarjeta) {
+    return '$tarjeta payment';
+  }
+
+  @override
+  String get progTitulo => 'Schedule a transaction';
+
+  @override
+  String get progTituloEditar => 'Edit scheduled transaction';
+
+  @override
+  String get progSubPen =>
+      'It\'s saved in your soles book. It doesn\'t create any transaction until it happens.';
+
+  @override
+  String get progSubUsd =>
+      'It\'s saved in your dollars book. It doesn\'t create any transaction until it happens.';
+
+  @override
+  String get progIngreso => 'Income';
+
+  @override
+  String get progGasto => 'Expense';
+
+  @override
+  String get progAporte => 'Goal contribution';
+
+  @override
+  String get progMeta => 'Goal';
+
+  @override
+  String get progSinMetas =>
+      'You don\'t have goals yet. Create one in Goals and come back to schedule its contribution.';
+
+  @override
+  String get progNombre => 'Name';
+
+  @override
+  String get progNombreIngreso => 'Salary, client, rent received…';
+
+  @override
+  String get progNombreGasto => 'Rent, school, installment…';
+
+  @override
+  String get progNombreAporte => 'Contribution to your goal';
+
+  @override
+  String get progMonto => 'Amount';
+
+  @override
+  String get progMontoNota =>
+      'If you don\'t know the amount yet, leave it empty: it\'ll show as «No amount» and won\'t be counted.';
+
+  @override
+  String get progCategoria => 'Category';
+
+  @override
+  String get progSinCategoria => 'No category (counts in Base)';
+
+  @override
+  String get progCadaCuanto => 'How often';
+
+  @override
+  String get progUna => 'Once';
+
+  @override
+  String get progMensual => 'Monthly';
+
+  @override
+  String get progQuincenal => 'Biweekly';
+
+  @override
+  String get progAnual => 'Yearly';
+
+  @override
+  String get progDia => 'Day of the month';
+
+  @override
+  String progSeraEl(String fecha) {
+    return 'It\'ll be on $fecha';
+  }
+
+  @override
+  String progProximoCae(String fecha) {
+    return 'The next one falls on $fecha';
+  }
+
+  @override
+  String get progProgramar => 'Schedule';
+
+  @override
+  String get progGuardar => 'Save changes';
+
+  @override
+  String get progQuitar => 'Remove from calendar';
+
+  @override
+  String get progPrimeroMeta => 'Create a goal first';
+
+  @override
+  String get progPonleNombre => 'Give it a name';
+
+  @override
+  String progAporteA(String meta) {
+    return 'Contribution to $meta';
+  }
+
+  @override
+  String get progAgregado => 'Added to your calendar.';
+
+  @override
+  String get progActualizado => 'Calendar updated.';
+
+  @override
+  String get progQuitado => 'Removed from your calendar.';
 }

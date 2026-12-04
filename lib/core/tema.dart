@@ -286,8 +286,8 @@ ThemeData construirTema(Brightness brillo) {
         borderRadius: BorderRadius.circular(radioCampo),
         borderSide: BorderSide(color: t.marca, width: 1.6),
       ),
-      labelStyle: TextStyle(color: t.apagado),
-      hintStyle: TextStyle(color: t.apagado),
+      labelStyle: TextStyle(fontFamily: fuenteTexto, color: t.apagado),
+      hintStyle: TextStyle(fontFamily: fuenteTexto, color: t.apagado),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -344,14 +344,15 @@ ThemeData construirTema(Brightness brillo) {
     chipTheme: ChipThemeData(
       backgroundColor: t.superficie2,
       side: BorderSide(color: t.borde),
-      labelStyle: TextStyle(color: t.tinta2, fontSize: 13),
+      labelStyle:
+          TextStyle(fontFamily: fuenteTexto, color: t.tinta2, fontSize: 13),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radioPastilla),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: t.tinta,
-      contentTextStyle: TextStyle(color: t.plano),
+      contentTextStyle: TextStyle(fontFamily: fuenteTexto, color: t.plano),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radioCampo),
@@ -372,7 +373,8 @@ ThemeData construirTema(Brightness brillo) {
         fontSize: 15,
         fontWeight: FontWeight.w600,
       ),
-      subtitleTextStyle: TextStyle(color: t.apagado, fontSize: 13),
+      subtitleTextStyle:
+          TextStyle(fontFamily: fuenteTexto, color: t.apagado, fontSize: 13),
     ),
   );
 }

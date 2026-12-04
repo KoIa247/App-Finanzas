@@ -7,12 +7,12 @@ import '../../core/tema.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/piezas.dart';
+import 'plan_calendario.dart';
 import 'plan_historial.dart';
 import 'plan_mes.dart';
 
-/// Las vistas de Plan. El prototipo v44 tiene tres; el Calendario llega con
-/// los movimientos programados.
-enum VistaPlan { mes, historial }
+/// Las tres vistas de Plan del prototipo v44.
+enum VistaPlan { mes, calendario, historial }
 
 final vistaPlanProvider =
     NotifierProvider<VistaPlanNotifier, VistaPlan>(VistaPlanNotifier.new);
@@ -68,6 +68,7 @@ class PantallaPlan extends ConsumerWidget {
             relleno: true,
             opciones: {
               VistaPlan.mes: l.planEsteMes,
+              VistaPlan.calendario: l.planCalendario,
               VistaPlan.historial: l.planHistorial,
             },
             alCambiar: (v) => ref.read(vistaPlanProvider.notifier).ir(v),
@@ -76,6 +77,7 @@ class PantallaPlan extends ConsumerWidget {
         Expanded(
           child: switch (vista) {
             VistaPlan.mes => const PlanMes(),
+            VistaPlan.calendario => const PlanCalendario(),
             VistaPlan.historial => const PlanHistorial(),
           },
         ),

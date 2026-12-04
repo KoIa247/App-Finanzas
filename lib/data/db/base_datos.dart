@@ -17,7 +17,7 @@ class BaseDatos {
 
   static final BaseDatos instancia = BaseDatos._();
 
-  static const int _version = 6;
+  static const int _version = 7;
 
   Database? _db;
 
@@ -62,6 +62,7 @@ class BaseDatos {
     if (desde < 4) await _v4OrdenDeAlimentacion(d);
     if (desde < 5) await _v5IngresosDeLeep(d);
     if (desde < 6) await _v6Metas(d);
+    if (desde < 7) await _v7Programados(d);
   }
 
   /// v3: las categorias pasan a los colores de Leep.
@@ -107,6 +108,29 @@ class BaseDatos {
         whereArgs: ['Cafeteria', '#9E4420']);
 
     await b.commit(noResult: true);
+  }
+
+  /// v7: los movimientos programados del Calendario.
+  ///
+  /// El monto admite nulo a proposito: "luz y agua" tiene fecha pero no
+  /// importe hasta que llega el recibo, y un cero se confundiria con algo
+  /// gratis.
+  Future<void> _v7Programados(Database d) async {
+    await d.execute('''
+      CREATE TABLE IF NOT EXISTS programados (
+        id             TEXT PRIMARY KEY,
+        tipo           TEXT NOT NULL DEFAULT 'GASTO',
+        nombre         TEXT NOT NULL,
+        fecha          TEXT NOT NULL,
+        monto          REAL,
+        moneda         TEXT NOT NULL DEFAULT 'PEN',
+        recurrencia    TEXT NOT NULL DEFAULT 'MENSUAL',
+        meta_id        TEXT DEFAULT '',
+        categoria      TEXT DEFAULT '',
+        subcategoria   TEXT DEFAULT '',
+        fecha_creacion TEXT DEFAULT ''
+      )
+    ''');
   }
 
   /// v6: las metas de ahorro.
@@ -385,6 +409,22 @@ class BaseDatos {
     ''');
 
     b.execute('''
+      CREATE TABLE IF NOT EXISTS programados (
+        id             TEXT PRIMARY KEY,
+        tipo           TEXT NOT NULL DEFAULT 'GASTO',
+        nombre         TEXT NOT NULL,
+        fecha          TEXT NOT NULL,
+        monto          REAL,
+        moneda         TEXT NOT NULL DEFAULT 'PEN',
+        recurrencia    TEXT NOT NULL DEFAULT 'MENSUAL',
+        meta_id        TEXT DEFAULT '',
+        categoria      TEXT DEFAULT '',
+        subcategoria   TEXT DEFAULT '',
+        fecha_creacion TEXT DEFAULT ''
+      )
+    ''');
+
+    b.execute('''
       CREATE TABLE inversiones (
         id              TEXT PRIMARY KEY,
         fecha           TEXT NOT NULL,
@@ -519,7 +559,7 @@ class BaseDatos {
     final tablas = [
       'movimientos', 'cuentas', 'categorias', 'reglas', 'remitentes',
       'presupuesto', 'metas', 'aportes_meta', 'inversiones', 'activos',
-      'plantillas_ingreso',
+      'plantillas_ingreso', 'programados',
       'patrimonio', 'tipo_cambio', 'config', 'log',
     ];
     final b = d.batch();

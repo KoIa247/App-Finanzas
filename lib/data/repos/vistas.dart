@@ -1,3 +1,4 @@
+import '../../domain/calendario.dart';
 import '../../domain/equilibrio.dart';
 import '../../domain/meta.dart';
 import '../../domain/finanzas.dart';
@@ -507,4 +508,28 @@ class DatosHistorial {
       vacio ? null : ultimos.reduce((a, b) => b.quedo > a.quedo ? b : a);
   MesHistorial? get masAjustado =>
       vacio ? null : ultimos.reduce((a, b) => b.quedo < a.quedo ? b : a);
+}
+
+/// El Calendario de Plan: los proximos treinta dias de un libro.
+class DatosCalendario {
+  const DatosCalendario({
+    required this.moneda,
+    required this.calendario,
+    required this.fechaSaldo,
+    required this.pendientes,
+    required this.metas,
+  });
+
+  final String moneda;
+  final Calendario calendario;
+
+  /// De cuando es el saldo inicial: el ultimo registro de Mi dinero. Vacio
+  /// si no hay saldo.
+  final String fechaSaldo;
+
+  /// Movimientos del correo por revisar en este libro.
+  final int pendientes;
+
+  /// Las metas activas del libro, id -> nombre, para programar aportes.
+  final Map<String, String> metas;
 }

@@ -634,9 +634,6 @@ class L10nEs extends L10n {
   String get planComprometido => 'Comprometido';
 
   @override
-  String get planComprometidoSubs => 'Suscripciones aún por cobrar';
-
-  @override
   String get planNadaConFecha => 'Nada con fecha este mes';
 
   @override
@@ -923,4 +920,251 @@ class L10nEs extends L10n {
     );
     return '$anio va con $_temp0, así que su total no se compara de frente con los años cerrados; la tasa de ahorro sí.';
   }
+
+  @override
+  String get planCalendario => 'Calendario';
+
+  @override
+  String get planComprometidoNota =>
+      'Suscripciones y pagos programados por venir';
+
+  @override
+  String get planProgramado => 'Programado';
+
+  @override
+  String get planProgramadoNota => 'Aportes con fecha este mes';
+
+  @override
+  String get calTituloPen => 'Próximos 30 días · libro en soles';
+
+  @override
+  String get calTituloUsd => 'Próximos 30 días · libro en dólares';
+
+  @override
+  String get calSaldoHoy => 'Saldo hoy';
+
+  @override
+  String get calEn30 => 'En 30 días';
+
+  @override
+  String get calSiTodoSale => 'Si todo sale como está programado';
+
+  @override
+  String get calSinIngresos => 'Sin ingresos programados';
+
+  @override
+  String get calEntran => 'Entran';
+
+  @override
+  String get calSalen => 'Salen';
+
+  @override
+  String get calSinSaldo =>
+      'Registra tus saldos en Mi dinero y te diremos cuánto te quedaría cada día.';
+
+  @override
+  String calSinImporte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n movimientos sin importe confirmado no entran en la cuenta.',
+      one: '1 movimiento sin importe confirmado no entra en la cuenta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calFalta(String monto, String fecha) {
+    return 'Podrías necesitar $monto adicionales para cubrir tus pagos del $fecha. Sale solo de montos confirmados.';
+  }
+
+  @override
+  String calPendientes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n movimientos del correo por revisar. No entran hasta que los confirmes.',
+      one:
+          '1 movimiento del correo por revisar. No entra hasta que lo confirmes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calSinIngresosTexto =>
+      'Sin ingresos programados: programa tu sueldo para ver cuánto te quedaría.';
+
+  @override
+  String get calVacio =>
+      'Nada con fecha en los próximos 30 días. Programa tu sueldo, el alquiler o un aporte y aquí verás cuándo entra y sale cada cosa.';
+
+  @override
+  String get calPie =>
+      'Lo programado no crea movimientos: cuando llegue, regístralo como siempre. Los pagos de tarjeta salen según tu estado de cuenta. Soles y dólares nunca se suman.';
+
+  @override
+  String get calManana => 'Mañana';
+
+  @override
+  String calQuedaria(String monto) {
+    return 'Quedaría $monto';
+  }
+
+  @override
+  String calNeto(String monto) {
+    return 'Neto $monto';
+  }
+
+  @override
+  String get calUnaVez => 'Una vez';
+
+  @override
+  String get calCadaMes => 'Cada mes';
+
+  @override
+  String get calCadaQuincena => 'Cada quincena';
+
+  @override
+  String get calCadaAnio => 'Cada año';
+
+  @override
+  String get calSuscripcion => 'Suscripción';
+
+  @override
+  String get calTarjeta => 'Vence el pago';
+
+  @override
+  String calAMeta(String meta) {
+    return 'a $meta';
+  }
+
+  @override
+  String get calSinImporteCorto => 'Sin importe';
+
+  @override
+  String get calSegunEstado => 'según tu estado de cuenta';
+
+  @override
+  String get calNoEntra => 'no entra en la cuenta';
+
+  @override
+  String get calPasaMeta => 'pasa a tu meta';
+
+  @override
+  String calPagoTarjeta(String tarjeta) {
+    return 'Pago de $tarjeta';
+  }
+
+  @override
+  String get progTitulo => 'Programar un movimiento';
+
+  @override
+  String get progTituloEditar => 'Editar movimiento programado';
+
+  @override
+  String get progSubPen =>
+      'Se guarda en tu libro en soles. No crea ningún movimiento hasta que ocurra.';
+
+  @override
+  String get progSubUsd =>
+      'Se guarda en tu libro en dólares. No crea ningún movimiento hasta que ocurra.';
+
+  @override
+  String get progIngreso => 'Ingreso';
+
+  @override
+  String get progGasto => 'Gasto';
+
+  @override
+  String get progAporte => 'Aporte a meta';
+
+  @override
+  String get progMeta => 'Meta';
+
+  @override
+  String get progSinMetas =>
+      'Aún no tienes metas. Créala en Metas y vuelve a programar su aporte.';
+
+  @override
+  String get progNombre => 'Nombre';
+
+  @override
+  String get progNombreIngreso => 'Sueldo, cliente, alquiler cobrado…';
+
+  @override
+  String get progNombreGasto => 'Alquiler, colegio, cuota…';
+
+  @override
+  String get progNombreAporte => 'Aporte a tu meta';
+
+  @override
+  String get progMonto => 'Monto';
+
+  @override
+  String get progMontoNota =>
+      'Si aún no sabes el monto, déjalo vacío: se verá como «Sin importe» y no entrará en la cuenta.';
+
+  @override
+  String get progCategoria => 'Categoría';
+
+  @override
+  String get progSinCategoria => 'Sin categoría (cuenta en Base)';
+
+  @override
+  String get progCadaCuanto => 'Cada cuánto';
+
+  @override
+  String get progUna => 'Una vez';
+
+  @override
+  String get progMensual => 'Mensual';
+
+  @override
+  String get progQuincenal => 'Quincenal';
+
+  @override
+  String get progAnual => 'Anual';
+
+  @override
+  String get progDia => 'Día del mes';
+
+  @override
+  String progSeraEl(String fecha) {
+    return 'Será el $fecha';
+  }
+
+  @override
+  String progProximoCae(String fecha) {
+    return 'El próximo cae el $fecha';
+  }
+
+  @override
+  String get progProgramar => 'Programar';
+
+  @override
+  String get progGuardar => 'Guardar cambios';
+
+  @override
+  String get progQuitar => 'Quitar del calendario';
+
+  @override
+  String get progPrimeroMeta => 'Primero crea una meta';
+
+  @override
+  String get progPonleNombre => 'Ponle nombre';
+
+  @override
+  String progAporteA(String meta) {
+    return 'Aporte a $meta';
+  }
+
+  @override
+  String get progAgregado => 'Lo agregamos a tu calendario.';
+
+  @override
+  String get progActualizado => 'Calendario actualizado.';
+
+  @override
+  String get progQuitado => 'Lo quitamos del calendario.';
 }

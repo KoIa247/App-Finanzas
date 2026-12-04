@@ -7,6 +7,7 @@ import '../../domain/enums.dart';
 import '../../domain/finanzas.dart';
 import '../../domain/meta.dart';
 import '../../domain/movimiento.dart';
+import '../../domain/programado.dart';
 import '../db/base_datos.dart';
 
 /// Filtros de la pantalla de movimientos.
@@ -588,6 +589,32 @@ class Dao {
         ).toMap(),
       );
     });
+  }
+
+  // ==========================================================================
+  //  PROGRAMADOS
+  // ==========================================================================
+
+  Future<List<Programado>> programados(String moneda) async {
+    final d = await _db;
+    final filas = await d.query(
+      'programados',
+      where: 'moneda = ?',
+      whereArgs: [moneda],
+      orderBy: 'fecha',
+    );
+    return filas.map(Programado.fromMap).toList();
+  }
+
+  Future<void> guardarProgramado(Programado p) async {
+    final d = await _db;
+    await d.insert('programados', p.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  Future<void> borrarProgramado(String id) async {
+    final d = await _db;
+    await d.delete('programados', where: 'id = ?', whereArgs: [id]);
   }
 
   /// Copia el presupuesto de un mes a otro. No pisa lo que ya exista en el

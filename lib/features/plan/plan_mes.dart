@@ -1036,7 +1036,7 @@ class _DetalleGasto extends ConsumerWidget {
               l.planPctIngreso(e.plan.pct(pilar))),
           _Cifra(l.planGastado, p(usado), l.planRegistradoMes),
           _Cifra(l.planComprometido, p(comp),
-              comp > 0 ? l.planComprometidoSubs : l.planNadaConFecha),
+              comp > 0 ? l.planComprometidoNota : l.planNadaConFecha),
           resto >= 0
               ? _Cifra(l.planDisponible, p(resto), l.planSinTocarComprometido)
               : _Cifra(l.planExcedido, p(-resto), l.planContandoComprometido,
@@ -1324,6 +1324,13 @@ class _DetalleImpulso extends ConsumerWidget {
           _Cifra(l.planPlanificado, p(e.planDe(Pilar.impulso)),
               l.planPctIngreso(e.plan.pct(Pilar.impulso))),
           _Cifra(l.planAportado, p(e.aportado), l.planAportesDelMes),
+          _Cifra(
+            l.planProgramado,
+            p(d.comprometido.impulso),
+            d.comprometido.impulso > 0
+                ? l.planProgramadoNota
+                : l.planNadaConFecha,
+          ),
           _Cifra(
             l.planPendienteAportarCorto,
             p(math.max(0, resto)),

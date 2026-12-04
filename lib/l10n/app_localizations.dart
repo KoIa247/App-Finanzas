@@ -1033,12 +1033,6 @@ abstract class L10n {
   /// **'Comprometido'**
   String get planComprometido;
 
-  /// No description provided for @planComprometidoSubs.
-  ///
-  /// In es, this message translates to:
-  /// **'Suscripciones aún por cobrar'**
-  String get planComprometidoSubs;
-
   /// No description provided for @planNadaConFecha.
   ///
   /// In es, this message translates to:
@@ -1470,6 +1464,414 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'{anio} va con {n, plural, =1{1 mes corrido} other{{n} meses corridos}}, así que su total no se compara de frente con los años cerrados; la tasa de ahorro sí.'**
   String histNotaParcial(int anio, int n);
+
+  /// No description provided for @planCalendario.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario'**
+  String get planCalendario;
+
+  /// No description provided for @planComprometidoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Suscripciones y pagos programados por venir'**
+  String get planComprometidoNota;
+
+  /// No description provided for @planProgramado.
+  ///
+  /// In es, this message translates to:
+  /// **'Programado'**
+  String get planProgramado;
+
+  /// No description provided for @planProgramadoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportes con fecha este mes'**
+  String get planProgramadoNota;
+
+  /// No description provided for @calTituloPen.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximos 30 días · libro en soles'**
+  String get calTituloPen;
+
+  /// No description provided for @calTituloUsd.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximos 30 días · libro en dólares'**
+  String get calTituloUsd;
+
+  /// No description provided for @calSaldoHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo hoy'**
+  String get calSaldoHoy;
+
+  /// No description provided for @calEn30.
+  ///
+  /// In es, this message translates to:
+  /// **'En 30 días'**
+  String get calEn30;
+
+  /// No description provided for @calSiTodoSale.
+  ///
+  /// In es, this message translates to:
+  /// **'Si todo sale como está programado'**
+  String get calSiTodoSale;
+
+  /// No description provided for @calSinIngresos.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ingresos programados'**
+  String get calSinIngresos;
+
+  /// No description provided for @calEntran.
+  ///
+  /// In es, this message translates to:
+  /// **'Entran'**
+  String get calEntran;
+
+  /// No description provided for @calSalen.
+  ///
+  /// In es, this message translates to:
+  /// **'Salen'**
+  String get calSalen;
+
+  /// No description provided for @calSinSaldo.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra tus saldos en Mi dinero y te diremos cuánto te quedaría cada día.'**
+  String get calSinSaldo;
+
+  /// No description provided for @calSinImporte.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 movimiento sin importe confirmado no entra en la cuenta.} other{{n} movimientos sin importe confirmado no entran en la cuenta.}}'**
+  String calSinImporte(int n);
+
+  /// No description provided for @calFalta.
+  ///
+  /// In es, this message translates to:
+  /// **'Podrías necesitar {monto} adicionales para cubrir tus pagos del {fecha}. Sale solo de montos confirmados.'**
+  String calFalta(String monto, String fecha);
+
+  /// No description provided for @calPendientes.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 movimiento del correo por revisar. No entra hasta que lo confirmes.} other{{n} movimientos del correo por revisar. No entran hasta que los confirmes.}}'**
+  String calPendientes(int n);
+
+  /// No description provided for @calSinIngresosTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ingresos programados: programa tu sueldo para ver cuánto te quedaría.'**
+  String get calSinIngresosTexto;
+
+  /// No description provided for @calVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada con fecha en los próximos 30 días. Programa tu sueldo, el alquiler o un aporte y aquí verás cuándo entra y sale cada cosa.'**
+  String get calVacio;
+
+  /// No description provided for @calPie.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo programado no crea movimientos: cuando llegue, regístralo como siempre. Los pagos de tarjeta salen según tu estado de cuenta. Soles y dólares nunca se suman.'**
+  String get calPie;
+
+  /// No description provided for @calManana.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana'**
+  String get calManana;
+
+  /// No description provided for @calQuedaria.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedaría {monto}'**
+  String calQuedaria(String monto);
+
+  /// No description provided for @calNeto.
+  ///
+  /// In es, this message translates to:
+  /// **'Neto {monto}'**
+  String calNeto(String monto);
+
+  /// No description provided for @calUnaVez.
+  ///
+  /// In es, this message translates to:
+  /// **'Una vez'**
+  String get calUnaVez;
+
+  /// No description provided for @calCadaMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada mes'**
+  String get calCadaMes;
+
+  /// No description provided for @calCadaQuincena.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada quincena'**
+  String get calCadaQuincena;
+
+  /// No description provided for @calCadaAnio.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada año'**
+  String get calCadaAnio;
+
+  /// No description provided for @calSuscripcion.
+  ///
+  /// In es, this message translates to:
+  /// **'Suscripción'**
+  String get calSuscripcion;
+
+  /// No description provided for @calTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence el pago'**
+  String get calTarjeta;
+
+  /// No description provided for @calAMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'a {meta}'**
+  String calAMeta(String meta);
+
+  /// No description provided for @calSinImporteCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin importe'**
+  String get calSinImporteCorto;
+
+  /// No description provided for @calSegunEstado.
+  ///
+  /// In es, this message translates to:
+  /// **'según tu estado de cuenta'**
+  String get calSegunEstado;
+
+  /// No description provided for @calNoEntra.
+  ///
+  /// In es, this message translates to:
+  /// **'no entra en la cuenta'**
+  String get calNoEntra;
+
+  /// No description provided for @calPasaMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'pasa a tu meta'**
+  String get calPasaMeta;
+
+  /// No description provided for @calPagoTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago de {tarjeta}'**
+  String calPagoTarjeta(String tarjeta);
+
+  /// No description provided for @progTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Programar un movimiento'**
+  String get progTitulo;
+
+  /// No description provided for @progTituloEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar movimiento programado'**
+  String get progTituloEditar;
+
+  /// No description provided for @progSubPen.
+  ///
+  /// In es, this message translates to:
+  /// **'Se guarda en tu libro en soles. No crea ningún movimiento hasta que ocurra.'**
+  String get progSubPen;
+
+  /// No description provided for @progSubUsd.
+  ///
+  /// In es, this message translates to:
+  /// **'Se guarda en tu libro en dólares. No crea ningún movimiento hasta que ocurra.'**
+  String get progSubUsd;
+
+  /// No description provided for @progIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso'**
+  String get progIngreso;
+
+  /// No description provided for @progGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto'**
+  String get progGasto;
+
+  /// No description provided for @progAporte.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte a meta'**
+  String get progAporte;
+
+  /// No description provided for @progMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta'**
+  String get progMeta;
+
+  /// No description provided for @progSinMetas.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes metas. Créala en Metas y vuelve a programar su aporte.'**
+  String get progSinMetas;
+
+  /// No description provided for @progNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get progNombre;
+
+  /// No description provided for @progNombreIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Sueldo, cliente, alquiler cobrado…'**
+  String get progNombreIngreso;
+
+  /// No description provided for @progNombreGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Alquiler, colegio, cuota…'**
+  String get progNombreGasto;
+
+  /// No description provided for @progNombreAporte.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte a tu meta'**
+  String get progNombreAporte;
+
+  /// No description provided for @progMonto.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto'**
+  String get progMonto;
+
+  /// No description provided for @progMontoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Si aún no sabes el monto, déjalo vacío: se verá como «Sin importe» y no entrará en la cuenta.'**
+  String get progMontoNota;
+
+  /// No description provided for @progCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get progCategoria;
+
+  /// No description provided for @progSinCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin categoría (cuenta en Base)'**
+  String get progSinCategoria;
+
+  /// No description provided for @progCadaCuanto.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada cuánto'**
+  String get progCadaCuanto;
+
+  /// No description provided for @progUna.
+  ///
+  /// In es, this message translates to:
+  /// **'Una vez'**
+  String get progUna;
+
+  /// No description provided for @progMensual.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensual'**
+  String get progMensual;
+
+  /// No description provided for @progQuincenal.
+  ///
+  /// In es, this message translates to:
+  /// **'Quincenal'**
+  String get progQuincenal;
+
+  /// No description provided for @progAnual.
+  ///
+  /// In es, this message translates to:
+  /// **'Anual'**
+  String get progAnual;
+
+  /// No description provided for @progDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Día del mes'**
+  String get progDia;
+
+  /// No description provided for @progSeraEl.
+  ///
+  /// In es, this message translates to:
+  /// **'Será el {fecha}'**
+  String progSeraEl(String fecha);
+
+  /// No description provided for @progProximoCae.
+  ///
+  /// In es, this message translates to:
+  /// **'El próximo cae el {fecha}'**
+  String progProximoCae(String fecha);
+
+  /// No description provided for @progProgramar.
+  ///
+  /// In es, this message translates to:
+  /// **'Programar'**
+  String get progProgramar;
+
+  /// No description provided for @progGuardar.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get progGuardar;
+
+  /// No description provided for @progQuitar.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del calendario'**
+  String get progQuitar;
+
+  /// No description provided for @progPrimeroMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero crea una meta'**
+  String get progPrimeroMeta;
+
+  /// No description provided for @progPonleNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle nombre'**
+  String get progPonleNombre;
+
+  /// No description provided for @progAporteA.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte a {meta}'**
+  String progAporteA(String meta);
+
+  /// No description provided for @progAgregado.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo agregamos a tu calendario.'**
+  String get progAgregado;
+
+  /// No description provided for @progActualizado.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario actualizado.'**
+  String get progActualizado;
+
+  /// No description provided for @progQuitado.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo quitamos del calendario.'**
+  String get progQuitado;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
