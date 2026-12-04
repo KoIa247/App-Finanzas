@@ -1,5 +1,6 @@
 import '../../domain/calendario.dart';
 import '../../domain/equilibrio.dart';
+import '../../domain/proyeccion.dart';
 import '../../domain/meta.dart';
 import '../../domain/finanzas.dart';
 import '../../domain/movimiento.dart';
@@ -532,4 +533,73 @@ class DatosCalendario {
 
   /// Las metas activas del libro, id -> nombre, para programar aportes.
   final Map<String, String> metas;
+}
+
+/// Lo que «Asi cerraras tu mes» necesita para calcular, con o sin escenario.
+class DatosProyeccion {
+  const DatosProyeccion({
+    required this.periodo,
+    required this.moneda,
+    required this.dia,
+    required this.diasDelMes,
+    required this.gastos,
+    required this.conocidos,
+    required this.limites,
+    required this.plan,
+    required this.reglas,
+    required this.ingresosReales,
+    required this.ingresosFuturos,
+    required this.aportesReales,
+    required this.aportesFuturos,
+    required this.fijos,
+    required this.efectivoAlCierre,
+    required this.sinImporte,
+    required this.pendientes,
+  });
+
+  final String periodo;
+  final String moneda;
+  final int dia;
+  final int diasDelMes;
+  final List<GastoDelMes> gastos;
+  final List<PagoConocido> conocidos;
+  final Map<String, double> limites;
+  final PlanEquilibrio plan;
+  final ReglasPilar reglas;
+  final double ingresosReales;
+  final double ingresosFuturos;
+  final double aportesReales;
+  final double aportesFuturos;
+  final Set<String> fijos;
+
+  /// Saldo de hoy mas lo programado hasta fin de mes. Null sin saldo.
+  final double? efectivoAlCierre;
+
+  /// Pagos programados sin importe que no entran en la cuenta.
+  final int sinImporte;
+  final int pendientes;
+
+  Proyeccion calcular([Escenario e = const Escenario()]) => Proyeccion.calcular(
+        dia: dia,
+        diasDelMes: diasDelMes,
+        gastos: gastos,
+        conocidos: conocidos,
+        limites: limites,
+        plan: plan,
+        reglas: reglas,
+        ingresosReales: ingresosReales,
+        ingresosFuturos: ingresosFuturos,
+        aportesReales: aportesReales,
+        aportesFuturos: aportesFuturos,
+        fijos: fijos,
+        escenario: e,
+      );
+
+  /// Categorias con gasto y sin limite: cuentan contra el presupuesto total.
+  List<String> get sinLimite => {
+        for (final g in gastos)
+          if (!limites.containsKey(g.categoria) &&
+              g.categoria != 'Suscripciones')
+            g.categoria,
+      }.toList();
 }

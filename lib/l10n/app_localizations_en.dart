@@ -1163,4 +1163,308 @@ class L10nEn extends L10n {
 
   @override
   String get progQuitado => 'Removed from your calendar.';
+
+  @override
+  String get exploraProyeccion => 'How you\'ll close the month';
+
+  @override
+  String get exploraProyeccionSub => 'Estimated spending at month end';
+
+  @override
+  String get exploraCalendario => 'Your next 30 days';
+
+  @override
+  String get exploraCalendarioSub =>
+      'What comes in and goes out on the calendar';
+
+  @override
+  String get proyVolver => 'Your plan for the month';
+
+  @override
+  String proyTitulo(String mes) {
+    return 'How you\'ll close $mes';
+  }
+
+  @override
+  String proyRango(String a, String b) {
+    return 'Estimated spending at close · range $a – $b';
+  }
+
+  @override
+  String get proyPreliminar =>
+      'Estimated spending at close · preliminary projection';
+
+  @override
+  String get proySinRango =>
+      'Estimated spending at close · no range: not enough variation to measure it';
+
+  @override
+  String get proyRegistrado => 'Recorded';
+
+  @override
+  String get proyConocidos => 'Known payments';
+
+  @override
+  String get proyEstimado => 'Estimated';
+
+  @override
+  String get proyEstimadoCorto => 'estimated';
+
+  @override
+  String proyPresupuesto(String monto) {
+    return 'Budget $monto';
+  }
+
+  @override
+  String get proyPresupuestoCorto => 'Budget';
+
+  @override
+  String get proyEnLinea => 'In line with your budget';
+
+  @override
+  String proyDebajo(String monto) {
+    return '$monto under budget';
+  }
+
+  @override
+  String proyEncima(String monto) {
+    return '$monto over budget';
+  }
+
+  @override
+  String get proyFilaSinPresupuesto => 'No category limits to compare against';
+
+  @override
+  String get proyDiaADia => 'Your spending, day by day';
+
+  @override
+  String get proyRealHoy => 'Actual so far';
+
+  @override
+  String proyExcediste(int dia, String mes) {
+    return 'You went over your budget on $mes $dia.';
+  }
+
+  @override
+  String proyExcederias(int dia, String mes) {
+    return 'At this pace you\'d go over your budget around $mes $dia.';
+  }
+
+  @override
+  String get proySinPresupuesto => 'No category budget';
+
+  @override
+  String get proyQuedaria => 'You\'d stay within budget by';
+
+  @override
+  String get proyExcederiasCorto => 'You\'d go over budget by';
+
+  @override
+  String get proyPresupuestoMenos => 'Budget minus estimated spending';
+
+  @override
+  String get proyAhorro => 'Estimated savings';
+
+  @override
+  String proyAhorroNota(String ing) {
+    return 'Income $ing minus estimated spending';
+  }
+
+  @override
+  String proyAhorroNotaAportes(String ing, String apo) {
+    return 'Income $ing minus estimated spending. Includes $apo for goals and investments';
+  }
+
+  @override
+  String get proySinIngresos => 'No income recorded or scheduled this month';
+
+  @override
+  String get proyEfectivo => 'Cash at month end';
+
+  @override
+  String get proyEfectivoNota =>
+      'Your last recorded balance with scheduled payments and income. It doesn\'t subtract the estimated variable spending.';
+
+  @override
+  String get proyEquilibrioCierre => 'Your balance at close';
+
+  @override
+  String proyPlan(String monto) {
+    return 'Plan $monto';
+  }
+
+  @override
+  String proyAlCierre(String monto) {
+    return 'At close $monto';
+  }
+
+  @override
+  String proyBaseBien(String monto) {
+    return 'Your essential spending would stay $monto under what you assigned';
+  }
+
+  @override
+  String proyBaseMal(String monto) {
+    return 'Your essential spending would exceed what you assigned by $monto';
+  }
+
+  @override
+  String proyDisfBien(String monto) {
+    return 'You can spend up to $monto more on Joy without going over plan';
+  }
+
+  @override
+  String proyDisfMal(String monto) {
+    return 'You\'d go over Joy by $monto';
+  }
+
+  @override
+  String proyImpFalta(String actual, String cierre, String falta) {
+    return 'Contributed $actual. With what\'s scheduled you\'d reach $cierre: $falta left to contribute';
+  }
+
+  @override
+  String get proyImpBien => 'With what\'s scheduled you\'d reach your Boost';
+
+  @override
+  String get proyQuePasaria => 'What if…?';
+
+  @override
+  String get proySimGasto => 'Extra spending';
+
+  @override
+  String get proySimCuentaEn => 'Counts in';
+
+  @override
+  String get proySimRecorte => 'I cut Joy';
+
+  @override
+  String get proySimIngreso => 'Extra income';
+
+  @override
+  String get proySimAporte => 'Extra goal contribution';
+
+  @override
+  String get proySimNota =>
+      'It\'s only a scenario: it doesn\'t change your transactions or budgets. To make it count, schedule it in your calendar.';
+
+  @override
+  String get proySimLimpiar => 'Back to actual';
+
+  @override
+  String get proyAtencion => 'Worth keeping in mind';
+
+  @override
+  String proyPosibleExceso(String cat) {
+    return 'Possible overspend in $cat';
+  }
+
+  @override
+  String proyPosibleExcesoTexto(String cat, String monto) {
+    return 'If you keep this pace, you could go over your $cat budget by $monto.';
+  }
+
+  @override
+  String get proyComo => 'How do we calculate this?';
+
+  @override
+  String proyComoUltimo(String mes) {
+    return 'Today is the last day of $mes.';
+  }
+
+  @override
+  String proyComoDias(int n, String mes, int dia, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left',
+      one: '1 day left',
+    );
+    return '$_temp0 in $mes: $dia of $total gone.';
+  }
+
+  @override
+  String proyComoRegistrado(String monto, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n expenses',
+      one: '1 expense',
+    );
+    return 'Recorded: $monto across $_temp0. Card payments, transfers between your accounts and contributions don\'t count as spending.';
+  }
+
+  @override
+  String get proyComoSinConocidos =>
+      'There are no known payments between now and month end.';
+
+  @override
+  String proyComoConocidos(String lista) {
+    return 'Known payments between now and month end: $lista.';
+  }
+
+  @override
+  String get proyComoSinEstimado => 'No variable spending to estimate.';
+
+  @override
+  String proyComoEstimado(String monto, String cat, String dia, int n) {
+    return 'We estimate $monto more in $cat, from your recorded pace of $dia a day over the $n days left.';
+  }
+
+  @override
+  String proyComoEstimadoMezcla(String monto, String cat, String dia, int pct) {
+    return 'We estimate $monto more in $cat, from your pace of $dia a day. Since it\'s still early, we blend it with your budget ($pct% pace).';
+  }
+
+  @override
+  String proyComoEstimadoPresupuesto(String monto, String cat) {
+    return 'We estimate $monto more in $cat, using your remaining budget as the reference.';
+  }
+
+  @override
+  String proyComoExtra(String nombre, String monto, String tipico) {
+    return 'We don\'t project $nombre ($monto): it\'s more than 3 times your typical expense ($tipico), so we treat it as a one-off.';
+  }
+
+  @override
+  String proyComoRango(String sigma, int n) {
+    return 'The range comes from how much your variable spending changes from day to day: a deviation of $sigma a day, times the square root of the $n days left.';
+  }
+
+  @override
+  String get proyComoSinRango =>
+      'No range: it takes at least 7 days and 5 variable expenses to measure how much your spending varies.';
+
+  @override
+  String get proyComoFalta => 'To sharpen it';
+
+  @override
+  String get proyFaltaSinRitmo =>
+      'No variable expenses recorded yet: we use your remaining budget as the reference, not your behavior.';
+
+  @override
+  String get proyFaltaPreliminar =>
+      'With more days and recorded expenses, the projection stops being preliminary.';
+
+  @override
+  String get proyFaltaIngresos =>
+      'Schedule your income in the calendar to estimate your savings better.';
+
+  @override
+  String proyFaltaImporte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'Confirm the amount of $n scheduled payments: they aren\'t counted today.',
+      one:
+          'Confirm the amount of 1 scheduled payment: it isn\'t counted today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proyFaltaLimite(String cats) {
+    return 'No limit: $cats. Their spending counts against your total budget.';
+  }
 }

@@ -17,6 +17,7 @@ import '../../widgets/marca.dart';
 import '../../widgets/nenufar.dart';
 import '../../widgets/piezas.dart';
 import '../mi_dinero/pantalla_mi_dinero.dart';
+import '../plan/pantalla_plan.dart';
 import '../shell/caparazon.dart';
 import '../shell/registro_manual.dart';
 import 'hoja_equilibrio.dart';
@@ -1377,7 +1378,30 @@ class _Explora extends ConsumerWidget {
             icono: Icons.pie_chart_outline_rounded,
             titulo: l.exploraPlan,
             texto: l.exploraPlanSub,
-            alTocar: () => ir(Seccion.plan),
+            alTocar: () {
+              ref.read(vistaPlanProvider.notifier).ir(VistaPlan.mes);
+              ir(Seccion.plan);
+            },
+          ),
+          const DivisorLista(),
+          FilaLista(
+            icono: Icons.trending_up_rounded,
+            titulo: l.exploraProyeccion,
+            texto: l.exploraProyeccionSub,
+            alTocar: () {
+              ref.read(vistaPlanProvider.notifier).ir(VistaPlan.proyeccion);
+              ir(Seccion.plan);
+            },
+          ),
+          const DivisorLista(),
+          FilaLista(
+            icono: Icons.calendar_month_outlined,
+            titulo: l.exploraCalendario,
+            texto: l.exploraCalendarioSub,
+            alTocar: () {
+              ref.read(vistaPlanProvider.notifier).ir(VistaPlan.calendario);
+              ir(Seccion.plan);
+            },
           ),
         ],
       ),

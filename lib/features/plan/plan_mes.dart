@@ -96,6 +96,10 @@ class _Contenido extends ConsumerWidget {
         _TarjetaEquilibrio(d),
         const SizedBox(height: 12),
         _TarjetaCategorias(d, todas: todas, alVerTodas: alVerTodas),
+        if (d.esActual) ...[
+          const SizedBox(height: 12),
+          const _FilaProyeccion(),
+        ],
         if (d.promedioGasto > 0) ...[
           const SizedBox(height: 12),
           _Tarjeta(
@@ -111,6 +115,93 @@ class _Contenido extends ConsumerWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// «Asi cerraras tu mes»: el estimado al cierre y como queda frente al
+/// presupuesto. Abre la proyeccion.
+class _FilaProyeccion extends ConsumerWidget {
+  const _FilaProyeccion();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L10n.of(context);
+    final t = context.tokens;
+    final d = ref.watch(proyeccionProvider).valueOrNull;
+    if (d == null) return const SizedBox.shrink();
+    final p = d.calcular();
+    final tapado = ref.watch(privacidadProvider);
+    String m(double v) => plataQuiza(v, moneda: d.moneda, tapado: tapado);
+    final nota = p.presupuesto <= 0
+        ? l.proyFilaSinPresupuesto
+        : p.frentePresupuesto.abs() < 0.5
+            ? l.proyEnLinea
+            : p.dentroDelPresupuesto
+                ? l.proyDebajo(m(p.frentePresupuesto))
+                : l.proyEncima(m(-p.frentePresupuesto));
+
+    return Material(
+      color: t.superficie,
+      borderRadius: BorderRadius.circular(24),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: () =>
+            ref.read(vistaPlanProvider.notifier).ir(VistaPlan.proyeccion),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: const BoxDecoration(
+                  color: Color(0x3D86C79A),
+                  shape: BoxShape.circle,
+                ),
+                child:
+                    Icon(Icons.trending_up_rounded, size: 17, color: t.bueno),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.proyTitulo(nombreMesL(context, d.periodo)),
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                        color: t.tinta,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(nota, style: _tenue(context, size: 11.5)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    m(p.total),
+                    style: TextStyle(
+                      fontFamily: fuenteTitular,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                      color: t.tinta,
+                    ),
+                  ),
+                  Text(l.proyEstimadoCorto, style: _tenue(context, size: 10.5)),
+                ],
+              ),
+              Icon(Icons.chevron_right_rounded,
+                  size: 16, color: t.tinta.withValues(alpha: 0.4)),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

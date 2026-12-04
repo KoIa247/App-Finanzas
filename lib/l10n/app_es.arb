@@ -892,5 +892,343 @@
   },
   "progAgregado": "Lo agregamos a tu calendario.",
   "progActualizado": "Calendario actualizado.",
-  "progQuitado": "Lo quitamos del calendario."
+  "progQuitado": "Lo quitamos del calendario.",
+  "exploraProyeccion": "Así cerrarás tu mes",
+  "exploraProyeccionSub": "Gasto estimado al cierre",
+  "exploraCalendario": "Tus próximos 30 días",
+  "exploraCalendarioSub": "Lo que entra y sale en el calendario",
+  "proyVolver": "Tu plan del mes",
+  "proyTitulo": "Así cerrarás {mes}",
+  "@proyTitulo": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "proyRango": "Gasto estimado al cierre · rango {a} – {b}",
+  "@proyRango": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "proyPreliminar": "Gasto estimado al cierre · proyección preliminar",
+  "proySinRango": "Gasto estimado al cierre · sin rango: falta variación para medirlo",
+  "proyRegistrado": "Registrado",
+  "proyConocidos": "Pagos conocidos",
+  "proyEstimado": "Estimado",
+  "proyEstimadoCorto": "estimado",
+  "proyPresupuesto": "Presupuesto {monto}",
+  "@proyPresupuesto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyPresupuestoCorto": "Presupuesto",
+  "proyEnLinea": "En línea con tu presupuesto",
+  "proyDebajo": "{monto} por debajo del presupuesto",
+  "@proyDebajo": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyEncima": "{monto} por encima del presupuesto",
+  "@proyEncima": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyFilaSinPresupuesto": "Sin límites por categoría con qué comparar",
+  "proyDiaADia": "Tu gasto, día a día",
+  "proyRealHoy": "Real hasta hoy",
+  "proyExcediste": "Excediste tu presupuesto el {dia} de {mes}.",
+  "@proyExcediste": {
+    "placeholders": {
+      "dia": {
+        "type": "int"
+      },
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "proyExcederias": "A este ritmo excederías tu presupuesto alrededor del {dia} de {mes}.",
+  "@proyExcederias": {
+    "placeholders": {
+      "dia": {
+        "type": "int"
+      },
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "proySinPresupuesto": "Sin presupuesto por categoría",
+  "proyQuedaria": "Quedaría en tu presupuesto",
+  "proyExcederiasCorto": "Excederías tu presupuesto",
+  "proyPresupuestoMenos": "Presupuesto menos gasto estimado",
+  "proyAhorro": "Ahorro estimado",
+  "proyAhorroNota": "Ingresos {ing} menos gasto estimado",
+  "@proyAhorroNota": {
+    "placeholders": {
+      "ing": {
+        "type": "String"
+      }
+    }
+  },
+  "proyAhorroNotaAportes": "Ingresos {ing} menos gasto estimado. Incluye {apo} para metas e inversiones",
+  "@proyAhorroNotaAportes": {
+    "placeholders": {
+      "ing": {
+        "type": "String"
+      },
+      "apo": {
+        "type": "String"
+      }
+    }
+  },
+  "proySinIngresos": "Sin ingresos registrados ni programados este mes",
+  "proyEfectivo": "Efectivo al cierre",
+  "proyEfectivoNota": "Tu último saldo registrado con los pagos e ingresos programados. No resta el gasto variable estimado.",
+  "proyEquilibrioCierre": "Tu equilibrio al cierre",
+  "proyPlan": "Plan {monto}",
+  "@proyPlan": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyAlCierre": "Al cierre {monto}",
+  "@proyAlCierre": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyBaseBien": "Tus gastos esenciales quedarían {monto} por debajo de lo asignado",
+  "@proyBaseBien": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyBaseMal": "Tus gastos esenciales superarían lo asignado por {monto}",
+  "@proyBaseMal": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyDisfBien": "Puedes gastar hasta {monto} más en Disfrute sin exceder lo planificado",
+  "@proyDisfBien": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyDisfMal": "Superarías Disfrute por {monto}",
+  "@proyDisfMal": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyImpFalta": "Aportado {actual}. Con lo programado llegarías a {cierre}: quedarían {falta} pendientes de aportar",
+  "@proyImpFalta": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "cierre": {
+        "type": "String"
+      },
+      "falta": {
+        "type": "String"
+      }
+    }
+  },
+  "proyImpBien": "Con lo programado cumplirías tu Impulso",
+  "proyQuePasaria": "¿Qué pasaría si…?",
+  "proySimGasto": "Gasto adicional",
+  "proySimCuentaEn": "Cuenta en",
+  "proySimRecorte": "Recorto Disfrute",
+  "proySimIngreso": "Ingreso adicional",
+  "proySimAporte": "Aporte extra a una meta",
+  "proySimNota": "Es solo un escenario: no cambia tus movimientos ni tus presupuestos. Para que cuente, prográmalo en tu calendario.",
+  "proySimLimpiar": "Volver a lo real",
+  "proyAtencion": "Para tener en cuenta",
+  "proyPosibleExceso": "Posible exceso en {cat}",
+  "@proyPosibleExceso": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "proyPosibleExcesoTexto": "Si mantienes este ritmo, podrías superar tu presupuesto de {cat} en {monto}.",
+  "@proyPosibleExcesoTexto": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "proyComo": "¿Cómo calculamos esto?",
+  "proyComoUltimo": "Hoy es el último día de {mes}.",
+  "@proyComoUltimo": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "proyComoDias": "{n, plural, =1{Queda 1 día} other{Quedan {n} días}} de {mes}: van {dia} de {total}.",
+  "@proyComoDias": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "mes": {
+        "type": "String"
+      },
+      "dia": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "proyComoRegistrado": "Registrado: {monto} en {n, plural, =1{1 gasto} other{{n} gastos}} de consumo. Los pagos de tarjeta, las transferencias entre tus cuentas y los aportes no cuentan como gasto.",
+  "@proyComoRegistrado": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "proyComoSinConocidos": "No hay pagos conocidos de aquí a fin de mes.",
+  "proyComoConocidos": "Pagos conocidos de aquí a fin de mes: {lista}.",
+  "@proyComoConocidos": {
+    "placeholders": {
+      "lista": {
+        "type": "String"
+      }
+    }
+  },
+  "proyComoSinEstimado": "Sin gasto variable por estimar.",
+  "proyComoEstimado": "Estimamos {monto} adicionales en {cat}, con tu ritmo registrado de {dia} por día y los {n} días que faltan.",
+  "@proyComoEstimado": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      },
+      "dia": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "proyComoEstimadoMezcla": "Estimamos {monto} adicionales en {cat}, con tu ritmo de {dia} por día. Como aún es temprano, lo mezclamos con tu presupuesto ({pct}% ritmo).",
+  "@proyComoEstimadoMezcla": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      },
+      "dia": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "proyComoEstimadoPresupuesto": "Estimamos {monto} adicionales en {cat}, usando tu presupuesto restante como referencia.",
+  "@proyComoEstimadoPresupuesto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "proyComoExtra": "No proyectamos {nombre} ({monto}): es más de 3 veces tu gasto típico ({tipico}) y lo tratamos como extraordinario.",
+  "@proyComoExtra": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "monto": {
+        "type": "String"
+      },
+      "tipico": {
+        "type": "String"
+      }
+    }
+  },
+  "proyComoRango": "El rango sale de cuánto varía tu gasto variable de un día a otro: desviación de {sigma} por día, multiplicada por la raíz de los {n} días que faltan.",
+  "@proyComoRango": {
+    "placeholders": {
+      "sigma": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "proyComoSinRango": "Sin rango: hacen falta al menos 7 días y 5 gastos variables para medir cuánto varía tu gasto.",
+  "proyComoFalta": "Para afinarla",
+  "proyFaltaSinRitmo": "Sin gastos variables registrados todavía: usamos tu presupuesto restante como referencia, no tu comportamiento.",
+  "proyFaltaPreliminar": "Con más días y gastos registrados, la proyección deja de ser preliminar.",
+  "proyFaltaIngresos": "Programa tus ingresos en el calendario para estimar mejor tu ahorro.",
+  "proyFaltaImporte": "{n, plural, =1{Confirma el importe de 1 pago programado: hoy no entra en la cuenta.} other{Confirma el importe de {n} pagos programados: hoy no entran en la cuenta.}}",
+  "@proyFaltaImporte": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "proyFaltaLimite": "Sin límite: {cats}. Su gasto cuenta contra tu presupuesto total.",
+  "@proyFaltaLimite": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -9,6 +9,7 @@ import '../../domain/finanzas.dart';
 import '../../domain/meta.dart';
 import '../../domain/movimiento.dart';
 import '../../domain/programado.dart';
+import '../../domain/proyeccion.dart';
 import '../clasificador/motor_reglas.dart';
 import '../clasificador/suscripciones.dart';
 import '../fx/tipo_cambio.dart';
@@ -456,6 +457,101 @@ class Repositorio {
           .where((x) => x.moneda == moneda)
           .length,
       metas: metas,
+    );
+  }
+
+  // ==========================================================================
+  //  PROYECCION
+  // ==========================================================================
+
+  /// Lo que necesita «Asi cerraras tu mes». Solo el mes en curso: un mes
+  /// cerrado ya no se proyecta, se mira en el historial.
+  Future<DatosProyeccion> proyeccion(String moneda) async {
+    final periodo = periodoActual();
+    final m = await _mes(periodo, moneda);
+
+    final gastos = <GastoDelMes>[];
+    var ingresos = 0.0;
+    for (final x in m.delMes) {
+      ingresos += x.ingreso;
+      final g = x.gasto;
+      if (g == 0) continue;
+      gastos.add(GastoDelMes(
+        dia: int.tryParse(
+                x.fecha.length >= 10 ? x.fecha.substring(8, 10) : '') ??
+            m.dia,
+        categoria: x.categoria.isEmpty ? 'Sin clasificar' : x.categoria,
+        subcategoria: x.subcategoria,
+        monto: g,
+        nombre: x.comercio.isNotEmpty ? x.comercio : x.descripcion,
+      ));
+    }
+
+    final limites = <String, double>{};
+    for (final l in await dao.presupuesto(periodo, moneda)) {
+      limites[l.categoria] = (limites[l.categoria] ?? 0) + l.monto;
+    }
+
+    // Lo que viene de aqui a fin de mes sale del mismo Calendario.
+    final cal = await calendario(moneda, dias: m.largo - m.dia);
+    final conocidos = <PagoConocido>[];
+    var ingresosFuturos = 0.0, aportesFuturos = 0.0, sinImporte = 0;
+    final fijos = <String>{};
+    for (final dia in cal.calendario.dias) {
+      for (final e in dia.eventos) {
+        if (e.tipo == TipoEvento.tarjeta) continue;
+        if (!e.cuenta) sinImporte++;
+        switch (e.tipo) {
+          case TipoEvento.ingreso:
+            ingresosFuturos += e.cuenta ? e.monto! : 0;
+          case TipoEvento.aporte:
+            aportesFuturos += e.cuenta ? e.monto! : 0;
+          case TipoEvento.suscripcion:
+          case TipoEvento.gasto:
+            final p = e.programado;
+            final cat = e.tipo == TipoEvento.suscripcion
+                ? 'Suscripciones'
+                : (p?.categoria.isNotEmpty == true ? p!.categoria : 'Otros');
+            conocidos.add(PagoConocido(
+              dia: e.fecha.day,
+              titulo: e.titulo,
+              categoria: cat,
+              subcategoria: p?.subcategoria ?? '',
+              monto: e.cuenta ? e.monto : null,
+            ));
+          case TipoEvento.tarjeta:
+            break;
+        }
+      }
+    }
+    // Lo que tiene un pago programado es fijo: no marca ritmo.
+    for (final x in await dao.programados(moneda)) {
+      if (x.tipo != TipoProgramado.gasto || x.categoria.isEmpty) continue;
+      fijos.add(x.subcategoria.isEmpty
+          ? x.categoria
+          : '${x.categoria}|${x.subcategoria}');
+    }
+
+    final saldo = cal.calendario.saldoInicial;
+    return DatosProyeccion(
+      periodo: periodo,
+      moneda: moneda,
+      dia: m.dia,
+      diasDelMes: m.largo,
+      gastos: gastos,
+      conocidos: conocidos,
+      limites: limites,
+      plan: m.equilibrio.plan,
+      reglas: m.reglas,
+      ingresosReales: redondear(ingresos),
+      ingresosFuturos: redondear(ingresosFuturos),
+      aportesReales: m.equilibrio.aportado,
+      aportesFuturos: redondear(aportesFuturos),
+      fijos: fijos,
+      efectivoAlCierre:
+          saldo == null ? null : redondear(cal.calendario.saldoFinal!),
+      sinImporte: sinImporte,
+      pendientes: cal.pendientes,
     );
   }
 

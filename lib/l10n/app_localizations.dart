@@ -1872,6 +1872,438 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Lo quitamos del calendario.'**
   String get progQuitado;
+
+  /// No description provided for @exploraProyeccion.
+  ///
+  /// In es, this message translates to:
+  /// **'Así cerrarás tu mes'**
+  String get exploraProyeccion;
+
+  /// No description provided for @exploraProyeccionSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto estimado al cierre'**
+  String get exploraProyeccionSub;
+
+  /// No description provided for @exploraCalendario.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus próximos 30 días'**
+  String get exploraCalendario;
+
+  /// No description provided for @exploraCalendarioSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que entra y sale en el calendario'**
+  String get exploraCalendarioSub;
+
+  /// No description provided for @proyVolver.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu plan del mes'**
+  String get proyVolver;
+
+  /// No description provided for @proyTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Así cerrarás {mes}'**
+  String proyTitulo(String mes);
+
+  /// No description provided for @proyRango.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto estimado al cierre · rango {a} – {b}'**
+  String proyRango(String a, String b);
+
+  /// No description provided for @proyPreliminar.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto estimado al cierre · proyección preliminar'**
+  String get proyPreliminar;
+
+  /// No description provided for @proySinRango.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto estimado al cierre · sin rango: falta variación para medirlo'**
+  String get proySinRango;
+
+  /// No description provided for @proyRegistrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado'**
+  String get proyRegistrado;
+
+  /// No description provided for @proyConocidos.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos conocidos'**
+  String get proyConocidos;
+
+  /// No description provided for @proyEstimado.
+  ///
+  /// In es, this message translates to:
+  /// **'Estimado'**
+  String get proyEstimado;
+
+  /// No description provided for @proyEstimadoCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'estimado'**
+  String get proyEstimadoCorto;
+
+  /// No description provided for @proyPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto {monto}'**
+  String proyPresupuesto(String monto);
+
+  /// No description provided for @proyPresupuestoCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto'**
+  String get proyPresupuestoCorto;
+
+  /// No description provided for @proyEnLinea.
+  ///
+  /// In es, this message translates to:
+  /// **'En línea con tu presupuesto'**
+  String get proyEnLinea;
+
+  /// No description provided for @proyDebajo.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} por debajo del presupuesto'**
+  String proyDebajo(String monto);
+
+  /// No description provided for @proyEncima.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} por encima del presupuesto'**
+  String proyEncima(String monto);
+
+  /// No description provided for @proyFilaSinPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin límites por categoría con qué comparar'**
+  String get proyFilaSinPresupuesto;
+
+  /// No description provided for @proyDiaADia.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu gasto, día a día'**
+  String get proyDiaADia;
+
+  /// No description provided for @proyRealHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Real hasta hoy'**
+  String get proyRealHoy;
+
+  /// No description provided for @proyExcediste.
+  ///
+  /// In es, this message translates to:
+  /// **'Excediste tu presupuesto el {dia} de {mes}.'**
+  String proyExcediste(int dia, String mes);
+
+  /// No description provided for @proyExcederias.
+  ///
+  /// In es, this message translates to:
+  /// **'A este ritmo excederías tu presupuesto alrededor del {dia} de {mes}.'**
+  String proyExcederias(int dia, String mes);
+
+  /// No description provided for @proySinPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin presupuesto por categoría'**
+  String get proySinPresupuesto;
+
+  /// No description provided for @proyQuedaria.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedaría en tu presupuesto'**
+  String get proyQuedaria;
+
+  /// No description provided for @proyExcederiasCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'Excederías tu presupuesto'**
+  String get proyExcederiasCorto;
+
+  /// No description provided for @proyPresupuestoMenos.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto menos gasto estimado'**
+  String get proyPresupuestoMenos;
+
+  /// No description provided for @proyAhorro.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro estimado'**
+  String get proyAhorro;
+
+  /// No description provided for @proyAhorroNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos {ing} menos gasto estimado'**
+  String proyAhorroNota(String ing);
+
+  /// No description provided for @proyAhorroNotaAportes.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos {ing} menos gasto estimado. Incluye {apo} para metas e inversiones'**
+  String proyAhorroNotaAportes(String ing, String apo);
+
+  /// No description provided for @proySinIngresos.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ingresos registrados ni programados este mes'**
+  String get proySinIngresos;
+
+  /// No description provided for @proyEfectivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectivo al cierre'**
+  String get proyEfectivo;
+
+  /// No description provided for @proyEfectivoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu último saldo registrado con los pagos e ingresos programados. No resta el gasto variable estimado.'**
+  String get proyEfectivoNota;
+
+  /// No description provided for @proyEquilibrioCierre.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu equilibrio al cierre'**
+  String get proyEquilibrioCierre;
+
+  /// No description provided for @proyPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan {monto}'**
+  String proyPlan(String monto);
+
+  /// No description provided for @proyAlCierre.
+  ///
+  /// In es, this message translates to:
+  /// **'Al cierre {monto}'**
+  String proyAlCierre(String monto);
+
+  /// No description provided for @proyBaseBien.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus gastos esenciales quedarían {monto} por debajo de lo asignado'**
+  String proyBaseBien(String monto);
+
+  /// No description provided for @proyBaseMal.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus gastos esenciales superarían lo asignado por {monto}'**
+  String proyBaseMal(String monto);
+
+  /// No description provided for @proyDisfBien.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes gastar hasta {monto} más en Disfrute sin exceder lo planificado'**
+  String proyDisfBien(String monto);
+
+  /// No description provided for @proyDisfMal.
+  ///
+  /// In es, this message translates to:
+  /// **'Superarías Disfrute por {monto}'**
+  String proyDisfMal(String monto);
+
+  /// No description provided for @proyImpFalta.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportado {actual}. Con lo programado llegarías a {cierre}: quedarían {falta} pendientes de aportar'**
+  String proyImpFalta(String actual, String cierre, String falta);
+
+  /// No description provided for @proyImpBien.
+  ///
+  /// In es, this message translates to:
+  /// **'Con lo programado cumplirías tu Impulso'**
+  String get proyImpBien;
+
+  /// No description provided for @proyQuePasaria.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué pasaría si…?'**
+  String get proyQuePasaria;
+
+  /// No description provided for @proySimGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto adicional'**
+  String get proySimGasto;
+
+  /// No description provided for @proySimCuentaEn.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta en'**
+  String get proySimCuentaEn;
+
+  /// No description provided for @proySimRecorte.
+  ///
+  /// In es, this message translates to:
+  /// **'Recorto Disfrute'**
+  String get proySimRecorte;
+
+  /// No description provided for @proySimIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso adicional'**
+  String get proySimIngreso;
+
+  /// No description provided for @proySimAporte.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte extra a una meta'**
+  String get proySimAporte;
+
+  /// No description provided for @proySimNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Es solo un escenario: no cambia tus movimientos ni tus presupuestos. Para que cuente, prográmalo en tu calendario.'**
+  String get proySimNota;
+
+  /// No description provided for @proySimLimpiar.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a lo real'**
+  String get proySimLimpiar;
+
+  /// No description provided for @proyAtencion.
+  ///
+  /// In es, this message translates to:
+  /// **'Para tener en cuenta'**
+  String get proyAtencion;
+
+  /// No description provided for @proyPosibleExceso.
+  ///
+  /// In es, this message translates to:
+  /// **'Posible exceso en {cat}'**
+  String proyPosibleExceso(String cat);
+
+  /// No description provided for @proyPosibleExcesoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Si mantienes este ritmo, podrías superar tu presupuesto de {cat} en {monto}.'**
+  String proyPosibleExcesoTexto(String cat, String monto);
+
+  /// No description provided for @proyComo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo calculamos esto?'**
+  String get proyComo;
+
+  /// No description provided for @proyComoUltimo.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy es el último día de {mes}.'**
+  String proyComoUltimo(String mes);
+
+  /// No description provided for @proyComoDias.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Queda 1 día} other{Quedan {n} días}} de {mes}: van {dia} de {total}.'**
+  String proyComoDias(int n, String mes, int dia, int total);
+
+  /// No description provided for @proyComoRegistrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado: {monto} en {n, plural, =1{1 gasto} other{{n} gastos}} de consumo. Los pagos de tarjeta, las transferencias entre tus cuentas y los aportes no cuentan como gasto.'**
+  String proyComoRegistrado(String monto, int n);
+
+  /// No description provided for @proyComoSinConocidos.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay pagos conocidos de aquí a fin de mes.'**
+  String get proyComoSinConocidos;
+
+  /// No description provided for @proyComoConocidos.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos conocidos de aquí a fin de mes: {lista}.'**
+  String proyComoConocidos(String lista);
+
+  /// No description provided for @proyComoSinEstimado.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin gasto variable por estimar.'**
+  String get proyComoSinEstimado;
+
+  /// No description provided for @proyComoEstimado.
+  ///
+  /// In es, this message translates to:
+  /// **'Estimamos {monto} adicionales en {cat}, con tu ritmo registrado de {dia} por día y los {n} días que faltan.'**
+  String proyComoEstimado(String monto, String cat, String dia, int n);
+
+  /// No description provided for @proyComoEstimadoMezcla.
+  ///
+  /// In es, this message translates to:
+  /// **'Estimamos {monto} adicionales en {cat}, con tu ritmo de {dia} por día. Como aún es temprano, lo mezclamos con tu presupuesto ({pct}% ritmo).'**
+  String proyComoEstimadoMezcla(String monto, String cat, String dia, int pct);
+
+  /// No description provided for @proyComoEstimadoPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Estimamos {monto} adicionales en {cat}, usando tu presupuesto restante como referencia.'**
+  String proyComoEstimadoPresupuesto(String monto, String cat);
+
+  /// No description provided for @proyComoExtra.
+  ///
+  /// In es, this message translates to:
+  /// **'No proyectamos {nombre} ({monto}): es más de 3 veces tu gasto típico ({tipico}) y lo tratamos como extraordinario.'**
+  String proyComoExtra(String nombre, String monto, String tipico);
+
+  /// No description provided for @proyComoRango.
+  ///
+  /// In es, this message translates to:
+  /// **'El rango sale de cuánto varía tu gasto variable de un día a otro: desviación de {sigma} por día, multiplicada por la raíz de los {n} días que faltan.'**
+  String proyComoRango(String sigma, int n);
+
+  /// No description provided for @proyComoSinRango.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin rango: hacen falta al menos 7 días y 5 gastos variables para medir cuánto varía tu gasto.'**
+  String get proyComoSinRango;
+
+  /// No description provided for @proyComoFalta.
+  ///
+  /// In es, this message translates to:
+  /// **'Para afinarla'**
+  String get proyComoFalta;
+
+  /// No description provided for @proyFaltaSinRitmo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin gastos variables registrados todavía: usamos tu presupuesto restante como referencia, no tu comportamiento.'**
+  String get proyFaltaSinRitmo;
+
+  /// No description provided for @proyFaltaPreliminar.
+  ///
+  /// In es, this message translates to:
+  /// **'Con más días y gastos registrados, la proyección deja de ser preliminar.'**
+  String get proyFaltaPreliminar;
+
+  /// No description provided for @proyFaltaIngresos.
+  ///
+  /// In es, this message translates to:
+  /// **'Programa tus ingresos en el calendario para estimar mejor tu ahorro.'**
+  String get proyFaltaIngresos;
+
+  /// No description provided for @proyFaltaImporte.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Confirma el importe de 1 pago programado: hoy no entra en la cuenta.} other{Confirma el importe de {n} pagos programados: hoy no entran en la cuenta.}}'**
+  String proyFaltaImporte(int n);
+
+  /// No description provided for @proyFaltaLimite.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin límite: {cats}. Su gasto cuenta contra tu presupuesto total.'**
+  String proyFaltaLimite(String cats);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

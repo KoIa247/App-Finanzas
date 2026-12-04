@@ -10,9 +10,11 @@ import '../../widgets/piezas.dart';
 import 'plan_calendario.dart';
 import 'plan_historial.dart';
 import 'plan_mes.dart';
+import 'plan_proyeccion.dart';
 
-/// Las tres vistas de Plan del prototipo v44.
-enum VistaPlan { mes, calendario, historial }
+/// Las tres vistas de Plan del prototipo v44, mas la proyeccion, que se
+/// abre desde «Este mes» y vuelve ahi.
+enum VistaPlan { mes, calendario, historial, proyeccion }
 
 final vistaPlanProvider =
     NotifierProvider<VistaPlanNotifier, VistaPlan>(VistaPlanNotifier.new);
@@ -64,7 +66,8 @@ class PantallaPlan extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 22),
           child: Segmentado<VistaPlan>(
-            valor: vista,
+            // La proyeccion es parte de «Este mes».
+            valor: vista == VistaPlan.proyeccion ? VistaPlan.mes : vista,
             relleno: true,
             opciones: {
               VistaPlan.mes: l.planEsteMes,
@@ -77,6 +80,7 @@ class PantallaPlan extends ConsumerWidget {
         Expanded(
           child: switch (vista) {
             VistaPlan.mes => const PlanMes(),
+            VistaPlan.proyeccion => const PlanProyeccion(),
             VistaPlan.calendario => const PlanCalendario(),
             VistaPlan.historial => const PlanHistorial(),
           },

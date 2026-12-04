@@ -49,7 +49,7 @@ de ese codigo, que lleva meses probado contra correos reales del BCP.
 ## Como correrlo
 
 Hace falta **Flutter 3.27 o mas nuevo**. Verificado contra Flutter 3.47.3 y
-Dart 3.13.3: `flutter analyze` sin observaciones, **117 pruebas en verde** y APK
+Dart 3.13.3: `flutter analyze` sin observaciones, **124 pruebas en verde** y APK
 de release compilado (55.5 MB, arm64-v8a + armeabi-v7a + x86_64).
 
 Las carpetas `android/` e `ios/` estan en `.gitignore` porque las genera la
@@ -261,7 +261,7 @@ La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP 
 |---|---|
 | **Inicio** | «Libre para ti», tu equilibrio entre Base, Disfrute e Impulso, lo que necesita tu atencion y tu proxima meta. |
 | **Actividad** | El historial del mes, con busqueda y filtros. |
-| **Plan** | «Este mes»: presupuesto disponible, tu equilibrio con el detalle de cada pilar (y el boton para mudar una categoria entre Base y Disfrute) y los limites por categoria. «Historial»: doce meses, los meses que se salen de la curva y cada anio. «Calendario»: los proximos 30 dias con lo que programaste (sueldo, alquiler, aportes a metas), las suscripciones y los vencimientos de tarjeta, dia por dia y con lo que te quedaria. La proyeccion, la lista de deseos y los Insights vienen despues. |
+| **Plan** | «Este mes»: presupuesto disponible, tu equilibrio con el detalle de cada pilar (y el boton para mudar una categoria entre Base y Disfrute) y los limites por categoria. «Historial»: doce meses, los meses que se salen de la curva y cada anio. «Calendario»: los proximos 30 dias con lo que programaste (sueldo, alquiler, aportes a metas), las suscripciones y los vencimientos de tarjeta, dia por dia y con lo que te quedaria. «Asi cerraras tu mes»: el gasto estimado al cierre con su rango, el grafico dia a dia, como cerraria cada pilar, un simulador de «que pasaria si» y la explicacion de la cuenta. La lista de deseos y los Insights vienen despues. |
 | **Metas** | Cada una con su anillo, su plazo y su aporte de un toque. |
 | **Mi dinero** | Cuentas, Tarjetas e Inversiones en tres pestanias. |
 

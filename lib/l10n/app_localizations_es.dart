@@ -1167,4 +1167,309 @@ class L10nEs extends L10n {
 
   @override
   String get progQuitado => 'Lo quitamos del calendario.';
+
+  @override
+  String get exploraProyeccion => 'Así cerrarás tu mes';
+
+  @override
+  String get exploraProyeccionSub => 'Gasto estimado al cierre';
+
+  @override
+  String get exploraCalendario => 'Tus próximos 30 días';
+
+  @override
+  String get exploraCalendarioSub => 'Lo que entra y sale en el calendario';
+
+  @override
+  String get proyVolver => 'Tu plan del mes';
+
+  @override
+  String proyTitulo(String mes) {
+    return 'Así cerrarás $mes';
+  }
+
+  @override
+  String proyRango(String a, String b) {
+    return 'Gasto estimado al cierre · rango $a – $b';
+  }
+
+  @override
+  String get proyPreliminar =>
+      'Gasto estimado al cierre · proyección preliminar';
+
+  @override
+  String get proySinRango =>
+      'Gasto estimado al cierre · sin rango: falta variación para medirlo';
+
+  @override
+  String get proyRegistrado => 'Registrado';
+
+  @override
+  String get proyConocidos => 'Pagos conocidos';
+
+  @override
+  String get proyEstimado => 'Estimado';
+
+  @override
+  String get proyEstimadoCorto => 'estimado';
+
+  @override
+  String proyPresupuesto(String monto) {
+    return 'Presupuesto $monto';
+  }
+
+  @override
+  String get proyPresupuestoCorto => 'Presupuesto';
+
+  @override
+  String get proyEnLinea => 'En línea con tu presupuesto';
+
+  @override
+  String proyDebajo(String monto) {
+    return '$monto por debajo del presupuesto';
+  }
+
+  @override
+  String proyEncima(String monto) {
+    return '$monto por encima del presupuesto';
+  }
+
+  @override
+  String get proyFilaSinPresupuesto =>
+      'Sin límites por categoría con qué comparar';
+
+  @override
+  String get proyDiaADia => 'Tu gasto, día a día';
+
+  @override
+  String get proyRealHoy => 'Real hasta hoy';
+
+  @override
+  String proyExcediste(int dia, String mes) {
+    return 'Excediste tu presupuesto el $dia de $mes.';
+  }
+
+  @override
+  String proyExcederias(int dia, String mes) {
+    return 'A este ritmo excederías tu presupuesto alrededor del $dia de $mes.';
+  }
+
+  @override
+  String get proySinPresupuesto => 'Sin presupuesto por categoría';
+
+  @override
+  String get proyQuedaria => 'Quedaría en tu presupuesto';
+
+  @override
+  String get proyExcederiasCorto => 'Excederías tu presupuesto';
+
+  @override
+  String get proyPresupuestoMenos => 'Presupuesto menos gasto estimado';
+
+  @override
+  String get proyAhorro => 'Ahorro estimado';
+
+  @override
+  String proyAhorroNota(String ing) {
+    return 'Ingresos $ing menos gasto estimado';
+  }
+
+  @override
+  String proyAhorroNotaAportes(String ing, String apo) {
+    return 'Ingresos $ing menos gasto estimado. Incluye $apo para metas e inversiones';
+  }
+
+  @override
+  String get proySinIngresos =>
+      'Sin ingresos registrados ni programados este mes';
+
+  @override
+  String get proyEfectivo => 'Efectivo al cierre';
+
+  @override
+  String get proyEfectivoNota =>
+      'Tu último saldo registrado con los pagos e ingresos programados. No resta el gasto variable estimado.';
+
+  @override
+  String get proyEquilibrioCierre => 'Tu equilibrio al cierre';
+
+  @override
+  String proyPlan(String monto) {
+    return 'Plan $monto';
+  }
+
+  @override
+  String proyAlCierre(String monto) {
+    return 'Al cierre $monto';
+  }
+
+  @override
+  String proyBaseBien(String monto) {
+    return 'Tus gastos esenciales quedarían $monto por debajo de lo asignado';
+  }
+
+  @override
+  String proyBaseMal(String monto) {
+    return 'Tus gastos esenciales superarían lo asignado por $monto';
+  }
+
+  @override
+  String proyDisfBien(String monto) {
+    return 'Puedes gastar hasta $monto más en Disfrute sin exceder lo planificado';
+  }
+
+  @override
+  String proyDisfMal(String monto) {
+    return 'Superarías Disfrute por $monto';
+  }
+
+  @override
+  String proyImpFalta(String actual, String cierre, String falta) {
+    return 'Aportado $actual. Con lo programado llegarías a $cierre: quedarían $falta pendientes de aportar';
+  }
+
+  @override
+  String get proyImpBien => 'Con lo programado cumplirías tu Impulso';
+
+  @override
+  String get proyQuePasaria => '¿Qué pasaría si…?';
+
+  @override
+  String get proySimGasto => 'Gasto adicional';
+
+  @override
+  String get proySimCuentaEn => 'Cuenta en';
+
+  @override
+  String get proySimRecorte => 'Recorto Disfrute';
+
+  @override
+  String get proySimIngreso => 'Ingreso adicional';
+
+  @override
+  String get proySimAporte => 'Aporte extra a una meta';
+
+  @override
+  String get proySimNota =>
+      'Es solo un escenario: no cambia tus movimientos ni tus presupuestos. Para que cuente, prográmalo en tu calendario.';
+
+  @override
+  String get proySimLimpiar => 'Volver a lo real';
+
+  @override
+  String get proyAtencion => 'Para tener en cuenta';
+
+  @override
+  String proyPosibleExceso(String cat) {
+    return 'Posible exceso en $cat';
+  }
+
+  @override
+  String proyPosibleExcesoTexto(String cat, String monto) {
+    return 'Si mantienes este ritmo, podrías superar tu presupuesto de $cat en $monto.';
+  }
+
+  @override
+  String get proyComo => '¿Cómo calculamos esto?';
+
+  @override
+  String proyComoUltimo(String mes) {
+    return 'Hoy es el último día de $mes.';
+  }
+
+  @override
+  String proyComoDias(int n, String mes, int dia, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Quedan $n días',
+      one: 'Queda 1 día',
+    );
+    return '$_temp0 de $mes: van $dia de $total.';
+  }
+
+  @override
+  String proyComoRegistrado(String monto, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gastos',
+      one: '1 gasto',
+    );
+    return 'Registrado: $monto en $_temp0 de consumo. Los pagos de tarjeta, las transferencias entre tus cuentas y los aportes no cuentan como gasto.';
+  }
+
+  @override
+  String get proyComoSinConocidos =>
+      'No hay pagos conocidos de aquí a fin de mes.';
+
+  @override
+  String proyComoConocidos(String lista) {
+    return 'Pagos conocidos de aquí a fin de mes: $lista.';
+  }
+
+  @override
+  String get proyComoSinEstimado => 'Sin gasto variable por estimar.';
+
+  @override
+  String proyComoEstimado(String monto, String cat, String dia, int n) {
+    return 'Estimamos $monto adicionales en $cat, con tu ritmo registrado de $dia por día y los $n días que faltan.';
+  }
+
+  @override
+  String proyComoEstimadoMezcla(String monto, String cat, String dia, int pct) {
+    return 'Estimamos $monto adicionales en $cat, con tu ritmo de $dia por día. Como aún es temprano, lo mezclamos con tu presupuesto ($pct% ritmo).';
+  }
+
+  @override
+  String proyComoEstimadoPresupuesto(String monto, String cat) {
+    return 'Estimamos $monto adicionales en $cat, usando tu presupuesto restante como referencia.';
+  }
+
+  @override
+  String proyComoExtra(String nombre, String monto, String tipico) {
+    return 'No proyectamos $nombre ($monto): es más de 3 veces tu gasto típico ($tipico) y lo tratamos como extraordinario.';
+  }
+
+  @override
+  String proyComoRango(String sigma, int n) {
+    return 'El rango sale de cuánto varía tu gasto variable de un día a otro: desviación de $sigma por día, multiplicada por la raíz de los $n días que faltan.';
+  }
+
+  @override
+  String get proyComoSinRango =>
+      'Sin rango: hacen falta al menos 7 días y 5 gastos variables para medir cuánto varía tu gasto.';
+
+  @override
+  String get proyComoFalta => 'Para afinarla';
+
+  @override
+  String get proyFaltaSinRitmo =>
+      'Sin gastos variables registrados todavía: usamos tu presupuesto restante como referencia, no tu comportamiento.';
+
+  @override
+  String get proyFaltaPreliminar =>
+      'Con más días y gastos registrados, la proyección deja de ser preliminar.';
+
+  @override
+  String get proyFaltaIngresos =>
+      'Programa tus ingresos en el calendario para estimar mejor tu ahorro.';
+
+  @override
+  String proyFaltaImporte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'Confirma el importe de $n pagos programados: hoy no entran en la cuenta.',
+      one:
+          'Confirma el importe de 1 pago programado: hoy no entra en la cuenta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proyFaltaLimite(String cats) {
+    return 'Sin límite: $cats. Su gasto cuenta contra tu presupuesto total.';
+  }
 }
