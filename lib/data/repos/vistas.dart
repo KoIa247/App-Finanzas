@@ -1,4 +1,6 @@
+import '../../core/fechas.dart';
 import '../../domain/calendario.dart';
+import '../../domain/deseo.dart';
 import '../../domain/equilibrio.dart';
 import '../../domain/proyeccion.dart';
 import '../../domain/meta.dart';
@@ -190,7 +192,7 @@ class DatosDashboard {
 
 /// Lo que pide atencion en Inicio. La interfaz arma el texto: aqui solo van
 /// los datos, para que el idioma no viva en el repositorio.
-enum TipoAlerta { tarjeta, excedido, revisar, suscripcion, impulso }
+enum TipoAlerta { tarjeta, excedido, revisar, suscripcion, impulso, deseo }
 
 class AlertaInicio {
   const AlertaInicio({
@@ -628,3 +630,86 @@ class DatosInsights {
   final Map<String, String> vistos;
   final Map<String, String> descartados;
 }
+
+/// La lista de deseos y lo que ya se vio de cada uno.
+class DatosDeseos {
+  const DatosDeseos({required this.deseos, required this.vistos});
+
+  final List<Deseo> deseos;
+
+  /// id -> firma de la ultima novedad vista.
+  final Map<String, String> vistos;
+
+  List<Deseo> get activos => deseos.where((d) => !d.comprado).toList();
+  List<Deseo> get planificados => deseos.where((d) => d.planificado).toList();
+  List<Deseo> get comprados => deseos.where((d) => d.comprado).toList();
+
+  /// Bajas o llegadas al objetivo que todavia no se vieron.
+  List<Deseo> get novedades => activos
+      .where((d) => d.hayNovedad && vistos[d.id] != d.firmaNovedad)
+      .toList();
+
+  List<Deseo> planificadosEn(String periodo, String moneda) => planificados
+      .where((d) => d.moneda == moneda && periodoDe(d.planFecha) == periodo)
+      .toList();
+}
+
+/// Lo que una compra le haria al plan de un mes. Es una simulacion: no
+/// escribe nada.
+class ImpactoDeseo {
+  const ImpactoDeseo({
+    required this.periodo,
+    required this.moneda,
+    required this.categoria,
+    required this.limite,
+    required this.limitePrestado,
+    required this.gastado,
+    required this.comprometido,
+    required this.otrosPlanificados,
+    required this.precio,
+    required this.pilar,
+    required this.restoPilar,
+    required this.libre,
+  });
+
+  final String periodo;
+  final String moneda;
+  final String categoria;
+
+  /// Cero si la categoria no tiene limite.
+  final double limite;
+
+  /// El limite es el del mes en curso porque ese mes aun no tiene uno.
+  final bool limitePrestado;
+  final double gastado;
+  final double comprometido;
+  final double otrosPlanificados;
+  final double precio;
+  final Pilar pilar;
+
+  /// Lo que queda del pilar antes de la compra. Null sin ingreso planificado.
+  final double? restoPilar;
+
+  /// «Libre para ti» antes de la compra. Solo en el mes en curso.
+  final double? libre;
+
+  bool get conLimite => limite > 0;
+
+  /// Lo que quedaria del limite despues de comprar.
+  double get disponibleTras =>
+      limite - gastado - comprometido - otrosPlanificados - precio;
+
+  double? get pilarTras => restoPilar == null ? null : restoPilar! - precio;
+  double? get libreTras => libre == null ? null : libre! - precio;
+
+  /// El mensaje que manda, en el orden del prototipo: presupuesto, Libre
+  /// para ti, pilar, cabe.
+  VeredictoDeseo get veredicto {
+    if (conLimite && disponibleTras < -0.005) return VeredictoDeseo.presupuesto;
+    if (libreTras != null && libreTras! < -0.005) return VeredictoDeseo.libre;
+    if (pilarTras != null && pilarTras! < -0.005) return VeredictoDeseo.pilar;
+    return VeredictoDeseo.cabe;
+  }
+}
+
+enum VeredictoDeseo { presupuesto, libre, pilar, cabe }

@@ -262,6 +262,11 @@ final proyeccionProvider = FutureProvider<DatosProyeccion>((ref) {
   return ref.watch(repositorioProvider).proyeccion(ref.watch(monedaProvider));
 });
 
+final deseosProvider = FutureProvider<DatosDeseos>((ref) {
+  ref.watch(revisionProvider);
+  return ref.watch(repositorioProvider).deseos();
+});
+
 final insightsProvider = FutureProvider<DatosInsights>((ref) {
   ref.watch(revisionProvider);
   return ref.watch(repositorioProvider).insights(ref.watch(monedaProvider));

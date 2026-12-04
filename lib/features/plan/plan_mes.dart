@@ -93,6 +93,7 @@ class _Contenido extends ConsumerWidget {
           const SizedBox(height: 12),
           _FilaSuscripciones(d),
         ],
+        _FilaCompras(d),
         const SizedBox(height: 12),
         _TarjetaEquilibrio(d),
         const SizedBox(height: 12),
@@ -202,6 +203,105 @@ class _FilaProyeccion extends ConsumerWidget {
               Icon(Icons.chevron_right_rounded,
                   size: 16, color: t.tinta.withValues(alpha: 0.4)),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «Compras planificadas»: lo de la lista de deseos que planeas comprar este
+/// mes. Solo aparece si hay algo.
+class _FilaCompras extends ConsumerWidget {
+  const _FilaCompras(this.d);
+
+  final DatosPlan d;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L10n.of(context);
+    final t = context.tokens;
+    final des = ref.watch(deseosProvider).valueOrNull;
+    final lista = des?.planificadosEn(d.periodo, d.moneda) ?? const [];
+    if (lista.isEmpty) return const SizedBox.shrink();
+    final total = lista.fold(0.0, (a, x) => a + (x.precioEstimado ?? 0));
+    final tapado = ref.watch(privacidadProvider);
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Material(
+        color: t.superficie,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () => ref.read(vistaPlanProvider.notifier).ir(VistaPlan.deseos),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: const BoxDecoration(
+                    color: Color(0x38E08B5B),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.shopping_bag_outlined,
+                      size: 17, color: t.aviso),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              l.desComprasPlanificadas,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                color: t.tinta,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          ChipEstado('${lista.length}', TonoChip.neutro),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        lista.map((x) => x.nombre).join(', '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: _tenue(context, size: 11.5),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      plataQuiza(total, moneda: d.moneda, tapado: tapado),
+                      style: TextStyle(
+                        fontFamily: fuenteTitular,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                        color: t.tinta,
+                      ),
+                    ),
+                    Text(l.proyEstimadoCorto,
+                        style: _tenue(context, size: 10.5)),
+                  ],
+                ),
+                Icon(Icons.chevron_right_rounded,
+                    size: 16, color: t.tinta.withValues(alpha: 0.4)),
+              ],
+            ),
           ),
         ),
       ),

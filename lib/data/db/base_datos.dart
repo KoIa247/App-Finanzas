@@ -17,7 +17,7 @@ class BaseDatos {
 
   static final BaseDatos instancia = BaseDatos._();
 
-  static const int _version = 7;
+  static const int _version = 8;
 
   Database? _db;
 
@@ -63,6 +63,7 @@ class BaseDatos {
     if (desde < 5) await _v5IngresosDeLeep(d);
     if (desde < 6) await _v6Metas(d);
     if (desde < 7) await _v7Programados(d);
+    if (desde < 8) await _v8Deseos(d);
   }
 
   /// v3: las categorias pasan a los colores de Leep.
@@ -108,6 +109,44 @@ class BaseDatos {
         whereArgs: ['Cafeteria', '#9E4420']);
 
     await b.commit(noResult: true);
+  }
+
+  /// v8: la lista de deseos y los precios que se anotan de cada producto.
+  ///
+  /// Los precios van aparte para guardar su historia: el menor, el de cuando
+  /// se guardo y si bajo salen de ahi.
+  Future<void> _v8Deseos(Database d) async {
+    await d.execute('''
+      CREATE TABLE IF NOT EXISTS deseos (
+        id             TEXT PRIMARY KEY,
+        nombre         TEXT NOT NULL,
+        marca          TEXT DEFAULT '',
+        tienda         TEXT DEFAULT '',
+        url            TEXT DEFAULT '',
+        variante       TEXT DEFAULT '',
+        moneda         TEXT NOT NULL DEFAULT 'PEN',
+        objetivo       REAL,
+        aviso          TEXT DEFAULT 'OBJETIVO',
+        seguir         INTEGER DEFAULT 1,
+        creado         TEXT DEFAULT '',
+        plan_fecha     TEXT DEFAULT '',
+        plan_max       REAL,
+        plan_medio     TEXT DEFAULT '',
+        plan_categoria TEXT DEFAULT '',
+        comprado_fecha TEXT DEFAULT '',
+        comprado_monto REAL,
+        comprado_mov   TEXT DEFAULT ''
+      )
+    ''');
+    await d.execute('''
+      CREATE TABLE IF NOT EXISTS deseo_precios (
+        id         TEXT PRIMARY KEY,
+        deseo_id   TEXT NOT NULL,
+        fecha      TEXT NOT NULL,
+        precio     REAL NOT NULL,
+        disponible TEXT DEFAULT ''
+      )
+    ''');
   }
 
   /// v7: los movimientos programados del Calendario.
@@ -425,6 +464,39 @@ class BaseDatos {
     ''');
 
     b.execute('''
+      CREATE TABLE IF NOT EXISTS deseos (
+        id             TEXT PRIMARY KEY,
+        nombre         TEXT NOT NULL,
+        marca          TEXT DEFAULT '',
+        tienda         TEXT DEFAULT '',
+        url            TEXT DEFAULT '',
+        variante       TEXT DEFAULT '',
+        moneda         TEXT NOT NULL DEFAULT 'PEN',
+        objetivo       REAL,
+        aviso          TEXT DEFAULT 'OBJETIVO',
+        seguir         INTEGER DEFAULT 1,
+        creado         TEXT DEFAULT '',
+        plan_fecha     TEXT DEFAULT '',
+        plan_max       REAL,
+        plan_medio     TEXT DEFAULT '',
+        plan_categoria TEXT DEFAULT '',
+        comprado_fecha TEXT DEFAULT '',
+        comprado_monto REAL,
+        comprado_mov   TEXT DEFAULT ''
+      )
+    ''');
+
+    b.execute('''
+      CREATE TABLE IF NOT EXISTS deseo_precios (
+        id         TEXT PRIMARY KEY,
+        deseo_id   TEXT NOT NULL,
+        fecha      TEXT NOT NULL,
+        precio     REAL NOT NULL,
+        disponible TEXT DEFAULT ''
+      )
+    ''');
+
+    b.execute('''
       CREATE TABLE inversiones (
         id              TEXT PRIMARY KEY,
         fecha           TEXT NOT NULL,
@@ -559,7 +631,7 @@ class BaseDatos {
     final tablas = [
       'movimientos', 'cuentas', 'categorias', 'reglas', 'remitentes',
       'presupuesto', 'metas', 'aportes_meta', 'inversiones', 'activos',
-      'plantillas_ingreso', 'programados',
+      'plantillas_ingreso', 'programados', 'deseos', 'deseo_precios',
       'patrimonio', 'tipo_cambio', 'config', 'log',
     ];
     final b = d.batch();

@@ -253,6 +253,7 @@ class _BarraSuperior extends StatelessWidget {
                 const _SelectorMoneda(),
                 const Spacer(),
                 if (seccion.conMes) const _SelectorPeriodo(),
+                if (seccion == Seccion.plan) const _BotonDeseos(),
               ],
             ),
           ),
@@ -519,6 +520,82 @@ class _SelectorMoneda extends ConsumerWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [gajo('S/', !esUsd), gajo(r'$', esUsd)],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «Deseos» en la barra de Plan: cuantos productos hay y un punto verde si
+/// algun precio bajo y todavia no lo viste.
+class _BotonDeseos extends ConsumerWidget {
+  const _BotonDeseos();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final d = ref.watch(deseosProvider).valueOrNull;
+    final t = context.tokens;
+    final l = L10n.of(context);
+    final n = d?.activos.length ?? 0;
+    final novedad = (d?.novedades.isNotEmpty ?? false);
+    return Material(
+      color: t.superficie2,
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: () => ref.read(vistaPlanProvider.notifier).ir(VistaPlan.deseos),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(Icons.shopping_bag_outlined, size: 18, color: t.tinta),
+                  if (novedad)
+                    Positioned(
+                      right: -2,
+                      top: -2,
+                      child: Container(
+                        width: 8,
+                        height: 8,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF4F9A68),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(width: 6),
+              Text(
+                l.desDeseos,
+                style: TextStyle(
+                  fontFamily: fuenteTexto,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12.5,
+                  color: t.tinta,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+                decoration: BoxDecoration(
+                  color: t.tinta.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(radioPastilla),
+                ),
+                child: Text(
+                  '$n',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: t.tinta.withValues(alpha: 0.7),
+                  ),
+                ),
               ),
             ],
           ),

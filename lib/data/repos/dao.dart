@@ -7,6 +7,7 @@ import '../../domain/enums.dart';
 import '../../domain/finanzas.dart';
 import '../../domain/meta.dart';
 import '../../domain/movimiento.dart';
+import '../../domain/deseo.dart';
 import '../../domain/programado.dart';
 import '../db/base_datos.dart';
 
@@ -615,6 +616,47 @@ class Dao {
   Future<void> borrarProgramado(String id) async {
     final d = await _db;
     await d.delete('programados', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // ==========================================================================
+  //  LISTA DE DESEOS
+  // ==========================================================================
+
+  /// Todos los deseos con sus precios, del mas nuevo al mas viejo.
+  Future<List<Deseo>> deseos() async {
+    final d = await _db;
+    final filas = await d.query('deseos', orderBy: 'creado DESC, id DESC');
+    final precios = await d.query('deseo_precios', orderBy: 'fecha, id');
+    final porDeseo = <String, List<PrecioDeseo>>{};
+    for (final p in precios.map(PrecioDeseo.fromMap)) {
+      porDeseo.putIfAbsent(p.deseoId, () => []).add(p);
+    }
+    return [for (final f in filas) Deseo.fromMap(f, porDeseo[f['id']] ?? const [])];
+  }
+
+  Future<void> guardarDeseo(Deseo x) async {
+    final d = await _db;
+    await d.insert('deseos', x.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  Future<void> borrarDeseo(String id) async {
+    final d = await _db;
+    await d.transaction((tx) async {
+      await tx.delete('deseo_precios', where: 'deseo_id = ?', whereArgs: [id]);
+      await tx.delete('deseos', where: 'id = ?', whereArgs: [id]);
+    });
+  }
+
+  Future<void> guardarPrecio(PrecioDeseo p) async {
+    final d = await _db;
+    await d.insert('deseo_precios', p.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  Future<void> borrarPrecio(String id) async {
+    final d = await _db;
+    await d.delete('deseo_precios', where: 'id = ?', whereArgs: [id]);
   }
 
   /// Copia el presupuesto de un mes a otro. No pisa lo que ya exista en el

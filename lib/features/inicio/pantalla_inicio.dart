@@ -1185,6 +1185,21 @@ class _FilaAlerta extends ConsumerWidget {
           a.dias <= 1 ? TonoChip.urge : TonoChip.neutro,
           () => ir(Seccion.suscripciones),
         ),
+      TipoAlerta.deseo => (
+          Icons.sell_outlined,
+          a.cantidad == 1 ? a.nombre : l.desNovedades(a.cantidad),
+          a.cantidad == 1
+              ? (a.pct >= 0.03
+                  ? l.desBajoA((a.pct * 100).round(), p(a.monto))
+                  : l.desLlegoObjetivo(p(a.monto)))
+              : l.desNovedadesTexto,
+          a.pct >= 0.03 ? l.desBajo((a.pct * 100).round()) : l.desObjetivoChip,
+          TonoChip.neutro,
+          () {
+            ref.read(vistaPlanProvider.notifier).ir(VistaPlan.deseos);
+            ir(Seccion.plan);
+          },
+        ),
       TipoAlerta.impulso => (
           Icons.trending_up_rounded,
           l.alImpulso(p(a.monto)),

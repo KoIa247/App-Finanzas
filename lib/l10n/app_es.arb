@@ -1758,5 +1758,327 @@
         "type": "String"
       }
     }
-  }
+  },
+  "desDeseos": "Deseos",
+  "desTitulo": "Lista de deseos",
+  "desResumenProductos": "{n, plural, =1{1 producto} other{{n} productos}}",
+  "@desResumenProductos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "desResumenTotal": "{monto} en este libro",
+  "@desResumenTotal": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "desResumenOtras": "{n, plural, =1{1 en otra moneda} other{{n} en otra moneda}}",
+  "@desResumenOtras": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "desPegaHint": "Pega un enlace o texto compartido",
+  "desAnadir": "Añadir",
+  "desAnadirMano": "Añadir a mano",
+  "desNoSeLeyo": "No encontramos un enlace ni un precio en lo que pegaste. Complétalo a mano.",
+  "desEnTuLista": "En tu lista",
+  "desPlanificados": "Planificados",
+  "desComprados": "Comprados",
+  "desVacio": "Guarda aquí lo que quieres comprar: anota sus precios, ponle un objetivo y planifica cuándo comprarlo sin salirte de tu plan.",
+  "desVacioFiltro": "Nada por aquí todavía.",
+  "desPie": "Precios registrados por ti · sin consulta automática a tiendas",
+  "desSinPrecio": "Sin precio",
+  "desBajo": "Bajó {pct} %",
+  "@desBajo": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "desBajoA": "Bajó {pct} % · ahora {monto}",
+  "@desBajoA": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "desLlegoObjetivo": "Llegó a tu precio objetivo · {monto}",
+  "@desLlegoObjetivo": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "desObjetivoChip": "Objetivo",
+  "desNovedades": "{n} novedades en tu lista de deseos",
+  "@desNovedades": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "desNovedadesTexto": "Precios que bajaron o llegaron a tu objetivo",
+  "desObjetivoCorto": "Objetivo {monto}",
+  "@desObjetivoCorto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "desPlanificadoEl": "Planificado · {fecha}",
+  "@desPlanificadoEl": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "desCompradoEl": "Comprado · {fecha}",
+  "@desCompradoEl": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "desComprasPlanificadas": "Compras planificadas",
+  "desNuevo": "Nuevo producto",
+  "desEditar": "Editar producto",
+  "desNuevoSub": "Completa lo que sepas. LEEP no visita la tienda: los precios los anotas tú.",
+  "desNombre": "Nombre",
+  "desNombreHint": "Qué producto es",
+  "desTienda": "Tienda",
+  "desTiendaHint": "Dónde se vende",
+  "desMarca": "Marca",
+  "desOpcional": "Opcional",
+  "desVariante": "Variante",
+  "desVarianteHint": "Color, talla, capacidad…",
+  "desEnlace": "Enlace de la tienda",
+  "desMoneda": "Moneda",
+  "desPrecioVisto": "Precio que viste",
+  "desDisponibilidad": "Disponibilidad",
+  "desDisponible": "Disponible",
+  "desAgotado": "Agotado",
+  "desSinDato": "Sin dato",
+  "desObjetivo": "Precio objetivo",
+  "desObjetivoAyuda": "Te avisamos cuando anotes un precio igual o menor.",
+  "desGuardado": "Lo agregamos a tu lista de deseos. No mueve tu plata.",
+  "desActualizado": "Producto actualizado.",
+  "desRegistrarPrecio": "Registrar precio",
+  "desRegistrarPrecioSub": "Lo que ves hoy para {nombre}.",
+  "@desRegistrarPrecioSub": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "desPrecioGuardado": "Precio registrado.",
+  "desUltimoPrecio": "Último precio",
+  "desRegistradoPorTi": "Registrado por ti · {cuando}",
+  "@desRegistradoPorTi": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
+  "desHaceDias": "{n, plural, =1{hace 1 día} other{hace {n} días}}",
+  "@desHaceDias": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "desAlGuardarlo": "Al guardarlo",
+  "desTuObjetivo": "Tu objetivo",
+  "desFaltan": "faltan {monto}",
+  "@desFaltan": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "desLlegaste": "¡llegaste!",
+  "desHistorialPrecios": "Historial de precios ({n})",
+  "@desHistorialPrecios": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "desAtento": "Atento al precio",
+  "desAtentoSub": "Manual: compara los precios que registras",
+  "desAvisoBaja": "Si baja 3 % o más",
+  "desAvisoObjetivo": "Solo al llegar a mi objetivo",
+  "desSinObjetivo": "Ponle un precio objetivo con «Editar» para que te avisemos al llegar.",
+  "desPlanCompra": "Plan de compra",
+  "desPlanCompraSub": "Cuándo, hasta cuánto y cómo lo pagarías. No mueve tu plata.",
+  "desPlanificar": "Planificar",
+  "desSinPlan": "Sin plan todavía: ponle fecha y mira cómo encaja en tu mes.",
+  "desCuando": "Cuándo",
+  "desHasta": "Hasta",
+  "desComo": "Cómo",
+  "desAsignacion": "Asignación",
+  "desAsignacionNota": "La categoría con cuyo presupuesto lo comparamos y en la que quedaría el gasto.",
+  "desEsteMes": "Este mes",
+  "desProximoMes": "El próximo mes",
+  "desEn1Mes": "En 1 mes",
+  "desEn3Meses": "En 3 meses",
+  "desElegirFecha": "Elegir fecha",
+  "desEligeCuando": "Elige cuándo",
+  "desUsarUltimo": "Usar {monto}",
+  "@desUsarUltimo": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "desContado": "Al contado",
+  "desTarjeta": "Con tarjeta",
+  "desAunNoSe": "Aún no sé",
+  "desPlanGuardado": "Plan guardado. Simulación: no cambia tus saldos.",
+  "desPlanQuitado": "Quitamos el plan de compra.",
+  "desQuitarPlan": "Quitar plan",
+  "desVerImpacto": "Ver impacto",
+  "desImpacto": "Impacto de compra",
+  "desImpactoSinPrecio": "Para ver el impacto hace falta un precio. Registra el que viste.",
+  "desHoy": "Hoy",
+  "desHoyMinus": "hoy",
+  "desTuFecha": "Tu fecha · {fecha}",
+  "@desTuFecha": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "desConTarjeta": "con tarjeta",
+  "desAlContado": "al contado",
+  "desMedioSinDecidir": "medio sin decidir",
+  "desNoCabeEn": "No cabe en {cat}",
+  "@desNoCabeEn": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "desNoCabeLibre": "No cabe en Libre para ti",
+  "desNoCabePilar": "No cabe en {pilar}",
+  "@desNoCabePilar": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "desCabe": "Cabe en tu plan",
+  "desPorEncimaDe": "por encima de {cat} en {mes}",
+  "@desPorEncimaDe": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "desPorEncimaLibre": "por encima de lo que tienes libre este mes",
+  "desQuedanEn": "quedarían en {cat} en {mes}",
+  "@desQuedanEn": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "desQuedanLibre": "quedarían libres para ti este mes",
+  "desPrecioEstimado": "Precio estimado",
+  "desSupuestoUltimo": "último precio que registraste ({fecha})",
+  "@desSupuestoUltimo": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "desSupuestoMax": "tu precio máximo del plan",
+  "desSupuestoEnvio": "sin envío",
+  "desSupuestoLimite": "ese mes aún no tiene límites: usamos los de este",
+  "desSupuestoOtros": "incluye {monto} de otras compras planificadas",
+  "@desSupuestoOtros": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "desSupuestoTarjeta": "con tarjeta, el dinero sale cuando pagues el estado de cuenta",
+  "desAhoraODespues": "Ahora o después",
+  "desTrasCompra": "tras la compra",
+  "desExcede": "excede",
+  "desDisponibleCorto": "disponible",
+  "desSinLimite": "sin límite",
+  "desSoloEsteMes": "solo este mes",
+  "desSimulacion": "Simulación: no cambia tus saldos.",
+  "desYaLoCompre": "Ya lo compré",
+  "desPagado": "Pagado",
+  "desRegistrarAhora": "Registrar el gasto ahora",
+  "desRegistrarAhoraSub": "Crea el movimiento en {cat}: cuenta en tu plan y en tus saldos.",
+  "@desRegistrarAhoraSub": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "desSinMovimiento": "Sin movimiento por ahora",
+  "desSinMovimientoSub": "Si llega por el correo del banco o lo anotas después, no se cuenta dos veces.",
+  "desMarcarComprado": "Marcar como comprado",
+  "desCompradoNota": "Sigue atento al precio si quieres: lo puedes apagar en la ficha.",
+  "desComprado": "Lo marcamos como comprado.",
+  "desCompradoConGasto": "Lo marcamos como comprado y registramos el gasto.",
+  "desCompradoDetalle": "Comprado por {monto} el {fecha}",
+  "@desCompradoDetalle": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "desNadaMueve": "Guardar, planificar o simular no mueve tu plata. Solo «Ya lo compré» puede registrar el gasto.",
+  "desNoExiste": "Este producto ya no está en tu lista.",
+  "desEnlaceCopiado": "Enlace copiado.",
+  "desBorrar": "Borrar",
+  "desBorrarTitulo": "¿Borrar este producto?",
+  "desBorrarTexto": "Se borran también los precios que anotaste.",
+  "desBorrarComprado": "Se borran sus precios. El movimiento de la compra, si lo registraste, se queda."
 }

@@ -3031,6 +3031,816 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Ver {pilar}'**
   String insVerPilar(String pilar);
+
+  /// No description provided for @desDeseos.
+  ///
+  /// In es, this message translates to:
+  /// **'Deseos'**
+  String get desDeseos;
+
+  /// No description provided for @desTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista de deseos'**
+  String get desTitulo;
+
+  /// No description provided for @desResumenProductos.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 producto} other{{n} productos}}'**
+  String desResumenProductos(int n);
+
+  /// No description provided for @desResumenTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} en este libro'**
+  String desResumenTotal(String monto);
+
+  /// No description provided for @desResumenOtras.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 en otra moneda} other{{n} en otra moneda}}'**
+  String desResumenOtras(int n);
+
+  /// No description provided for @desPegaHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pega un enlace o texto compartido'**
+  String get desPegaHint;
+
+  /// No description provided for @desAnadir.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get desAnadir;
+
+  /// No description provided for @desAnadirMano.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a mano'**
+  String get desAnadirMano;
+
+  /// No description provided for @desNoSeLeyo.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos un enlace ni un precio en lo que pegaste. Complétalo a mano.'**
+  String get desNoSeLeyo;
+
+  /// No description provided for @desEnTuLista.
+  ///
+  /// In es, this message translates to:
+  /// **'En tu lista'**
+  String get desEnTuLista;
+
+  /// No description provided for @desPlanificados.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificados'**
+  String get desPlanificados;
+
+  /// No description provided for @desComprados.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprados'**
+  String get desComprados;
+
+  /// No description provided for @desVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Guarda aquí lo que quieres comprar: anota sus precios, ponle un objetivo y planifica cuándo comprarlo sin salirte de tu plan.'**
+  String get desVacio;
+
+  /// No description provided for @desVacioFiltro.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada por aquí todavía.'**
+  String get desVacioFiltro;
+
+  /// No description provided for @desPie.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios registrados por ti · sin consulta automática a tiendas'**
+  String get desPie;
+
+  /// No description provided for @desSinPrecio.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin precio'**
+  String get desSinPrecio;
+
+  /// No description provided for @desBajo.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajó {pct} %'**
+  String desBajo(int pct);
+
+  /// No description provided for @desBajoA.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajó {pct} % · ahora {monto}'**
+  String desBajoA(int pct, String monto);
+
+  /// No description provided for @desLlegoObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Llegó a tu precio objetivo · {monto}'**
+  String desLlegoObjetivo(String monto);
+
+  /// No description provided for @desObjetivoChip.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo'**
+  String get desObjetivoChip;
+
+  /// No description provided for @desNovedades.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} novedades en tu lista de deseos'**
+  String desNovedades(int n);
+
+  /// No description provided for @desNovedadesTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Precios que bajaron o llegaron a tu objetivo'**
+  String get desNovedadesTexto;
+
+  /// No description provided for @desObjetivoCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo {monto}'**
+  String desObjetivoCorto(String monto);
+
+  /// No description provided for @desPlanificadoEl.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificado · {fecha}'**
+  String desPlanificadoEl(String fecha);
+
+  /// No description provided for @desCompradoEl.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprado · {fecha}'**
+  String desCompradoEl(String fecha);
+
+  /// No description provided for @desComprasPlanificadas.
+  ///
+  /// In es, this message translates to:
+  /// **'Compras planificadas'**
+  String get desComprasPlanificadas;
+
+  /// No description provided for @desNuevo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo producto'**
+  String get desNuevo;
+
+  /// No description provided for @desEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar producto'**
+  String get desEditar;
+
+  /// No description provided for @desNuevoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa lo que sepas. LEEP no visita la tienda: los precios los anotas tú.'**
+  String get desNuevoSub;
+
+  /// No description provided for @desNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get desNombre;
+
+  /// No description provided for @desNombreHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué producto es'**
+  String get desNombreHint;
+
+  /// No description provided for @desTienda.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienda'**
+  String get desTienda;
+
+  /// No description provided for @desTiendaHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde se vende'**
+  String get desTiendaHint;
+
+  /// No description provided for @desMarca.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca'**
+  String get desMarca;
+
+  /// No description provided for @desOpcional.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get desOpcional;
+
+  /// No description provided for @desVariante.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante'**
+  String get desVariante;
+
+  /// No description provided for @desVarianteHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Color, talla, capacidad…'**
+  String get desVarianteHint;
+
+  /// No description provided for @desEnlace.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace de la tienda'**
+  String get desEnlace;
+
+  /// No description provided for @desMoneda.
+  ///
+  /// In es, this message translates to:
+  /// **'Moneda'**
+  String get desMoneda;
+
+  /// No description provided for @desPrecioVisto.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio que viste'**
+  String get desPrecioVisto;
+
+  /// No description provided for @desDisponibilidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponibilidad'**
+  String get desDisponibilidad;
+
+  /// No description provided for @desDisponible.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible'**
+  String get desDisponible;
+
+  /// No description provided for @desAgotado.
+  ///
+  /// In es, this message translates to:
+  /// **'Agotado'**
+  String get desAgotado;
+
+  /// No description provided for @desSinDato.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin dato'**
+  String get desSinDato;
+
+  /// No description provided for @desObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio objetivo'**
+  String get desObjetivo;
+
+  /// No description provided for @desObjetivoAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Te avisamos cuando anotes un precio igual o menor.'**
+  String get desObjetivoAyuda;
+
+  /// No description provided for @desGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo agregamos a tu lista de deseos. No mueve tu plata.'**
+  String get desGuardado;
+
+  /// No description provided for @desActualizado.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto actualizado.'**
+  String get desActualizado;
+
+  /// No description provided for @desRegistrarPrecio.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar precio'**
+  String get desRegistrarPrecio;
+
+  /// No description provided for @desRegistrarPrecioSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que ves hoy para {nombre}.'**
+  String desRegistrarPrecioSub(String nombre);
+
+  /// No description provided for @desPrecioGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio registrado.'**
+  String get desPrecioGuardado;
+
+  /// No description provided for @desUltimoPrecio.
+  ///
+  /// In es, this message translates to:
+  /// **'Último precio'**
+  String get desUltimoPrecio;
+
+  /// No description provided for @desRegistradoPorTi.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado por ti · {cuando}'**
+  String desRegistradoPorTi(String cuando);
+
+  /// No description provided for @desHaceDias.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{hace 1 día} other{hace {n} días}}'**
+  String desHaceDias(int n);
+
+  /// No description provided for @desAlGuardarlo.
+  ///
+  /// In es, this message translates to:
+  /// **'Al guardarlo'**
+  String get desAlGuardarlo;
+
+  /// No description provided for @desTuObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu objetivo'**
+  String get desTuObjetivo;
+
+  /// No description provided for @desFaltan.
+  ///
+  /// In es, this message translates to:
+  /// **'faltan {monto}'**
+  String desFaltan(String monto);
+
+  /// No description provided for @desLlegaste.
+  ///
+  /// In es, this message translates to:
+  /// **'¡llegaste!'**
+  String get desLlegaste;
+
+  /// No description provided for @desHistorialPrecios.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial de precios ({n})'**
+  String desHistorialPrecios(int n);
+
+  /// No description provided for @desAtento.
+  ///
+  /// In es, this message translates to:
+  /// **'Atento al precio'**
+  String get desAtento;
+
+  /// No description provided for @desAtentoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Manual: compara los precios que registras'**
+  String get desAtentoSub;
+
+  /// No description provided for @desAvisoBaja.
+  ///
+  /// In es, this message translates to:
+  /// **'Si baja 3 % o más'**
+  String get desAvisoBaja;
+
+  /// No description provided for @desAvisoObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo al llegar a mi objetivo'**
+  String get desAvisoObjetivo;
+
+  /// No description provided for @desSinObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle un precio objetivo con «Editar» para que te avisemos al llegar.'**
+  String get desSinObjetivo;
+
+  /// No description provided for @desPlanCompra.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan de compra'**
+  String get desPlanCompra;
+
+  /// No description provided for @desPlanCompraSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuándo, hasta cuánto y cómo lo pagarías. No mueve tu plata.'**
+  String get desPlanCompraSub;
+
+  /// No description provided for @desPlanificar.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificar'**
+  String get desPlanificar;
+
+  /// No description provided for @desSinPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin plan todavía: ponle fecha y mira cómo encaja en tu mes.'**
+  String get desSinPlan;
+
+  /// No description provided for @desCuando.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuándo'**
+  String get desCuando;
+
+  /// No description provided for @desHasta.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta'**
+  String get desHasta;
+
+  /// No description provided for @desComo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo'**
+  String get desComo;
+
+  /// No description provided for @desAsignacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignación'**
+  String get desAsignacion;
+
+  /// No description provided for @desAsignacionNota.
+  ///
+  /// In es, this message translates to:
+  /// **'La categoría con cuyo presupuesto lo comparamos y en la que quedaría el gasto.'**
+  String get desAsignacionNota;
+
+  /// No description provided for @desEsteMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes'**
+  String get desEsteMes;
+
+  /// No description provided for @desProximoMes.
+  ///
+  /// In es, this message translates to:
+  /// **'El próximo mes'**
+  String get desProximoMes;
+
+  /// No description provided for @desEn1Mes.
+  ///
+  /// In es, this message translates to:
+  /// **'En 1 mes'**
+  String get desEn1Mes;
+
+  /// No description provided for @desEn3Meses.
+  ///
+  /// In es, this message translates to:
+  /// **'En 3 meses'**
+  String get desEn3Meses;
+
+  /// No description provided for @desElegirFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir fecha'**
+  String get desElegirFecha;
+
+  /// No description provided for @desEligeCuando.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige cuándo'**
+  String get desEligeCuando;
+
+  /// No description provided for @desUsarUltimo.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar {monto}'**
+  String desUsarUltimo(String monto);
+
+  /// No description provided for @desContado.
+  ///
+  /// In es, this message translates to:
+  /// **'Al contado'**
+  String get desContado;
+
+  /// No description provided for @desTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Con tarjeta'**
+  String get desTarjeta;
+
+  /// No description provided for @desAunNoSe.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no sé'**
+  String get desAunNoSe;
+
+  /// No description provided for @desPlanGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan guardado. Simulación: no cambia tus saldos.'**
+  String get desPlanGuardado;
+
+  /// No description provided for @desPlanQuitado.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitamos el plan de compra.'**
+  String get desPlanQuitado;
+
+  /// No description provided for @desQuitarPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar plan'**
+  String get desQuitarPlan;
+
+  /// No description provided for @desVerImpacto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver impacto'**
+  String get desVerImpacto;
+
+  /// No description provided for @desImpacto.
+  ///
+  /// In es, this message translates to:
+  /// **'Impacto de compra'**
+  String get desImpacto;
+
+  /// No description provided for @desImpactoSinPrecio.
+  ///
+  /// In es, this message translates to:
+  /// **'Para ver el impacto hace falta un precio. Registra el que viste.'**
+  String get desImpactoSinPrecio;
+
+  /// No description provided for @desHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get desHoy;
+
+  /// No description provided for @desHoyMinus.
+  ///
+  /// In es, this message translates to:
+  /// **'hoy'**
+  String get desHoyMinus;
+
+  /// No description provided for @desTuFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu fecha · {fecha}'**
+  String desTuFecha(String fecha);
+
+  /// No description provided for @desConTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'con tarjeta'**
+  String get desConTarjeta;
+
+  /// No description provided for @desAlContado.
+  ///
+  /// In es, this message translates to:
+  /// **'al contado'**
+  String get desAlContado;
+
+  /// No description provided for @desMedioSinDecidir.
+  ///
+  /// In es, this message translates to:
+  /// **'medio sin decidir'**
+  String get desMedioSinDecidir;
+
+  /// No description provided for @desNoCabeEn.
+  ///
+  /// In es, this message translates to:
+  /// **'No cabe en {cat}'**
+  String desNoCabeEn(String cat);
+
+  /// No description provided for @desNoCabeLibre.
+  ///
+  /// In es, this message translates to:
+  /// **'No cabe en Libre para ti'**
+  String get desNoCabeLibre;
+
+  /// No description provided for @desNoCabePilar.
+  ///
+  /// In es, this message translates to:
+  /// **'No cabe en {pilar}'**
+  String desNoCabePilar(String pilar);
+
+  /// No description provided for @desCabe.
+  ///
+  /// In es, this message translates to:
+  /// **'Cabe en tu plan'**
+  String get desCabe;
+
+  /// No description provided for @desPorEncimaDe.
+  ///
+  /// In es, this message translates to:
+  /// **'por encima de {cat} en {mes}'**
+  String desPorEncimaDe(String cat, String mes);
+
+  /// No description provided for @desPorEncimaLibre.
+  ///
+  /// In es, this message translates to:
+  /// **'por encima de lo que tienes libre este mes'**
+  String get desPorEncimaLibre;
+
+  /// No description provided for @desQuedanEn.
+  ///
+  /// In es, this message translates to:
+  /// **'quedarían en {cat} en {mes}'**
+  String desQuedanEn(String cat, String mes);
+
+  /// No description provided for @desQuedanLibre.
+  ///
+  /// In es, this message translates to:
+  /// **'quedarían libres para ti este mes'**
+  String get desQuedanLibre;
+
+  /// No description provided for @desPrecioEstimado.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio estimado'**
+  String get desPrecioEstimado;
+
+  /// No description provided for @desSupuestoUltimo.
+  ///
+  /// In es, this message translates to:
+  /// **'último precio que registraste ({fecha})'**
+  String desSupuestoUltimo(String fecha);
+
+  /// No description provided for @desSupuestoMax.
+  ///
+  /// In es, this message translates to:
+  /// **'tu precio máximo del plan'**
+  String get desSupuestoMax;
+
+  /// No description provided for @desSupuestoEnvio.
+  ///
+  /// In es, this message translates to:
+  /// **'sin envío'**
+  String get desSupuestoEnvio;
+
+  /// No description provided for @desSupuestoLimite.
+  ///
+  /// In es, this message translates to:
+  /// **'ese mes aún no tiene límites: usamos los de este'**
+  String get desSupuestoLimite;
+
+  /// No description provided for @desSupuestoOtros.
+  ///
+  /// In es, this message translates to:
+  /// **'incluye {monto} de otras compras planificadas'**
+  String desSupuestoOtros(String monto);
+
+  /// No description provided for @desSupuestoTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'con tarjeta, el dinero sale cuando pagues el estado de cuenta'**
+  String get desSupuestoTarjeta;
+
+  /// No description provided for @desAhoraODespues.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora o después'**
+  String get desAhoraODespues;
+
+  /// No description provided for @desTrasCompra.
+  ///
+  /// In es, this message translates to:
+  /// **'tras la compra'**
+  String get desTrasCompra;
+
+  /// No description provided for @desExcede.
+  ///
+  /// In es, this message translates to:
+  /// **'excede'**
+  String get desExcede;
+
+  /// No description provided for @desDisponibleCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'disponible'**
+  String get desDisponibleCorto;
+
+  /// No description provided for @desSinLimite.
+  ///
+  /// In es, this message translates to:
+  /// **'sin límite'**
+  String get desSinLimite;
+
+  /// No description provided for @desSoloEsteMes.
+  ///
+  /// In es, this message translates to:
+  /// **'solo este mes'**
+  String get desSoloEsteMes;
+
+  /// No description provided for @desSimulacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulación: no cambia tus saldos.'**
+  String get desSimulacion;
+
+  /// No description provided for @desYaLoCompre.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo compré'**
+  String get desYaLoCompre;
+
+  /// No description provided for @desPagado.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagado'**
+  String get desPagado;
+
+  /// No description provided for @desRegistrarAhora.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar el gasto ahora'**
+  String get desRegistrarAhora;
+
+  /// No description provided for @desRegistrarAhoraSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea el movimiento en {cat}: cuenta en tu plan y en tus saldos.'**
+  String desRegistrarAhoraSub(String cat);
+
+  /// No description provided for @desSinMovimiento.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin movimiento por ahora'**
+  String get desSinMovimiento;
+
+  /// No description provided for @desSinMovimientoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Si llega por el correo del banco o lo anotas después, no se cuenta dos veces.'**
+  String get desSinMovimientoSub;
+
+  /// No description provided for @desMarcarComprado.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como comprado'**
+  String get desMarcarComprado;
+
+  /// No description provided for @desCompradoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue atento al precio si quieres: lo puedes apagar en la ficha.'**
+  String get desCompradoNota;
+
+  /// No description provided for @desComprado.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo marcamos como comprado.'**
+  String get desComprado;
+
+  /// No description provided for @desCompradoConGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo marcamos como comprado y registramos el gasto.'**
+  String get desCompradoConGasto;
+
+  /// No description provided for @desCompradoDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprado por {monto} el {fecha}'**
+  String desCompradoDetalle(String monto, String fecha);
+
+  /// No description provided for @desNadaMueve.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar, planificar o simular no mueve tu plata. Solo «Ya lo compré» puede registrar el gasto.'**
+  String get desNadaMueve;
+
+  /// No description provided for @desNoExiste.
+  ///
+  /// In es, this message translates to:
+  /// **'Este producto ya no está en tu lista.'**
+  String get desNoExiste;
+
+  /// No description provided for @desEnlaceCopiado.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace copiado.'**
+  String get desEnlaceCopiado;
+
+  /// No description provided for @desBorrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get desBorrar;
+
+  /// No description provided for @desBorrarTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar este producto?'**
+  String get desBorrarTitulo;
+
+  /// No description provided for @desBorrarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borran también los precios que anotaste.'**
+  String get desBorrarTexto;
+
+  /// No description provided for @desBorrarComprado.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borran sus precios. El movimiento de la compra, si lo registraste, se queda.'**
+  String get desBorrarComprado;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

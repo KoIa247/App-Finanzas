@@ -1994,4 +1994,497 @@ class L10nEs extends L10n {
   String insVerPilar(String pilar) {
     return 'Ver $pilar';
   }
+
+  @override
+  String get desDeseos => 'Deseos';
+
+  @override
+  String get desTitulo => 'Lista de deseos';
+
+  @override
+  String desResumenProductos(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n productos',
+      one: '1 producto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String desResumenTotal(String monto) {
+    return '$monto en este libro';
+  }
+
+  @override
+  String desResumenOtras(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n en otra moneda',
+      one: '1 en otra moneda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desPegaHint => 'Pega un enlace o texto compartido';
+
+  @override
+  String get desAnadir => 'Añadir';
+
+  @override
+  String get desAnadirMano => 'Añadir a mano';
+
+  @override
+  String get desNoSeLeyo =>
+      'No encontramos un enlace ni un precio en lo que pegaste. Complétalo a mano.';
+
+  @override
+  String get desEnTuLista => 'En tu lista';
+
+  @override
+  String get desPlanificados => 'Planificados';
+
+  @override
+  String get desComprados => 'Comprados';
+
+  @override
+  String get desVacio =>
+      'Guarda aquí lo que quieres comprar: anota sus precios, ponle un objetivo y planifica cuándo comprarlo sin salirte de tu plan.';
+
+  @override
+  String get desVacioFiltro => 'Nada por aquí todavía.';
+
+  @override
+  String get desPie =>
+      'Precios registrados por ti · sin consulta automática a tiendas';
+
+  @override
+  String get desSinPrecio => 'Sin precio';
+
+  @override
+  String desBajo(int pct) {
+    return 'Bajó $pct %';
+  }
+
+  @override
+  String desBajoA(int pct, String monto) {
+    return 'Bajó $pct % · ahora $monto';
+  }
+
+  @override
+  String desLlegoObjetivo(String monto) {
+    return 'Llegó a tu precio objetivo · $monto';
+  }
+
+  @override
+  String get desObjetivoChip => 'Objetivo';
+
+  @override
+  String desNovedades(int n) {
+    return '$n novedades en tu lista de deseos';
+  }
+
+  @override
+  String get desNovedadesTexto =>
+      'Precios que bajaron o llegaron a tu objetivo';
+
+  @override
+  String desObjetivoCorto(String monto) {
+    return 'Objetivo $monto';
+  }
+
+  @override
+  String desPlanificadoEl(String fecha) {
+    return 'Planificado · $fecha';
+  }
+
+  @override
+  String desCompradoEl(String fecha) {
+    return 'Comprado · $fecha';
+  }
+
+  @override
+  String get desComprasPlanificadas => 'Compras planificadas';
+
+  @override
+  String get desNuevo => 'Nuevo producto';
+
+  @override
+  String get desEditar => 'Editar producto';
+
+  @override
+  String get desNuevoSub =>
+      'Completa lo que sepas. LEEP no visita la tienda: los precios los anotas tú.';
+
+  @override
+  String get desNombre => 'Nombre';
+
+  @override
+  String get desNombreHint => 'Qué producto es';
+
+  @override
+  String get desTienda => 'Tienda';
+
+  @override
+  String get desTiendaHint => 'Dónde se vende';
+
+  @override
+  String get desMarca => 'Marca';
+
+  @override
+  String get desOpcional => 'Opcional';
+
+  @override
+  String get desVariante => 'Variante';
+
+  @override
+  String get desVarianteHint => 'Color, talla, capacidad…';
+
+  @override
+  String get desEnlace => 'Enlace de la tienda';
+
+  @override
+  String get desMoneda => 'Moneda';
+
+  @override
+  String get desPrecioVisto => 'Precio que viste';
+
+  @override
+  String get desDisponibilidad => 'Disponibilidad';
+
+  @override
+  String get desDisponible => 'Disponible';
+
+  @override
+  String get desAgotado => 'Agotado';
+
+  @override
+  String get desSinDato => 'Sin dato';
+
+  @override
+  String get desObjetivo => 'Precio objetivo';
+
+  @override
+  String get desObjetivoAyuda =>
+      'Te avisamos cuando anotes un precio igual o menor.';
+
+  @override
+  String get desGuardado =>
+      'Lo agregamos a tu lista de deseos. No mueve tu plata.';
+
+  @override
+  String get desActualizado => 'Producto actualizado.';
+
+  @override
+  String get desRegistrarPrecio => 'Registrar precio';
+
+  @override
+  String desRegistrarPrecioSub(String nombre) {
+    return 'Lo que ves hoy para $nombre.';
+  }
+
+  @override
+  String get desPrecioGuardado => 'Precio registrado.';
+
+  @override
+  String get desUltimoPrecio => 'Último precio';
+
+  @override
+  String desRegistradoPorTi(String cuando) {
+    return 'Registrado por ti · $cuando';
+  }
+
+  @override
+  String desHaceDias(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'hace $n días',
+      one: 'hace 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desAlGuardarlo => 'Al guardarlo';
+
+  @override
+  String get desTuObjetivo => 'Tu objetivo';
+
+  @override
+  String desFaltan(String monto) {
+    return 'faltan $monto';
+  }
+
+  @override
+  String get desLlegaste => '¡llegaste!';
+
+  @override
+  String desHistorialPrecios(int n) {
+    return 'Historial de precios ($n)';
+  }
+
+  @override
+  String get desAtento => 'Atento al precio';
+
+  @override
+  String get desAtentoSub => 'Manual: compara los precios que registras';
+
+  @override
+  String get desAvisoBaja => 'Si baja 3 % o más';
+
+  @override
+  String get desAvisoObjetivo => 'Solo al llegar a mi objetivo';
+
+  @override
+  String get desSinObjetivo =>
+      'Ponle un precio objetivo con «Editar» para que te avisemos al llegar.';
+
+  @override
+  String get desPlanCompra => 'Plan de compra';
+
+  @override
+  String get desPlanCompraSub =>
+      'Cuándo, hasta cuánto y cómo lo pagarías. No mueve tu plata.';
+
+  @override
+  String get desPlanificar => 'Planificar';
+
+  @override
+  String get desSinPlan =>
+      'Sin plan todavía: ponle fecha y mira cómo encaja en tu mes.';
+
+  @override
+  String get desCuando => 'Cuándo';
+
+  @override
+  String get desHasta => 'Hasta';
+
+  @override
+  String get desComo => 'Cómo';
+
+  @override
+  String get desAsignacion => 'Asignación';
+
+  @override
+  String get desAsignacionNota =>
+      'La categoría con cuyo presupuesto lo comparamos y en la que quedaría el gasto.';
+
+  @override
+  String get desEsteMes => 'Este mes';
+
+  @override
+  String get desProximoMes => 'El próximo mes';
+
+  @override
+  String get desEn1Mes => 'En 1 mes';
+
+  @override
+  String get desEn3Meses => 'En 3 meses';
+
+  @override
+  String get desElegirFecha => 'Elegir fecha';
+
+  @override
+  String get desEligeCuando => 'Elige cuándo';
+
+  @override
+  String desUsarUltimo(String monto) {
+    return 'Usar $monto';
+  }
+
+  @override
+  String get desContado => 'Al contado';
+
+  @override
+  String get desTarjeta => 'Con tarjeta';
+
+  @override
+  String get desAunNoSe => 'Aún no sé';
+
+  @override
+  String get desPlanGuardado =>
+      'Plan guardado. Simulación: no cambia tus saldos.';
+
+  @override
+  String get desPlanQuitado => 'Quitamos el plan de compra.';
+
+  @override
+  String get desQuitarPlan => 'Quitar plan';
+
+  @override
+  String get desVerImpacto => 'Ver impacto';
+
+  @override
+  String get desImpacto => 'Impacto de compra';
+
+  @override
+  String get desImpactoSinPrecio =>
+      'Para ver el impacto hace falta un precio. Registra el que viste.';
+
+  @override
+  String get desHoy => 'Hoy';
+
+  @override
+  String get desHoyMinus => 'hoy';
+
+  @override
+  String desTuFecha(String fecha) {
+    return 'Tu fecha · $fecha';
+  }
+
+  @override
+  String get desConTarjeta => 'con tarjeta';
+
+  @override
+  String get desAlContado => 'al contado';
+
+  @override
+  String get desMedioSinDecidir => 'medio sin decidir';
+
+  @override
+  String desNoCabeEn(String cat) {
+    return 'No cabe en $cat';
+  }
+
+  @override
+  String get desNoCabeLibre => 'No cabe en Libre para ti';
+
+  @override
+  String desNoCabePilar(String pilar) {
+    return 'No cabe en $pilar';
+  }
+
+  @override
+  String get desCabe => 'Cabe en tu plan';
+
+  @override
+  String desPorEncimaDe(String cat, String mes) {
+    return 'por encima de $cat en $mes';
+  }
+
+  @override
+  String get desPorEncimaLibre => 'por encima de lo que tienes libre este mes';
+
+  @override
+  String desQuedanEn(String cat, String mes) {
+    return 'quedarían en $cat en $mes';
+  }
+
+  @override
+  String get desQuedanLibre => 'quedarían libres para ti este mes';
+
+  @override
+  String get desPrecioEstimado => 'Precio estimado';
+
+  @override
+  String desSupuestoUltimo(String fecha) {
+    return 'último precio que registraste ($fecha)';
+  }
+
+  @override
+  String get desSupuestoMax => 'tu precio máximo del plan';
+
+  @override
+  String get desSupuestoEnvio => 'sin envío';
+
+  @override
+  String get desSupuestoLimite =>
+      'ese mes aún no tiene límites: usamos los de este';
+
+  @override
+  String desSupuestoOtros(String monto) {
+    return 'incluye $monto de otras compras planificadas';
+  }
+
+  @override
+  String get desSupuestoTarjeta =>
+      'con tarjeta, el dinero sale cuando pagues el estado de cuenta';
+
+  @override
+  String get desAhoraODespues => 'Ahora o después';
+
+  @override
+  String get desTrasCompra => 'tras la compra';
+
+  @override
+  String get desExcede => 'excede';
+
+  @override
+  String get desDisponibleCorto => 'disponible';
+
+  @override
+  String get desSinLimite => 'sin límite';
+
+  @override
+  String get desSoloEsteMes => 'solo este mes';
+
+  @override
+  String get desSimulacion => 'Simulación: no cambia tus saldos.';
+
+  @override
+  String get desYaLoCompre => 'Ya lo compré';
+
+  @override
+  String get desPagado => 'Pagado';
+
+  @override
+  String get desRegistrarAhora => 'Registrar el gasto ahora';
+
+  @override
+  String desRegistrarAhoraSub(String cat) {
+    return 'Crea el movimiento en $cat: cuenta en tu plan y en tus saldos.';
+  }
+
+  @override
+  String get desSinMovimiento => 'Sin movimiento por ahora';
+
+  @override
+  String get desSinMovimientoSub =>
+      'Si llega por el correo del banco o lo anotas después, no se cuenta dos veces.';
+
+  @override
+  String get desMarcarComprado => 'Marcar como comprado';
+
+  @override
+  String get desCompradoNota =>
+      'Sigue atento al precio si quieres: lo puedes apagar en la ficha.';
+
+  @override
+  String get desComprado => 'Lo marcamos como comprado.';
+
+  @override
+  String get desCompradoConGasto =>
+      'Lo marcamos como comprado y registramos el gasto.';
+
+  @override
+  String desCompradoDetalle(String monto, String fecha) {
+    return 'Comprado por $monto el $fecha';
+  }
+
+  @override
+  String get desNadaMueve =>
+      'Guardar, planificar o simular no mueve tu plata. Solo «Ya lo compré» puede registrar el gasto.';
+
+  @override
+  String get desNoExiste => 'Este producto ya no está en tu lista.';
+
+  @override
+  String get desEnlaceCopiado => 'Enlace copiado.';
+
+  @override
+  String get desBorrar => 'Borrar';
+
+  @override
+  String get desBorrarTitulo => '¿Borrar este producto?';
+
+  @override
+  String get desBorrarTexto => 'Se borran también los precios que anotaste.';
+
+  @override
+  String get desBorrarComprado =>
+      'Se borran sus precios. El movimiento de la compra, si lo registraste, se queda.';
 }

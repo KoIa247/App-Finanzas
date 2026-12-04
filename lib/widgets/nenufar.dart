@@ -63,7 +63,13 @@ class _PintorNenufar extends CustomPainter {
   Path _hoja(Offset c, double r) {
     // Apertura de la hendidura en el borde. Angosta, como en las hojas reales:
     // la que llega al centro es casi una linea.
-    final abre = hendidura >= 1 ? 0.045 : 0.16;
+    // En chico (los iconos de los pilares) se abre mas para que se lea; en
+    // grande, una ranura fina.
+    final abre = hendidura >= 1
+        ? 0.045
+        : r > 30
+            ? 0.07
+            : 0.16;
     final punta = c + Offset.fromDirection(angulo, r * (1 - hendidura));
     return Path()
       ..moveTo(punta.dx, punta.dy)

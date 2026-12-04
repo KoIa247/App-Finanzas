@@ -7,6 +7,7 @@ import '../../core/tema.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/piezas.dart';
+import '../deseos/plan_deseos.dart';
 import 'plan_calendario.dart';
 import 'plan_historial.dart';
 import 'plan_mes.dart';
@@ -14,7 +15,7 @@ import 'plan_proyeccion.dart';
 
 /// Las tres vistas de Plan del prototipo v44, mas la proyeccion, que se
 /// abre desde «Este mes» y vuelve ahi.
-enum VistaPlan { mes, calendario, historial, proyeccion }
+enum VistaPlan { mes, calendario, historial, proyeccion, deseos }
 
 final vistaPlanProvider =
     NotifierProvider<VistaPlanNotifier, VistaPlan>(VistaPlanNotifier.new);
@@ -35,6 +36,10 @@ class PantallaPlan extends ConsumerWidget {
     final vista = ref.watch(vistaPlanProvider);
     final l = L10n.of(context);
     final t = context.tokens;
+
+    // La lista de deseos es una vista propia, como en el prototipo: sin el
+    // mes ni las pestanias de periodo.
+    if (vista == VistaPlan.deseos) return const PlanDeseos();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -81,6 +86,7 @@ class PantallaPlan extends ConsumerWidget {
           child: switch (vista) {
             VistaPlan.mes => const PlanMes(),
             VistaPlan.proyeccion => const PlanProyeccion(),
+            VistaPlan.deseos => const PlanDeseos(),
             VistaPlan.calendario => const PlanCalendario(),
             VistaPlan.historial => const PlanHistorial(),
           },

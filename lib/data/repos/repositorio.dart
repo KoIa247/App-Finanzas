@@ -6,6 +6,7 @@ import '../../core/texto.dart';
 import '../../domain/catalogo.dart';
 import '../../domain/enums.dart';
 import '../../domain/calendario.dart';
+import '../../domain/deseo.dart';
 import '../../domain/equilibrio.dart';
 import '../../domain/finanzas.dart';
 import '../../domain/meta.dart';
@@ -616,6 +617,136 @@ class Repositorio {
     await _guardarMapa(claveInsightsDescartados, m);
   }
 
+  // ==========================================================================
+  //  LISTA DE DESEOS
+  // ==========================================================================
+
+  static const claveDeseosVistos = 'deseos_vistos';
+
+  Future<DatosDeseos> deseos() async {
+    final config = await dao.config();
+    return DatosDeseos(
+      deseos: await dao.deseos(),
+      vistos: _mapa(config[claveDeseosVistos]),
+    );
+  }
+
+  Future<void> guardarDeseo(Deseo d) => dao.guardarDeseo(d);
+
+  Future<void> borrarDeseo(String id) => dao.borrarDeseo(id);
+
+  Future<void> registrarPrecio(
+    String deseoId,
+    double precio, {
+    Disponibilidad disponibilidad = Disponibilidad.sinDato,
+    String? fecha,
+  }) =>
+      dao.guardarPrecio(PrecioDeseo(
+        id: 'pr_${DateTime.now().microsecondsSinceEpoch}',
+        deseoId: deseoId,
+        fecha: fecha ?? hoyLima(),
+        precio: redondear(precio),
+        disponibilidad: disponibilidad,
+      ));
+
+  Future<void> borrarPrecio(String id) => dao.borrarPrecio(id);
+
+  /// Lo que ya se vio de cada deseo: una novedad vista no vuelve a avisar
+  /// hasta que llegue otro precio.
+  Future<void> marcarDeseosVistos(Map<String, String> firmas) async {
+    final config = await dao.config();
+    final m = _mapa(config[claveDeseosVistos])..addAll(firmas);
+    await _guardarMapa(claveDeseosVistos, m);
+  }
+
+  /// «Ya lo compre». Si [registrarGasto], crea el movimiento real con su
+  /// categoria; si no, solo marca el deseo. Lo demas nunca mueve plata.
+  Future<void> comprarDeseo(
+    Deseo d, {
+    required double monto,
+    required String fecha,
+    required bool registrarGasto,
+    String categoria = '',
+  }) async {
+    var movId = '';
+    if (registrarGasto) {
+      final m = await crearMovimiento(
+        tipo: TipoMovimiento.gasto,
+        importe: monto,
+        comercio: d.tienda.isNotEmpty ? d.tienda : d.nombre,
+        descripcion: d.nombre,
+        moneda: d.moneda,
+        categoria: categoria,
+        fecha: fecha,
+      );
+      movId = m.id;
+    }
+    await dao.guardarDeseo(d.copyWith(
+      compradoFecha: fecha,
+      compradoMonto: redondear(monto),
+      compradoMovimiento: movId,
+      planCategoria: categoria.isNotEmpty ? categoria : d.planCategoria,
+    ));
+  }
+
+  /// Que haria la compra de [d] a [precio] en el mes [periodo], sin escribir
+  /// nada: el presupuesto de su categoria, su pilar y, en el mes en curso,
+  /// «Libre para ti».
+  Future<ImpactoDeseo> impactoDeseo(
+    Deseo d,
+    String periodo,
+    double precio,
+  ) async {
+    final moneda = d.moneda;
+    final p = await plan(periodo, moneda);
+    final actual = periodo == periodoActual();
+    final cat = d.planCategoria.isNotEmpty ? d.planCategoria : 'Compras';
+    final c = p.categorias.where((x) => x.categoria == cat).firstOrNull;
+
+    // Un mes que todavia no llega no tiene limites propios: se toman los del
+    // mes en curso, y se dice.
+    var limite = c?.limite ?? 0;
+    var prestado = false;
+    if (limite <= 0 && !actual) {
+      final hoy = await plan(periodoActual(), moneda);
+      limite = hoy.categorias
+              .where((x) => x.categoria == cat)
+              .firstOrNull
+              ?.limite ??
+          0;
+      prestado = limite > 0;
+    }
+
+    // Otras compras planificadas para ese mes y esa categoria.
+    final otros = (await dao.deseos())
+        .where((x) =>
+            x.id != d.id &&
+            x.planificado &&
+            x.moneda == moneda &&
+            periodoDe(x.planFecha) == periodo &&
+            (x.planCategoria.isNotEmpty ? x.planCategoria : 'Compras') == cat)
+        .fold(0.0, (a, x) => a + (x.precioEstimado ?? 0));
+
+    final pilar = p.reglas.de(cat, '');
+    double? libre;
+    if (actual) libre = (await inicio(periodo, moneda)).libre.libre;
+
+    return ImpactoDeseo(
+      periodo: periodo,
+      moneda: moneda,
+      categoria: cat,
+      limite: limite,
+      limitePrestado: prestado,
+      gastado: actual ? (c?.gastado ?? 0) : (c?.gastado ?? 0),
+      comprometido: actual ? p.comprometido.de(pilar) : 0,
+      otrosPlanificados: redondear(otros),
+      precio: precio,
+      pilar: pilar,
+      restoPilar: p.equilibrio.plan.tieneIngreso ? p.restoDe(pilar) : null,
+      libre: libre,
+    );
+  }
+
   Future<void> guardarProgramado(Programado p) => dao.guardarProgramado(p);
 
   Future<void> borrarProgramado(String id) => dao.borrarProgramado(id);
@@ -783,6 +914,21 @@ class Repositorio {
     }
     proximas.sort((a, b) => a.dias.compareTo(b.dias));
     out.addAll(proximas.take(3));
+
+    // Lista de deseos: un precio que bajo o llego al objetivo y no se vio.
+    final des = await deseos();
+    final nov = des.novedades.where((d) => d.moneda == moneda).toList();
+    if (nov.isNotEmpty) {
+      out.add(AlertaInicio(
+        tipo: TipoAlerta.deseo,
+        urgencia: 40,
+        nombre: nov.first.nombre,
+        cantidad: nov.length,
+        monto: nov.first.ultimo?.precio ?? 0,
+        pct: nov.first.baja,
+        nombres: [nov.first.id],
+      ));
+    }
 
     // Impulso pendiente, solo pasada la mitad del mes: antes es normal.
     final pendiente = equilibrio.impulsoPendiente;
