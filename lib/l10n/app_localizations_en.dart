@@ -1467,4 +1467,526 @@ class L10nEn extends L10n {
   String proyFaltaLimite(String cats) {
     return 'No limit: $cats. Their spending counts against your total budget.';
   }
+
+  @override
+  String get secInsights => 'Insights';
+
+  @override
+  String get insSubtitulo =>
+      'Calculated on this phone from your data. Nothing is sent to another service.';
+
+  @override
+  String get insTodos => 'All';
+
+  @override
+  String get insTipoGastos => 'Spending';
+
+  @override
+  String get insTipoPresupuesto => 'Budget';
+
+  @override
+  String get insTipoAhorro => 'Savings';
+
+  @override
+  String get insTipoOportunidades => 'Opportunities';
+
+  @override
+  String get insTipoAlertas => 'Alerts';
+
+  @override
+  String get insVacio =>
+      'Nothing to highlight for now. Insights appear when something in your month deserves attention: a limit getting close, a goal falling behind, a month out of the ordinary.';
+
+  @override
+  String get insNuevo => 'New';
+
+  @override
+  String get insInsight => 'Insight';
+
+  @override
+  String get insPorQue => 'Why am I seeing this?';
+
+  @override
+  String get insOcultar => 'Hide explanation';
+
+  @override
+  String get insEvidencia => 'The transactions';
+
+  @override
+  String get insDescartar => 'Dismiss';
+
+  @override
+  String get insDescartado =>
+      'Insight dismissed. It only comes back if its data changes.';
+
+  @override
+  String get insDeshacer => 'Undo';
+
+  @override
+  String insVerDescartados(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'See $n dismissed',
+      one: 'See 1 dismissed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insOcultarDescartados => 'Hide dismissed';
+
+  @override
+  String get insRestaurar => 'Restore';
+
+  @override
+  String get insNingunoCorto => 'Nothing to highlight for now';
+
+  @override
+  String insNuevosCorto(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new to review',
+      one: '1 new to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTotalCorto(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n to review',
+      one: '1 to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insPeriodo(int dia) {
+    String _temp0 = intl.Intl.pluralLogic(
+      dia,
+      locale: localeName,
+      other: 'Days 1–$dia of this month',
+      one: 'Day 1 of this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insPeriodoMasEstimados(String periodo, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n estimated days',
+      one: '1 estimated day',
+    );
+    return '$periodo + $_temp0';
+  }
+
+  @override
+  String insDias(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insPctGastado(String pct) {
+    return '$pct spent';
+  }
+
+  @override
+  String insAlMes(String monto) {
+    return '$monto/mo';
+  }
+
+  @override
+  String insAsignadoDe(String monto, int pct, String ing) {
+    return '$monto ($pct% of $ing)';
+  }
+
+  @override
+  String get insKickerPresupuesto => 'Budget';
+
+  @override
+  String get insKickerEstimacion => 'Estimate';
+
+  @override
+  String get insKickerLiquidez => 'Cash';
+
+  @override
+  String get insKickerIngresos => 'Income';
+
+  @override
+  String get insKickerOportunidad => 'Opportunity';
+
+  @override
+  String get insFilaPeriodo => 'Period';
+
+  @override
+  String insFilaGastadoEn(String cat) {
+    return 'Spent on $cat';
+  }
+
+  @override
+  String get insFilaTuLimite => 'Your limit';
+
+  @override
+  String get insFilaGastadoPct => 'Spent';
+
+  @override
+  String get insFilaExceso => 'Over by';
+
+  @override
+  String get insFilaQuedan => 'Left';
+
+  @override
+  String get insFilaAlCierre => 'At close';
+
+  @override
+  String get insFilaAsignado => 'Assigned';
+
+  @override
+  String get insFilaPrimerDia => 'First day without balance';
+
+  @override
+  String get insFilaFaltaria => 'Short by';
+
+  @override
+  String get insFilaPromedio => 'Average';
+
+  @override
+  String get insFilaUltimo => 'Latest charge';
+
+  @override
+  String get insFilaDiferencia => 'Difference';
+
+  @override
+  String get insFilaEn12 => 'Over 12 months';
+
+  @override
+  String get insFilaActivas => 'Active subscriptions';
+
+  @override
+  String get insFilaAlMes => 'Per month';
+
+  @override
+  String get insFilaProporcion => 'Share';
+
+  @override
+  String get insFilaAportado => 'Contributed to goals and investments';
+
+  @override
+  String get insFilaCumplido => 'Done';
+
+  @override
+  String get insFilaAvanceMes => 'Month elapsed';
+
+  @override
+  String get insFilaAhorrado => 'Saved';
+
+  @override
+  String get insFilaObjetivo => 'Target';
+
+  @override
+  String get insFilaPendiente => 'Left';
+
+  @override
+  String get insFilaFecha => 'Target date';
+
+  @override
+  String get insFilaNecesario => 'Needed contribution';
+
+  @override
+  String get insFilaAportadoMes => 'Contributed this month';
+
+  @override
+  String get insFilaEstimadoCierre => 'This month, estimated at close';
+
+  @override
+  String get insFilaRegistradoMes => 'Recorded this month';
+
+  @override
+  String get insFilaMovimientos => 'Transactions';
+
+  @override
+  String get insFilaTotal => 'Total';
+
+  @override
+  String get insFilaSimulacion => 'Simulation';
+
+  @override
+  String insExcedidoTitulo(String cat) {
+    return 'You went over your $cat limit';
+  }
+
+  @override
+  String insExcedidoTexto(
+      String gastado, String cat, String exceso, String limite) {
+    return 'You spent $gastado on $cat: $exceso more than your $limite limit.';
+  }
+
+  @override
+  String get insExcedidoRegla =>
+      'We let you know when spending goes over the category limit.';
+
+  @override
+  String get insCercaTitulo => 'You\'re getting close to your limit';
+
+  @override
+  String insCercaTexto(String pct, String cat, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'You\'ve used $pct of your $cat budget with $_temp0 to go.';
+  }
+
+  @override
+  String insCercaRegla(String pct) {
+    return 'We let you know from $pct of the limit while the month isn\'t over. A category with a scheduled payment (rent) doesn\'t warn: it\'s already done.';
+  }
+
+  @override
+  String insProyTitulo(String cat) {
+    return 'You could go over your $cat limit';
+  }
+
+  @override
+  String insProyTexto(String cat, String cierre, String exceso) {
+    return 'It\'s an estimate: at your current pace you\'d close $cat at $cierre, $exceso over your limit.';
+  }
+
+  @override
+  String get insPreliminar => 'Preliminary projection.';
+
+  @override
+  String get insProyRegla =>
+      'The same calculation as «How you\'ll close the month»: recorded + known payments + estimated from your pace.';
+
+  @override
+  String insPilarExcedido(String pilar) {
+    return 'You went over what you assigned to $pilar';
+  }
+
+  @override
+  String insPilarCerca(String pilar) {
+    return 'You\'re getting close to the $pilar limit';
+  }
+
+  @override
+  String insPilarTexto(String pct, String pilar, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'You\'ve used $pct of $pilar with $_temp0 to go.';
+  }
+
+  @override
+  String insPilarTextoFin(String pct, String pilar) {
+    return 'You used $pct of $pilar.';
+  }
+
+  @override
+  String insPilarReglaDisfrute(String pilar, String pct) {
+    return 'Adds up the subcategories that count in $pilar and compares them with its share of your planned income. We let you know from $pct.';
+  }
+
+  @override
+  String insPilarReglaBase(String pilar) {
+    return 'Adds up the subcategories that count in $pilar and compares them with its share of your planned income. We only let you know if it goes over.';
+  }
+
+  @override
+  String get insLiquidezTitulo => 'Your payments could exceed your balance';
+
+  @override
+  String insLiquidezTexto(String fecha, String monto) {
+    return 'With what\'s scheduled, on $fecha you\'d be $monto short in your accounts. Only confirmed amounts count.';
+  }
+
+  @override
+  String get insLiquidezRegla =>
+      'Walks through your calendar: your last recorded balance + income − payments with a confirmed amount. It flags the first day with a negative balance.';
+
+  @override
+  String insSubeTitulo(String nombre) {
+    return '$nombre costs more';
+  }
+
+  @override
+  String insSubeTexto(String ultimo, String promedio, String anual) {
+    return 'The latest charge was $ultimo, above its $promedio average. If it stays that way, it\'s $anual more a year.';
+  }
+
+  @override
+  String get insSubeRegla =>
+      'Compares the subscription\'s latest charge with the average of its charges. We don\'t know whether you use it: we only see what it costs.';
+
+  @override
+  String get insPesoTitulo => 'What your fixed payments add up to';
+
+  @override
+  String insPesoTexto(int n, String monto, String pct) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Your $n subscriptions come',
+      one: 'Your subscription comes',
+    );
+    return '$_temp0 to $monto a month, $pct of your planned income.';
+  }
+
+  @override
+  String insPesoRegla(String pct) {
+    return 'Appears when your subscriptions go past $pct of your planned income.';
+  }
+
+  @override
+  String get insImpCompleto => 'You reached this month\'s Boost';
+
+  @override
+  String get insImpAsiVa => 'How your Boost is going';
+
+  @override
+  String insImpCompletoTexto(String apo, String plan) {
+    return 'You contributed $apo of the $plan planned for savings and investing.';
+  }
+
+  @override
+  String insImpAsiVaTexto(String pct, String apo, String plan) {
+    return 'You\'ve completed $pct of your planned monthly contribution: $apo of $plan.';
+  }
+
+  @override
+  String get insImpRegla =>
+      'Only contributions to goals and investments count. Transfers between your accounts aren\'t savings, and contributions aren\'t spending.';
+
+  @override
+  String insMetaCasi(String meta) {
+    return 'You\'ve almost reached $meta';
+  }
+
+  @override
+  String insMetaCasiTexto(String falta, String objetivo) {
+    return 'Left to contribute: $falta to reach $objetivo.';
+  }
+
+  @override
+  String get insMetaCasiRegla => 'Appears when an active goal goes past 90%.';
+
+  @override
+  String insMetaATiempo(String meta) {
+    return 'To make it on time with $meta';
+  }
+
+  @override
+  String insMetaAlDia(String meta) {
+    return 'You\'re on track with $meta';
+  }
+
+  @override
+  String insMetaRitmoTexto(String cuando, String porMes, String apo) {
+    return 'To complete it by $cuando you need to contribute $porMes a month. This month you have $apo.';
+  }
+
+  @override
+  String get insMetaRitmoRegla =>
+      'What\'s left ÷ the months until the target date. If a goal has no date, we don\'t calculate a contribution.';
+
+  @override
+  String get insGastoArriba => 'This month you\'d close above your usual';
+
+  @override
+  String get insGastoAbajo => 'This month you\'d close below your usual';
+
+  @override
+  String insGastoArribaTexto(String dif) {
+    return 'If you close as projected, you\'d spend $dif more than the average of your 3 previous months.';
+  }
+
+  @override
+  String insGastoAbajoTexto(String dif) {
+    return 'If you close as projected, you\'d spend $dif less than the average of your 3 previous months.';
+  }
+
+  @override
+  String insGastoExtra(String nombre, String monto) {
+    return 'It includes a purchase larger than your typical expense: $nombre ($monto).';
+  }
+
+  @override
+  String insGastoRegla(String pct) {
+    return 'Compares full months: the previous 3 against this month projected to close, not against what you have so far. It flags from ±$pct.';
+  }
+
+  @override
+  String get insIngresoTitulo => 'More came in than usual this month';
+
+  @override
+  String insIngresoTexto(String dif) {
+    return 'Your recorded income is already $dif above the average of your 3 previous months. We don\'t assume it repeats.';
+  }
+
+  @override
+  String get insIngresoRegla =>
+      'It only compares once what you\'ve received is above the average: a half-finished month can\'t be «below». Transfers between your accounts aren\'t income.';
+
+  @override
+  String insOpTitulo(String sub, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: 'once',
+    );
+    return '$sub: $_temp0 this month';
+  }
+
+  @override
+  String insOpTexto(int n, String sub, String total, String red, String anual) {
+    return 'You have $n $sub transactions for $total. Cutting $red a month would free up $anual over 12 months, if you keep it up.';
+  }
+
+  @override
+  String insSimulacion(String red, String anual) {
+    return '$red × 12 months = $anual';
+  }
+
+  @override
+  String insOpRegla(int n, String pct) {
+    return 'A Joy subcategory with $n or more transactions in the month and at least $pct of what\'s assigned to Joy. The cut is a simulation, not savings achieved.';
+  }
+
+  @override
+  String get insVerPresupuesto => 'See budget';
+
+  @override
+  String get insVerProyeccion => 'See projection';
+
+  @override
+  String get insVerCalendario => 'See calendar';
+
+  @override
+  String get insVerSuscripciones => 'See subscriptions';
+
+  @override
+  String get insVerMetas => 'See goals';
+
+  @override
+  String insVerPilar(String pilar) {
+    return 'See $pilar';
+  }
 }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../../core/fechas.dart';
 import '../../core/numeros.dart';
 import '../../core/texto.dart';
@@ -553,6 +555,65 @@ class Repositorio {
       sinImporte: sinImporte,
       pendientes: cal.pendientes,
     );
+  }
+
+  // ==========================================================================
+  //  INSIGHTS
+  // ==========================================================================
+
+  static const claveInsightsVistos = 'insights_vistos';
+  static const claveInsightsDescartados = 'insights_descartados';
+
+  /// Todo lo que los Insights leen: el plan y la proyeccion del mes en
+  /// curso, el calendario, el historial y las suscripciones.
+  Future<DatosInsights> insights(String moneda) async {
+    final periodo = periodoActual();
+    final config = await dao.config();
+    final hoy = DateTime.parse(hoyLima());
+    final subs = await _suscripcionesDelMes(moneda, periodo, hoy.day, config);
+    return DatosInsights(
+      plan: await plan(periodo, moneda),
+      proyeccion: await proyeccion(moneda),
+      calendario: await calendario(moneda),
+      historial: await historial(moneda),
+      suscripciones: [for (final x in subs) (s: x.s, monto: x.monto)],
+      vistos: _mapa(config[claveInsightsVistos]),
+      descartados: _mapa(config[claveInsightsDescartados]),
+    );
+  }
+
+  Map<String, String> _mapa(String? json) {
+    if (json == null || json.isEmpty) return {};
+    try {
+      final m = jsonDecode(json);
+      return m is Map ? m.map((k, v) => MapEntry('$k', '$v')) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> _guardarMapa(String clave, Map<String, String> m) =>
+      dao.guardarConfig(clave, jsonEncode(m));
+
+  /// Guarda la firma de lo que el usuario ya vio: lo que cambia vuelve a
+  /// marcarse como nuevo.
+  Future<void> marcarInsightsVistos(Map<String, String> firmas) async {
+    final config = await dao.config();
+    final m = _mapa(config[claveInsightsVistos])..addAll(firmas);
+    await _guardarMapa(claveInsightsVistos, m);
+  }
+
+  /// Un insight descartado vuelve solo si sus datos cambian (otra firma).
+  Future<void> descartarInsight(String id, String firma) async {
+    final config = await dao.config();
+    final m = _mapa(config[claveInsightsDescartados])..[id] = firma;
+    await _guardarMapa(claveInsightsDescartados, m);
+  }
+
+  Future<void> restaurarInsight(String id) async {
+    final config = await dao.config();
+    final m = _mapa(config[claveInsightsDescartados])..remove(id);
+    await _guardarMapa(claveInsightsDescartados, m);
   }
 
   Future<void> guardarProgramado(Programado p) => dao.guardarProgramado(p);

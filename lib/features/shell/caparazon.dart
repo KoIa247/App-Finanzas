@@ -13,6 +13,7 @@ import '../ajustes/pantalla_fuentes.dart';
 import '../ajustes/pantalla_perfil.dart';
 import '../categorias/pantalla_categorias.dart';
 import '../inicio/pantalla_inicio.dart';
+import '../insights/pantalla_insights.dart';
 import '../metas/pantalla_metas.dart';
 import '../mi_dinero/pantalla_mi_dinero.dart';
 import '../movimientos/pantalla_movimientos.dart';
@@ -35,6 +36,7 @@ enum Seccion {
   miDinero(Icons.account_balance_wallet_outlined,
       Icons.account_balance_wallet_rounded),
   revision(Icons.rule_outlined, Icons.rule),
+  insights(Icons.lightbulb_outline_rounded, Icons.lightbulb_rounded),
   categorias(Icons.label_outline, Icons.label),
   suscripciones(Icons.autorenew_outlined, Icons.autorenew),
   perfil(Icons.person_outline, Icons.person),
@@ -54,6 +56,7 @@ enum Seccion {
         Seccion.metas => l.navMetas,
         Seccion.miDinero => l.navMiDinero,
         Seccion.revision => l.secRevisar,
+        Seccion.insights => l.secInsights,
         Seccion.categorias => l.secCategorias,
         Seccion.suscripciones => l.secSuscripciones,
         Seccion.perfil => l.secPerfil,
@@ -69,6 +72,7 @@ enum Seccion {
         Seccion.metas => const PantallaMetas(),
         Seccion.miDinero => const PantallaMiDinero(),
         Seccion.revision => const PantallaRevision(),
+        Seccion.insights => const PantallaInsights(),
         Seccion.categorias => const PantallaCategorias(),
         Seccion.suscripciones => const PantallaSuscripciones(),
         Seccion.perfil => const PantallaPerfil(),

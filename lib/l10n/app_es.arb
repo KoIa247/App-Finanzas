@@ -1230,5 +1230,533 @@
         "type": "String"
       }
     }
+  },
+  "secInsights": "Insights",
+  "insSubtitulo": "Calculados en este teléfono con tus datos. Nada se envía a otro servicio.",
+  "insTodos": "Todos",
+  "insTipoGastos": "Gastos",
+  "insTipoPresupuesto": "Presupuesto",
+  "insTipoAhorro": "Ahorro",
+  "insTipoOportunidades": "Oportunidades",
+  "insTipoAlertas": "Alertas",
+  "insVacio": "Nada que destacar por ahora. Los Insights aparecen cuando algo de tu mes merece atención: un límite que se acerca, una meta que se atrasa, un mes que se sale de lo habitual.",
+  "insNuevo": "Nuevo",
+  "insInsight": "Insight",
+  "insPorQue": "¿Por qué veo esto?",
+  "insOcultar": "Ocultar explicación",
+  "insEvidencia": "Los movimientos",
+  "insDescartar": "Descartar",
+  "insDescartado": "Insight descartado. Vuelve solo si sus datos cambian.",
+  "insDeshacer": "Deshacer",
+  "insVerDescartados": "{n, plural, =1{Ver 1 descartado} other{Ver {n} descartados}}",
+  "@insVerDescartados": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insOcultarDescartados": "Ocultar descartados",
+  "insRestaurar": "Restaurar",
+  "insNingunoCorto": "Nada que destacar por ahora",
+  "insNuevosCorto": "{n, plural, =1{1 nuevo para revisar} other{{n} nuevos para revisar}}",
+  "@insNuevosCorto": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insTotalCorto": "{n, plural, =1{1 para revisar} other{{n} para revisar}}",
+  "@insTotalCorto": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insPeriodo": "{dia, plural, =1{1 de este mes} other{Del 1 al {dia} de este mes}}",
+  "@insPeriodo": {
+    "placeholders": {
+      "dia": {
+        "type": "int"
+      }
+    }
+  },
+  "insPeriodoMasEstimados": "{periodo} + {n, plural, =1{1 día estimado} other{{n} días estimados}}",
+  "@insPeriodoMasEstimados": {
+    "placeholders": {
+      "periodo": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insDias": "{n, plural, =1{1 día} other{{n} días}}",
+  "@insDias": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insPctGastado": "{pct} gastado",
+  "@insPctGastado": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "insAlMes": "{monto}/mes",
+  "@insAlMes": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "insAsignadoDe": "{monto} ({pct}% de {ing})",
+  "@insAsignadoDe": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      },
+      "ing": {
+        "type": "String"
+      }
+    }
+  },
+  "insKickerPresupuesto": "Presupuesto",
+  "insKickerEstimacion": "Estimación",
+  "insKickerLiquidez": "Liquidez",
+  "insKickerIngresos": "Ingresos",
+  "insKickerOportunidad": "Oportunidad",
+  "insFilaPeriodo": "Periodo",
+  "insFilaGastadoEn": "Gastado en {cat}",
+  "@insFilaGastadoEn": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "insFilaTuLimite": "Tu límite",
+  "insFilaGastadoPct": "Gastado",
+  "insFilaExceso": "Exceso",
+  "insFilaQuedan": "Quedan",
+  "insFilaAlCierre": "Al cierre",
+  "insFilaAsignado": "Asignado",
+  "insFilaPrimerDia": "Primer día sin saldo",
+  "insFilaFaltaria": "Faltaría",
+  "insFilaPromedio": "Promedio",
+  "insFilaUltimo": "Último cargo",
+  "insFilaDiferencia": "Diferencia",
+  "insFilaEn12": "En 12 meses",
+  "insFilaActivas": "Suscripciones activas",
+  "insFilaAlMes": "Al mes",
+  "insFilaProporcion": "Proporción",
+  "insFilaAportado": "Aportado a metas e inversiones",
+  "insFilaCumplido": "Cumplido",
+  "insFilaAvanceMes": "Avance del mes",
+  "insFilaAhorrado": "Ahorrado",
+  "insFilaObjetivo": "Objetivo",
+  "insFilaPendiente": "Pendiente",
+  "insFilaFecha": "Fecha objetivo",
+  "insFilaNecesario": "Aporte necesario",
+  "insFilaAportadoMes": "Aportado este mes",
+  "insFilaEstimadoCierre": "Este mes, estimado al cierre",
+  "insFilaRegistradoMes": "Registrado este mes",
+  "insFilaMovimientos": "Movimientos",
+  "insFilaTotal": "Total",
+  "insFilaSimulacion": "Simulación",
+  "insExcedidoTitulo": "Excediste tu límite de {cat}",
+  "@insExcedidoTitulo": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "insExcedidoTexto": "Gastaste {gastado} en {cat}: {exceso} más que tu límite de {limite}.",
+  "@insExcedidoTexto": {
+    "placeholders": {
+      "gastado": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      },
+      "exceso": {
+        "type": "String"
+      },
+      "limite": {
+        "type": "String"
+      }
+    }
+  },
+  "insExcedidoRegla": "Avisamos cuando lo gastado supera el límite de la categoría.",
+  "insCercaTitulo": "Te estás acercando a tu límite",
+  "insCercaTexto": "Ya usaste el {pct} de tu presupuesto de {cat} y {n, plural, =1{queda 1 día} other{quedan {n} días}}.",
+  "@insCercaTexto": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insCercaRegla": "Avisamos desde el {pct} del límite mientras el mes no termina. Una categoría con un pago programado (el alquiler) no avisa: ya lo cumplió.",
+  "@insCercaRegla": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "insProyTitulo": "Podrías pasar tu límite de {cat}",
+  "@insProyTitulo": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "insProyTexto": "Es una estimación: a tu ritmo actual cerrarías {cat} en {cierre}, {exceso} sobre tu límite.",
+  "@insProyTexto": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "cierre": {
+        "type": "String"
+      },
+      "exceso": {
+        "type": "String"
+      }
+    }
+  },
+  "insPreliminar": "Proyección preliminar.",
+  "insProyRegla": "El mismo cálculo que «Así cerrarás tu mes»: registrado + pagos conocidos + estimado por tu ritmo.",
+  "insPilarExcedido": "Excediste lo asignado a {pilar}",
+  "@insPilarExcedido": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "insPilarCerca": "Te acercas al límite de {pilar}",
+  "@insPilarCerca": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "insPilarTexto": "Ya utilizaste el {pct} de {pilar} y {n, plural, =1{queda 1 día} other{quedan {n} días}}.",
+  "@insPilarTexto": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "pilar": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insPilarTextoFin": "Utilizaste el {pct} de {pilar}.",
+  "@insPilarTextoFin": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "insPilarReglaDisfrute": "Suma los gastos de las subcategorías que cuentan en {pilar} y los compara con su parte de tu ingreso planificado. Avisamos desde el {pct}.",
+  "@insPilarReglaDisfrute": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "insPilarReglaBase": "Suma los gastos de las subcategorías que cuentan en {pilar} y los compara con su parte de tu ingreso planificado. Avisamos solo si se supera.",
+  "@insPilarReglaBase": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      }
+    }
+  },
+  "insLiquidezTitulo": "Tus pagos podrían superar tu saldo",
+  "insLiquidezTexto": "Con lo programado, el {fecha} te faltarían {monto} en tus cuentas. Solo cuenta montos confirmados.",
+  "@insLiquidezTexto": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      },
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "insLiquidezRegla": "Recorre tu calendario: tu último saldo registrado + ingresos − pagos con importe confirmado. Avisa el primer día con saldo negativo.",
+  "insSubeTitulo": "{nombre} cuesta más",
+  "@insSubeTitulo": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "insSubeTexto": "El último cargo fue de {ultimo}, por encima de su promedio de {promedio}. Si se queda así, son {anual} más al año.",
+  "@insSubeTexto": {
+    "placeholders": {
+      "ultimo": {
+        "type": "String"
+      },
+      "promedio": {
+        "type": "String"
+      },
+      "anual": {
+        "type": "String"
+      }
+    }
+  },
+  "insSubeRegla": "Compara el último cargo de la suscripción con el promedio de sus cargos. No sabemos si la usas: solo vemos cuánto cuesta.",
+  "insPesoTitulo": "Lo que suman tus pagos fijos",
+  "insPesoTexto": "{n, plural, =1{Tu suscripción equivale} other{Tus {n} suscripciones equivalen}} a {monto} al mes, el {pct} de tu ingreso planificado.",
+  "@insPesoTexto": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "monto": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "insPesoRegla": "Aparece cuando tus suscripciones pasan el {pct} de tu ingreso planificado.",
+  "@insPesoRegla": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "insImpCompleto": "Completaste tu Impulso del mes",
+  "insImpAsiVa": "Así va tu Impulso",
+  "insImpCompletoTexto": "Aportaste {apo} de los {plan} planificados para ahorro e inversión.",
+  "@insImpCompletoTexto": {
+    "placeholders": {
+      "apo": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "insImpAsiVaTexto": "Completaste el {pct} de tu aporte mensual planificado: {apo} de {plan}.",
+  "@insImpAsiVaTexto": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "apo": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "insImpRegla": "Solo cuentan los aportes a metas e inversiones. Las transferencias entre tus cuentas no son ahorro y los aportes no son gasto.",
+  "insMetaCasi": "Casi completas {meta}",
+  "@insMetaCasi": {
+    "placeholders": {
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "insMetaCasiTexto": "Pendiente de aportar: {falta} para llegar a {objetivo}.",
+  "@insMetaCasiTexto": {
+    "placeholders": {
+      "falta": {
+        "type": "String"
+      },
+      "objetivo": {
+        "type": "String"
+      }
+    }
+  },
+  "insMetaCasiRegla": "Aparece cuando una meta activa pasa el 90%.",
+  "insMetaATiempo": "Para llegar a tiempo con {meta}",
+  "@insMetaATiempo": {
+    "placeholders": {
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "insMetaAlDia": "Vas al día con {meta}",
+  "@insMetaAlDia": {
+    "placeholders": {
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "insMetaRitmoTexto": "Para completarla en {cuando} necesitas aportar {porMes} al mes. Este mes llevas {apo}.",
+  "@insMetaRitmoTexto": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      },
+      "porMes": {
+        "type": "String"
+      },
+      "apo": {
+        "type": "String"
+      }
+    }
+  },
+  "insMetaRitmoRegla": "Lo que falta ÷ los meses hasta la fecha objetivo. Si una meta no tiene fecha, no calculamos un aporte.",
+  "insGastoArriba": "Este mes cerrarías por encima de lo habitual",
+  "insGastoAbajo": "Este mes cerrarías por debajo de lo habitual",
+  "insGastoArribaTexto": "Si cierras como proyectamos, gastarías {dif} más que el promedio de tus 3 meses anteriores.",
+  "@insGastoArribaTexto": {
+    "placeholders": {
+      "dif": {
+        "type": "String"
+      }
+    }
+  },
+  "insGastoAbajoTexto": "Si cierras como proyectamos, gastarías {dif} menos que el promedio de tus 3 meses anteriores.",
+  "@insGastoAbajoTexto": {
+    "placeholders": {
+      "dif": {
+        "type": "String"
+      }
+    }
+  },
+  "insGastoExtra": "Incluye una compra mayor que tu gasto típico: {nombre} ({monto}).",
+  "@insGastoExtra": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "insGastoRegla": "Compara meses completos: los 3 anteriores contra la proyección de este mes al cierre, no contra lo que llevas. Avisa desde ±{pct}.",
+  "@insGastoRegla": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "insIngresoTitulo": "Este mes entró más de lo habitual",
+  "insIngresoTexto": "Tus ingresos registrados ya superan en {dif} el promedio de tus 3 meses anteriores. No asumimos que se repita.",
+  "@insIngresoTexto": {
+    "placeholders": {
+      "dif": {
+        "type": "String"
+      }
+    }
+  },
+  "insIngresoRegla": "Solo compara cuando lo ya recibido supera el promedio: un mes a medias no puede quedar «por debajo». Las transferencias entre tus cuentas no son ingreso.",
+  "insOpTitulo": "{sub}: {n, plural, =1{1 vez} other{{n} veces}} este mes",
+  "@insOpTitulo": {
+    "placeholders": {
+      "sub": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insOpTexto": "Llevas {n} movimientos de {sub} por {total}. Reducir {red} al mes liberaría {anual} en 12 meses, si mantienes la reducción.",
+  "@insOpTexto": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "sub": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "red": {
+        "type": "String"
+      },
+      "anual": {
+        "type": "String"
+      }
+    }
+  },
+  "insSimulacion": "{red} × 12 meses = {anual}",
+  "@insSimulacion": {
+    "placeholders": {
+      "red": {
+        "type": "String"
+      },
+      "anual": {
+        "type": "String"
+      }
+    }
+  },
+  "insOpRegla": "Subcategoría de Disfrute con {n} o más movimientos en el mes y al menos el {pct} de lo asignado a Disfrute. La reducción es una simulación, no un ahorro conseguido.",
+  "@insOpRegla": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "insVerPresupuesto": "Ver presupuesto",
+  "insVerProyeccion": "Ver proyección",
+  "insVerCalendario": "Ver calendario",
+  "insVerSuscripciones": "Ver suscripciones",
+  "insVerMetas": "Ver metas",
+  "insVerPilar": "Ver {pilar}",
+  "@insVerPilar": {
+    "placeholders": {
+      "pilar": {
+        "type": "String"
+      }
+    }
   }
 }

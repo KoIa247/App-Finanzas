@@ -2304,6 +2304,733 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Sin límite: {cats}. Su gasto cuenta contra tu presupuesto total.'**
   String proyFaltaLimite(String cats);
+
+  /// No description provided for @secInsights.
+  ///
+  /// In es, this message translates to:
+  /// **'Insights'**
+  String get secInsights;
+
+  /// No description provided for @insSubtitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Calculados en este teléfono con tus datos. Nada se envía a otro servicio.'**
+  String get insSubtitulo;
+
+  /// No description provided for @insTodos.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get insTodos;
+
+  /// No description provided for @insTipoGastos.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos'**
+  String get insTipoGastos;
+
+  /// No description provided for @insTipoPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto'**
+  String get insTipoPresupuesto;
+
+  /// No description provided for @insTipoAhorro.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro'**
+  String get insTipoAhorro;
+
+  /// No description provided for @insTipoOportunidades.
+  ///
+  /// In es, this message translates to:
+  /// **'Oportunidades'**
+  String get insTipoOportunidades;
+
+  /// No description provided for @insTipoAlertas.
+  ///
+  /// In es, this message translates to:
+  /// **'Alertas'**
+  String get insTipoAlertas;
+
+  /// No description provided for @insVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada que destacar por ahora. Los Insights aparecen cuando algo de tu mes merece atención: un límite que se acerca, una meta que se atrasa, un mes que se sale de lo habitual.'**
+  String get insVacio;
+
+  /// No description provided for @insNuevo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo'**
+  String get insNuevo;
+
+  /// No description provided for @insInsight.
+  ///
+  /// In es, this message translates to:
+  /// **'Insight'**
+  String get insInsight;
+
+  /// No description provided for @insPorQue.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Por qué veo esto?'**
+  String get insPorQue;
+
+  /// No description provided for @insOcultar.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar explicación'**
+  String get insOcultar;
+
+  /// No description provided for @insEvidencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Los movimientos'**
+  String get insEvidencia;
+
+  /// No description provided for @insDescartar.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get insDescartar;
+
+  /// No description provided for @insDescartado.
+  ///
+  /// In es, this message translates to:
+  /// **'Insight descartado. Vuelve solo si sus datos cambian.'**
+  String get insDescartado;
+
+  /// No description provided for @insDeshacer.
+  ///
+  /// In es, this message translates to:
+  /// **'Deshacer'**
+  String get insDeshacer;
+
+  /// No description provided for @insVerDescartados.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Ver 1 descartado} other{Ver {n} descartados}}'**
+  String insVerDescartados(int n);
+
+  /// No description provided for @insOcultarDescartados.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar descartados'**
+  String get insOcultarDescartados;
+
+  /// No description provided for @insRestaurar.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar'**
+  String get insRestaurar;
+
+  /// No description provided for @insNingunoCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada que destacar por ahora'**
+  String get insNingunoCorto;
+
+  /// No description provided for @insNuevosCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 nuevo para revisar} other{{n} nuevos para revisar}}'**
+  String insNuevosCorto(int n);
+
+  /// No description provided for @insTotalCorto.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 para revisar} other{{n} para revisar}}'**
+  String insTotalCorto(int n);
+
+  /// No description provided for @insPeriodo.
+  ///
+  /// In es, this message translates to:
+  /// **'{dia, plural, =1{1 de este mes} other{Del 1 al {dia} de este mes}}'**
+  String insPeriodo(int dia);
+
+  /// No description provided for @insPeriodoMasEstimados.
+  ///
+  /// In es, this message translates to:
+  /// **'{periodo} + {n, plural, =1{1 día estimado} other{{n} días estimados}}'**
+  String insPeriodoMasEstimados(String periodo, int n);
+
+  /// No description provided for @insDias.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 día} other{{n} días}}'**
+  String insDias(int n);
+
+  /// No description provided for @insPctGastado.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct} gastado'**
+  String insPctGastado(String pct);
+
+  /// No description provided for @insAlMes.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto}/mes'**
+  String insAlMes(String monto);
+
+  /// No description provided for @insAsignadoDe.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} ({pct}% de {ing})'**
+  String insAsignadoDe(String monto, int pct, String ing);
+
+  /// No description provided for @insKickerPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto'**
+  String get insKickerPresupuesto;
+
+  /// No description provided for @insKickerEstimacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Estimación'**
+  String get insKickerEstimacion;
+
+  /// No description provided for @insKickerLiquidez.
+  ///
+  /// In es, this message translates to:
+  /// **'Liquidez'**
+  String get insKickerLiquidez;
+
+  /// No description provided for @insKickerIngresos.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos'**
+  String get insKickerIngresos;
+
+  /// No description provided for @insKickerOportunidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Oportunidad'**
+  String get insKickerOportunidad;
+
+  /// No description provided for @insFilaPeriodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Periodo'**
+  String get insFilaPeriodo;
+
+  /// No description provided for @insFilaGastadoEn.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado en {cat}'**
+  String insFilaGastadoEn(String cat);
+
+  /// No description provided for @insFilaTuLimite.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu límite'**
+  String get insFilaTuLimite;
+
+  /// No description provided for @insFilaGastadoPct.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado'**
+  String get insFilaGastadoPct;
+
+  /// No description provided for @insFilaExceso.
+  ///
+  /// In es, this message translates to:
+  /// **'Exceso'**
+  String get insFilaExceso;
+
+  /// No description provided for @insFilaQuedan.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan'**
+  String get insFilaQuedan;
+
+  /// No description provided for @insFilaAlCierre.
+  ///
+  /// In es, this message translates to:
+  /// **'Al cierre'**
+  String get insFilaAlCierre;
+
+  /// No description provided for @insFilaAsignado.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignado'**
+  String get insFilaAsignado;
+
+  /// No description provided for @insFilaPrimerDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Primer día sin saldo'**
+  String get insFilaPrimerDia;
+
+  /// No description provided for @insFilaFaltaria.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltaría'**
+  String get insFilaFaltaria;
+
+  /// No description provided for @insFilaPromedio.
+  ///
+  /// In es, this message translates to:
+  /// **'Promedio'**
+  String get insFilaPromedio;
+
+  /// No description provided for @insFilaUltimo.
+  ///
+  /// In es, this message translates to:
+  /// **'Último cargo'**
+  String get insFilaUltimo;
+
+  /// No description provided for @insFilaDiferencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Diferencia'**
+  String get insFilaDiferencia;
+
+  /// No description provided for @insFilaEn12.
+  ///
+  /// In es, this message translates to:
+  /// **'En 12 meses'**
+  String get insFilaEn12;
+
+  /// No description provided for @insFilaActivas.
+  ///
+  /// In es, this message translates to:
+  /// **'Suscripciones activas'**
+  String get insFilaActivas;
+
+  /// No description provided for @insFilaAlMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Al mes'**
+  String get insFilaAlMes;
+
+  /// No description provided for @insFilaProporcion.
+  ///
+  /// In es, this message translates to:
+  /// **'Proporción'**
+  String get insFilaProporcion;
+
+  /// No description provided for @insFilaAportado.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportado a metas e inversiones'**
+  String get insFilaAportado;
+
+  /// No description provided for @insFilaCumplido.
+  ///
+  /// In es, this message translates to:
+  /// **'Cumplido'**
+  String get insFilaCumplido;
+
+  /// No description provided for @insFilaAvanceMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Avance del mes'**
+  String get insFilaAvanceMes;
+
+  /// No description provided for @insFilaAhorrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorrado'**
+  String get insFilaAhorrado;
+
+  /// No description provided for @insFilaObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo'**
+  String get insFilaObjetivo;
+
+  /// No description provided for @insFilaPendiente.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get insFilaPendiente;
+
+  /// No description provided for @insFilaFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha objetivo'**
+  String get insFilaFecha;
+
+  /// No description provided for @insFilaNecesario.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte necesario'**
+  String get insFilaNecesario;
+
+  /// No description provided for @insFilaAportadoMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportado este mes'**
+  String get insFilaAportadoMes;
+
+  /// No description provided for @insFilaEstimadoCierre.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes, estimado al cierre'**
+  String get insFilaEstimadoCierre;
+
+  /// No description provided for @insFilaRegistradoMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado este mes'**
+  String get insFilaRegistradoMes;
+
+  /// No description provided for @insFilaMovimientos.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos'**
+  String get insFilaMovimientos;
+
+  /// No description provided for @insFilaTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get insFilaTotal;
+
+  /// No description provided for @insFilaSimulacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulación'**
+  String get insFilaSimulacion;
+
+  /// No description provided for @insExcedidoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Excediste tu límite de {cat}'**
+  String insExcedidoTitulo(String cat);
+
+  /// No description provided for @insExcedidoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastaste {gastado} en {cat}: {exceso} más que tu límite de {limite}.'**
+  String insExcedidoTexto(
+      String gastado, String cat, String exceso, String limite);
+
+  /// No description provided for @insExcedidoRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisamos cuando lo gastado supera el límite de la categoría.'**
+  String get insExcedidoRegla;
+
+  /// No description provided for @insCercaTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Te estás acercando a tu límite'**
+  String get insCercaTitulo;
+
+  /// No description provided for @insCercaTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya usaste el {pct} de tu presupuesto de {cat} y {n, plural, =1{queda 1 día} other{quedan {n} días}}.'**
+  String insCercaTexto(String pct, String cat, int n);
+
+  /// No description provided for @insCercaRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisamos desde el {pct} del límite mientras el mes no termina. Una categoría con un pago programado (el alquiler) no avisa: ya lo cumplió.'**
+  String insCercaRegla(String pct);
+
+  /// No description provided for @insProyTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Podrías pasar tu límite de {cat}'**
+  String insProyTitulo(String cat);
+
+  /// No description provided for @insProyTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Es una estimación: a tu ritmo actual cerrarías {cat} en {cierre}, {exceso} sobre tu límite.'**
+  String insProyTexto(String cat, String cierre, String exceso);
+
+  /// No description provided for @insPreliminar.
+  ///
+  /// In es, this message translates to:
+  /// **'Proyección preliminar.'**
+  String get insPreliminar;
+
+  /// No description provided for @insProyRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'El mismo cálculo que «Así cerrarás tu mes»: registrado + pagos conocidos + estimado por tu ritmo.'**
+  String get insProyRegla;
+
+  /// No description provided for @insPilarExcedido.
+  ///
+  /// In es, this message translates to:
+  /// **'Excediste lo asignado a {pilar}'**
+  String insPilarExcedido(String pilar);
+
+  /// No description provided for @insPilarCerca.
+  ///
+  /// In es, this message translates to:
+  /// **'Te acercas al límite de {pilar}'**
+  String insPilarCerca(String pilar);
+
+  /// No description provided for @insPilarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya utilizaste el {pct} de {pilar} y {n, plural, =1{queda 1 día} other{quedan {n} días}}.'**
+  String insPilarTexto(String pct, String pilar, int n);
+
+  /// No description provided for @insPilarTextoFin.
+  ///
+  /// In es, this message translates to:
+  /// **'Utilizaste el {pct} de {pilar}.'**
+  String insPilarTextoFin(String pct, String pilar);
+
+  /// No description provided for @insPilarReglaDisfrute.
+  ///
+  /// In es, this message translates to:
+  /// **'Suma los gastos de las subcategorías que cuentan en {pilar} y los compara con su parte de tu ingreso planificado. Avisamos desde el {pct}.'**
+  String insPilarReglaDisfrute(String pilar, String pct);
+
+  /// No description provided for @insPilarReglaBase.
+  ///
+  /// In es, this message translates to:
+  /// **'Suma los gastos de las subcategorías que cuentan en {pilar} y los compara con su parte de tu ingreso planificado. Avisamos solo si se supera.'**
+  String insPilarReglaBase(String pilar);
+
+  /// No description provided for @insLiquidezTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus pagos podrían superar tu saldo'**
+  String get insLiquidezTitulo;
+
+  /// No description provided for @insLiquidezTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Con lo programado, el {fecha} te faltarían {monto} en tus cuentas. Solo cuenta montos confirmados.'**
+  String insLiquidezTexto(String fecha, String monto);
+
+  /// No description provided for @insLiquidezRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Recorre tu calendario: tu último saldo registrado + ingresos − pagos con importe confirmado. Avisa el primer día con saldo negativo.'**
+  String get insLiquidezRegla;
+
+  /// No description provided for @insSubeTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'{nombre} cuesta más'**
+  String insSubeTitulo(String nombre);
+
+  /// No description provided for @insSubeTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'El último cargo fue de {ultimo}, por encima de su promedio de {promedio}. Si se queda así, son {anual} más al año.'**
+  String insSubeTexto(String ultimo, String promedio, String anual);
+
+  /// No description provided for @insSubeRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Compara el último cargo de la suscripción con el promedio de sus cargos. No sabemos si la usas: solo vemos cuánto cuesta.'**
+  String get insSubeRegla;
+
+  /// No description provided for @insPesoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que suman tus pagos fijos'**
+  String get insPesoTitulo;
+
+  /// No description provided for @insPesoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Tu suscripción equivale} other{Tus {n} suscripciones equivalen}} a {monto} al mes, el {pct} de tu ingreso planificado.'**
+  String insPesoTexto(int n, String monto, String pct);
+
+  /// No description provided for @insPesoRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Aparece cuando tus suscripciones pasan el {pct} de tu ingreso planificado.'**
+  String insPesoRegla(String pct);
+
+  /// No description provided for @insImpCompleto.
+  ///
+  /// In es, this message translates to:
+  /// **'Completaste tu Impulso del mes'**
+  String get insImpCompleto;
+
+  /// No description provided for @insImpAsiVa.
+  ///
+  /// In es, this message translates to:
+  /// **'Así va tu Impulso'**
+  String get insImpAsiVa;
+
+  /// No description provided for @insImpCompletoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportaste {apo} de los {plan} planificados para ahorro e inversión.'**
+  String insImpCompletoTexto(String apo, String plan);
+
+  /// No description provided for @insImpAsiVaTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Completaste el {pct} de tu aporte mensual planificado: {apo} de {plan}.'**
+  String insImpAsiVaTexto(String pct, String apo, String plan);
+
+  /// No description provided for @insImpRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo cuentan los aportes a metas e inversiones. Las transferencias entre tus cuentas no son ahorro y los aportes no son gasto.'**
+  String get insImpRegla;
+
+  /// No description provided for @insMetaCasi.
+  ///
+  /// In es, this message translates to:
+  /// **'Casi completas {meta}'**
+  String insMetaCasi(String meta);
+
+  /// No description provided for @insMetaCasiTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente de aportar: {falta} para llegar a {objetivo}.'**
+  String insMetaCasiTexto(String falta, String objetivo);
+
+  /// No description provided for @insMetaCasiRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Aparece cuando una meta activa pasa el 90%.'**
+  String get insMetaCasiRegla;
+
+  /// No description provided for @insMetaATiempo.
+  ///
+  /// In es, this message translates to:
+  /// **'Para llegar a tiempo con {meta}'**
+  String insMetaATiempo(String meta);
+
+  /// No description provided for @insMetaAlDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Vas al día con {meta}'**
+  String insMetaAlDia(String meta);
+
+  /// No description provided for @insMetaRitmoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Para completarla en {cuando} necesitas aportar {porMes} al mes. Este mes llevas {apo}.'**
+  String insMetaRitmoTexto(String cuando, String porMes, String apo);
+
+  /// No description provided for @insMetaRitmoRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que falta ÷ los meses hasta la fecha objetivo. Si una meta no tiene fecha, no calculamos un aporte.'**
+  String get insMetaRitmoRegla;
+
+  /// No description provided for @insGastoArriba.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes cerrarías por encima de lo habitual'**
+  String get insGastoArriba;
+
+  /// No description provided for @insGastoAbajo.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes cerrarías por debajo de lo habitual'**
+  String get insGastoAbajo;
+
+  /// No description provided for @insGastoArribaTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Si cierras como proyectamos, gastarías {dif} más que el promedio de tus 3 meses anteriores.'**
+  String insGastoArribaTexto(String dif);
+
+  /// No description provided for @insGastoAbajoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Si cierras como proyectamos, gastarías {dif} menos que el promedio de tus 3 meses anteriores.'**
+  String insGastoAbajoTexto(String dif);
+
+  /// No description provided for @insGastoExtra.
+  ///
+  /// In es, this message translates to:
+  /// **'Incluye una compra mayor que tu gasto típico: {nombre} ({monto}).'**
+  String insGastoExtra(String nombre, String monto);
+
+  /// No description provided for @insGastoRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Compara meses completos: los 3 anteriores contra la proyección de este mes al cierre, no contra lo que llevas. Avisa desde ±{pct}.'**
+  String insGastoRegla(String pct);
+
+  /// No description provided for @insIngresoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes entró más de lo habitual'**
+  String get insIngresoTitulo;
+
+  /// No description provided for @insIngresoTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus ingresos registrados ya superan en {dif} el promedio de tus 3 meses anteriores. No asumimos que se repita.'**
+  String insIngresoTexto(String dif);
+
+  /// No description provided for @insIngresoRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo compara cuando lo ya recibido supera el promedio: un mes a medias no puede quedar «por debajo». Las transferencias entre tus cuentas no son ingreso.'**
+  String get insIngresoRegla;
+
+  /// No description provided for @insOpTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'{sub}: {n, plural, =1{1 vez} other{{n} veces}} este mes'**
+  String insOpTitulo(String sub, int n);
+
+  /// No description provided for @insOpTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevas {n} movimientos de {sub} por {total}. Reducir {red} al mes liberaría {anual} en 12 meses, si mantienes la reducción.'**
+  String insOpTexto(int n, String sub, String total, String red, String anual);
+
+  /// No description provided for @insSimulacion.
+  ///
+  /// In es, this message translates to:
+  /// **'{red} × 12 meses = {anual}'**
+  String insSimulacion(String red, String anual);
+
+  /// No description provided for @insOpRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Subcategoría de Disfrute con {n} o más movimientos en el mes y al menos el {pct} de lo asignado a Disfrute. La reducción es una simulación, no un ahorro conseguido.'**
+  String insOpRegla(int n, String pct);
+
+  /// No description provided for @insVerPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver presupuesto'**
+  String get insVerPresupuesto;
+
+  /// No description provided for @insVerProyeccion.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver proyección'**
+  String get insVerProyeccion;
+
+  /// No description provided for @insVerCalendario.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver calendario'**
+  String get insVerCalendario;
+
+  /// No description provided for @insVerSuscripciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver suscripciones'**
+  String get insVerSuscripciones;
+
+  /// No description provided for @insVerMetas.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver metas'**
+  String get insVerMetas;
+
+  /// No description provided for @insVerPilar.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver {pilar}'**
+  String insVerPilar(String pilar);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

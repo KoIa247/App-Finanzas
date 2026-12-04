@@ -19,6 +19,7 @@ import '../../widgets/marca.dart';
 import '../../widgets/nenufar.dart';
 import '../../widgets/piezas.dart';
 import '../inicio/hoja_equilibrio.dart';
+import '../insights/pantalla_insights.dart';
 import '../shell/caparazon.dart';
 import 'pantalla_plan.dart';
 
@@ -97,6 +98,8 @@ class _Contenido extends ConsumerWidget {
         const SizedBox(height: 12),
         _TarjetaCategorias(d, todas: todas, alVerTodas: alVerTodas),
         if (d.esActual) ...[
+          const SizedBox(height: 12),
+          const FilaInsight(),
           const SizedBox(height: 12),
           const _FilaProyeccion(),
         ],

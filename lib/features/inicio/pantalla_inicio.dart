@@ -17,6 +17,7 @@ import '../../widgets/marca.dart';
 import '../../widgets/nenufar.dart';
 import '../../widgets/piezas.dart';
 import '../mi_dinero/pantalla_mi_dinero.dart';
+import '../insights/pantalla_insights.dart';
 import '../plan/pantalla_plan.dart';
 import '../shell/caparazon.dart';
 import '../shell/registro_manual.dart';
@@ -1351,6 +1352,36 @@ class _ProximoSalto extends ConsumerWidget {
 //  EXPLORA TU MES
 // ============================================================================
 
+/// «Insights», con cuantos hay por revisar. Va primero en «Explora tu mes».
+class _FilaExploraInsights extends ConsumerWidget {
+  const _FilaExploraInsights();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L10n.of(context);
+    final d = ref.watch(insightsProvider).valueOrNull;
+    final r = d == null ? null : insightsDe(context, d);
+    final nuevos = r?.activos.where((i) => i.nuevo).length ?? 0;
+    final total = r?.activos.length ?? 0;
+    return Column(
+      children: [
+        FilaLista(
+          icono: Icons.lightbulb_outline_rounded,
+          titulo: l.secInsights,
+          texto: total == 0
+              ? l.insNingunoCorto
+              : nuevos > 0
+                  ? l.insNuevosCorto(nuevos)
+                  : l.insTotalCorto(total),
+          alTocar: () =>
+              ref.read(seccionProvider.notifier).ir(Seccion.insights),
+        ),
+        const DivisorLista(),
+      ],
+    );
+  }
+}
+
 class _Explora extends ConsumerWidget {
   const _Explora();
 
@@ -1367,6 +1398,7 @@ class _Explora extends ConsumerWidget {
       ),
       child: Column(
         children: [
+          const _FilaExploraInsights(),
           FilaLista(
             icono: Icons.swap_horiz_rounded,
             titulo: l.exploraActividad,

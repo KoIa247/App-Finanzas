@@ -139,6 +139,7 @@ class Proyeccion {
     required this.excesoYaPaso,
     required this.excesosPorCategoria,
     required this.recorteAplicado,
+    required this.categorias,
   });
 
   factory Proyeccion.calcular({
@@ -375,6 +376,14 @@ class Proyeccion {
       excesoYaPaso: yaPaso,
       excesosPorCategoria: excesos,
       recorteAplicado: recorte,
+      categorias: {
+        for (final c in {...real.keys, ...conocidoCat.keys, ...est.keys})
+          c: (
+            real: real[c] ?? 0,
+            conocido: conocidoCat[c] ?? 0,
+            estimado: est[c] ?? 0,
+          ),
+      },
     );
   }
 
@@ -424,6 +433,16 @@ class Proyeccion {
   final bool excesoYaPaso;
   final Map<String, double> excesosPorCategoria;
   final double recorteAplicado;
+
+  /// Por categoria: lo gastado, lo conocido que falta y lo estimado.
+  final Map<String, ({double real, double conocido, double estimado})>
+      categorias;
+
+  /// Como cerraria una categoria.
+  double cierreDe(String categoria) {
+    final c = categorias[categoria];
+    return c == null ? 0 : c.real + c.conocido + c.estimado;
+  }
 
   int get diasRestantes => diasDelMes - dia;
 

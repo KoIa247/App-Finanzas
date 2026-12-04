@@ -603,3 +603,28 @@ class DatosProyeccion {
             g.categoria,
       }.toList();
 }
+
+/// Lo que leen los Insights. Se generan en la interfaz, en su idioma.
+class DatosInsights {
+  const DatosInsights({
+    required this.plan,
+    required this.proyeccion,
+    required this.calendario,
+    required this.historial,
+    required this.suscripciones,
+    required this.vistos,
+    required this.descartados,
+  });
+
+  final DatosPlan plan;
+  final DatosProyeccion proyeccion;
+  final DatosCalendario calendario;
+  final DatosHistorial historial;
+
+  /// Las suscripciones activas del libro con su monto en este libro.
+  final List<({Suscripcion s, double monto})> suscripciones;
+
+  /// id -> firma de lo ultimo que se vio o se descarto.
+  final Map<String, String> vistos;
+  final Map<String, String> descartados;
+}
