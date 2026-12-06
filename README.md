@@ -276,8 +276,14 @@ La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP 
 | **Del correo** (revisar) | Desde su aviso en Inicio y en Actividad. Cada movimiento dudoso con su motivo, la categoria sugerida y «Es mio, clasificalo» o «No es mio»; lo que eliges se vuelve regla. Abajo, lo que este mes ya entro solo. |
 | **Insights** | Desde «Explora tu mes» en Inicio, la fila de Plan y el cajon. Avisos calculados en el telefono (limites, pilares, liquidez, suscripciones, Impulso, metas, meses atipicos), cada uno con su cuenta, sus movimientos y la opcion de descartarlo hasta que sus datos cambien. |
 | **Registro manual** | Desde el boton redondo «+». En dos pasos, como el v44: cuanto, con que cuenta (o efectivo) y que dia; despues en que, con «las de siempre» a un toque. |
-| **Categorias, Suscripciones, Perfil, Fuentes de datos, Accesibilidad, Ajustes** | Desde el cajon, que tambien elige tema e idioma. |
-| **Onboarding** | La primera vez, y se puede saltar entero. |
+| **El cajon** | Desde el boton de arriba a la izquierda, como el panel de Ajustes del v44: tu perfil, apariencia e idioma, el estado del correo, las demas pantallas, las monedas con el cambio de hoy y «Ver el onboarding». |
+| **Mi perfil** | Nombre, nacimiento, ciudad, ingreso, hogar y que buscas con Leep, con cuanto esta respondido (de 9). Todo opcional y en el telefono. |
+| **Categorias** | Los grupos con sus partes; crear un grupo o una subcategoria con emoji y color. Renombrar un grupo lleva el cambio a movimientos, reglas, limites y pilares. |
+| **Suscripciones** | Lo fijo cada mes (en soles), la proxima en cobrarse, filtros y, para cada una, ver sus cobros o marcarla como que ya no va. Una se suma desde el detalle de su movimiento con «Es una suscripcion». |
+| **Correo y bancos** | La conexion con Gmail, el historico, que tarjetas se registran, las transferencias a terceros, las reglas y los remitentes. |
+| **Fuentes de datos** | Solo las que la app consulta de verdad (Gmail y el tipo de cambio), con su ultima lectura y el boton para actualizar el cambio. |
+| **Accesibilidad** | Tamanio en tres pasos y los interruptores que la app cumple: areas de toque grandes, nombrar ingreso y gasto, animaciones. |
+| **Onboarding** | La primera vez: bienvenida y tres pasos (idioma y moneda, como llegan los movimientos, el plan del mes). Ninguno obligatorio. |
 
 ### «Libre para ti» y los tres pilares
 
