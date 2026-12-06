@@ -5911,6 +5911,342 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Es una suscripción'**
   String get actEsSuscripcion;
+
+  /// No description provided for @a11yIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo lo de acá se aplica al instante y se queda guardado. Pruébalo y mira cómo cambia la app detrás.'**
+  String get a11yIntro;
+
+  /// No description provided for @a11yTamanio.
+  ///
+  /// In es, this message translates to:
+  /// **'Tamaño de texto'**
+  String get a11yTamanio;
+
+  /// No description provided for @a11yTamanioSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Escala toda la interfaz, no solo las letras: los botones crecen con ella. Se suma a lo que ya pida tu teléfono.'**
+  String get a11yTamanioSub;
+
+  /// No description provided for @a11yNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get a11yNormal;
+
+  /// No description provided for @a11yGrande.
+  ///
+  /// In es, this message translates to:
+  /// **'Grande'**
+  String get a11yGrande;
+
+  /// No description provided for @a11yMuyGrande.
+  ///
+  /// In es, this message translates to:
+  /// **'Muy grande'**
+  String get a11yMuyGrande;
+
+  /// No description provided for @a11yToque.
+  ///
+  /// In es, this message translates to:
+  /// **'Áreas de toque grandes'**
+  String get a11yToque;
+
+  /// No description provided for @a11yToqueSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Filas y botones más altos, más fáciles de acertar'**
+  String get a11yToqueSub;
+
+  /// No description provided for @a11yEtiquetas.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombrar ingreso y gasto'**
+  String get a11yEtiquetas;
+
+  /// No description provided for @a11yEtiquetasSub.
+  ///
+  /// In es, this message translates to:
+  /// **'No depender del color: cada movimiento dice si suma o resta'**
+  String get a11yEtiquetasSub;
+
+  /// No description provided for @a11yAnimaciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Animaciones'**
+  String get a11yAnimaciones;
+
+  /// No description provided for @a11yAnimacionesSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Las barras y anillos crecen al entrar. Apágalo si el movimiento te marea'**
+  String get a11yAnimacionesSub;
+
+  /// No description provided for @a11yPuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que ya viene puesto'**
+  String get a11yPuesto;
+
+  /// No description provided for @a11yPuesto1.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna cifra se explica solo con color: todo monto lleva signo y, si lo pides, la palabra «gasto» o «ingreso».'**
+  String get a11yPuesto1;
+
+  /// No description provided for @a11yPuesto2.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada botón de solo ícono tiene su nombre para el lector de pantalla.'**
+  String get a11yPuesto2;
+
+  /// No description provided for @a11yPuesto3.
+  ///
+  /// In es, this message translates to:
+  /// **'Si tu teléfono pide «reducir movimiento», la app le hace caso sin que toques nada.'**
+  String get a11yPuesto3;
+
+  /// No description provided for @a11yPuesto4.
+  ///
+  /// In es, this message translates to:
+  /// **'Cifras tabulares: una columna de montos nunca queda torcida.'**
+  String get a11yPuesto4;
+
+  /// No description provided for @a11yPuesto5.
+  ///
+  /// In es, this message translates to:
+  /// **'El ojo de arriba tapa y destapa las cifras en cualquier pantalla, sin entrar acá.'**
+  String get a11yPuesto5;
+
+  /// No description provided for @a11yVerResumen.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver el resumen con estos ajustes'**
+  String get a11yVerResumen;
+
+  /// No description provided for @a11yEsGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'gasto'**
+  String get a11yEsGasto;
+
+  /// No description provided for @a11yEsIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'ingreso'**
+  String get a11yEsIngreso;
+
+  /// No description provided for @fueIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que la app no calcula sola lo pide afuera. Estas son todas las fuentes que consulta hoy, y cada número de la app puede rastrearse hasta acá.'**
+  String get fueIntro;
+
+  /// No description provided for @fueConectado.
+  ///
+  /// In es, this message translates to:
+  /// **'Conectado'**
+  String get fueConectado;
+
+  /// No description provided for @fueSinConectar.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin conectar'**
+  String get fueSinConectar;
+
+  /// No description provided for @fueEnUso.
+  ///
+  /// In es, this message translates to:
+  /// **'En uso'**
+  String get fueEnUso;
+
+  /// No description provided for @fueEnReserva.
+  ///
+  /// In es, this message translates to:
+  /// **'En reserva'**
+  String get fueEnReserva;
+
+  /// No description provided for @fueSinConsultar.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin consultar'**
+  String get fueSinConsultar;
+
+  /// No description provided for @fueNunca.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no'**
+  String get fueNunca;
+
+  /// No description provided for @fueCorreoDato.
+  ///
+  /// In es, this message translates to:
+  /// **'Los correos de tus bancos'**
+  String get fueCorreoDato;
+
+  /// No description provided for @fueCorreoDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Permiso de lectura y nada más: no puede escribir, enviar ni borrar.'**
+  String get fueCorreoDetalle;
+
+  /// No description provided for @fueSinRemitentes.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienes remitentes activos, así que no trae nada.'**
+  String get fueSinRemitentes;
+
+  /// No description provided for @fueRemitentes.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Solo lee el remitente que tienes activo.} other{Solo lee los {n} remitentes que tienes activos.}}'**
+  String fueRemitentes(int n);
+
+  /// No description provided for @fueCorreoAlimenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Los movimientos'**
+  String get fueCorreoAlimenta;
+
+  /// No description provided for @fueCorreoCadencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando tocas sincronizar'**
+  String get fueCorreoCadencia;
+
+  /// No description provided for @fueTcDato.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de cambio USD/PEN'**
+  String get fueTcDato;
+
+  /// No description provided for @fueTcDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'La primera que se prueba. Gratuita y sin llave.'**
+  String get fueTcDetalle;
+
+  /// No description provided for @fueTcAlimenta.
+  ///
+  /// In es, this message translates to:
+  /// **'El equivalente en soles'**
+  String get fueTcAlimenta;
+
+  /// No description provided for @fueTcCadencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Una vez al día, al leer el correo'**
+  String get fueTcCadencia;
+
+  /// No description provided for @fueRespaldoDato.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de cambio de respaldo'**
+  String get fueRespaldoDato;
+
+  /// No description provided for @fueRespaldoDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se consulta si la primera no respondió.'**
+  String get fueRespaldoDetalle;
+
+  /// No description provided for @fueRespaldoCadencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo si hace falta'**
+  String get fueRespaldoCadencia;
+
+  /// No description provided for @fueAlimenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Alimenta'**
+  String get fueAlimenta;
+
+  /// No description provided for @fueUltima.
+  ///
+  /// In es, this message translates to:
+  /// **'Última lectura'**
+  String get fueUltima;
+
+  /// No description provided for @fueFrecuencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Frecuencia'**
+  String get fueFrecuencia;
+
+  /// No description provided for @fueOrigen.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen'**
+  String get fueOrigen;
+
+  /// No description provided for @fueOrden.
+  ///
+  /// In es, this message translates to:
+  /// **'Orden de preferencia'**
+  String get fueOrden;
+
+  /// No description provided for @fueOrden1.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo guardado.'**
+  String get fueOrden1;
+
+  /// No description provided for @fueOrden1Sub.
+  ///
+  /// In es, this message translates to:
+  /// **'Un gasto de marzo se valúa con el cambio de marzo, nunca con el de hoy.'**
+  String get fueOrden1Sub;
+
+  /// No description provided for @fueOrden2.
+  ///
+  /// In es, this message translates to:
+  /// **'La fuente en línea.'**
+  String get fueOrden2;
+
+  /// No description provided for @fueOrden2Sub.
+  ///
+  /// In es, this message translates to:
+  /// **'open.er-api.com primero; si no responde, frankfurter.app.'**
+  String get fueOrden2Sub;
+
+  /// No description provided for @fueOrden3.
+  ///
+  /// In es, this message translates to:
+  /// **'El respaldo.'**
+  String get fueOrden3;
+
+  /// No description provided for @fueOrden3Sub.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no hay nada guardado ni red, se usa el valor de respaldo. Un importe sin convertir rompería todas las sumas del mes, así que nunca falla en silencio.'**
+  String get fueOrden3Sub;
+
+  /// No description provided for @fueActualizar.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar el tipo de cambio'**
+  String get fueActualizar;
+
+  /// No description provided for @fueActualizado.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de cambio de hoy guardado'**
+  String get fueActualizado;
+
+  /// No description provided for @fueSinRespuesta.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna fuente respondió. Se sigue usando el último guardado.'**
+  String get fueSinRespuesta;
+
+  /// No description provided for @fueNadaSale.
+  ///
+  /// In es, this message translates to:
+  /// **'Estas fuentes son de entrada: la app no manda tus movimientos a ningún lado.'**
+  String get fueNadaSale;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

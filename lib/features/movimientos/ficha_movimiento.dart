@@ -55,12 +55,14 @@ class FichaMovimiento extends ConsumerWidget {
     final esIngreso =
         m.tipo == TipoMovimiento.ingreso || m.tipo == TipoMovimiento.devolucion;
     final esNeutro = m.tipo.esNeutro;
+    final a11y = ref.watch(accesibilidadProvider);
 
     return InkWell(
       onTap: alTocar ?? () => abrirDetalleMovimiento(context, ref, m),
       borderRadius: BorderRadius.circular(10),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 2),
+        padding:
+            EdgeInsets.symmetric(vertical: a11y.toque ? 15 : 9, horizontal: 2),
         child: Row(
           children: [
             InsigniaCategoria(color: color, icono: cat?.icono ?? ''),
@@ -139,6 +141,17 @@ class FichaMovimiento extends ConsumerWidget {
                   Text(
                     plataQuiza(m.importePen, tapado: tapado),
                     style: context.texto.bodySmall,
+                  ),
+                // Nombrar ingreso y gasto: el color no puede ser lo unico
+                // que diga si un monto suma o resta.
+                if (a11y.etiquetas && !esNeutro)
+                  Text(
+                    esIngreso ? l.a11yEsIngreso : l.a11yEsGasto,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: esIngreso ? t.bueno : t.apagado,
+                    ),
                   ),
               ],
             ),

@@ -830,23 +830,31 @@ class Dao {
   //  TIPO DE CAMBIO
   // ==========================================================================
 
-  Future<double?> tipoCambioDe(String fecha, {String par = 'USDPEN'}) async {
+  /// La cotizacion guardada mas reciente hasta [fecha] (o la ultima de todas),
+  /// con el dia al que corresponde y de donde salio.
+  Future<({String fecha, double tc, String fuente})?> ultimoTipoCambio({
+    String? hasta,
+    String par = 'USDPEN',
+  }) async {
     final d = await _db;
-    // Se acepta el TC mas reciente ANTERIOR a la fecha pedida: los fines de
-    // semana y feriados no tienen cotizacion, y un gasto del domingo se valua
-    // con el viernes, no con nada.
     final filas = await d.query(
       'tipo_cambio',
-      where: 'par = ? AND fecha <= ?',
-      whereArgs: [par, fecha],
+      where: hasta == null ? 'par = ?' : 'par = ? AND fecha <= ?',
+      whereArgs: [par, if (hasta != null) hasta],
       orderBy: 'fecha DESC',
       limit: 1,
     );
     if (filas.isEmpty) return null;
-    final venta = (filas.first['venta'] as num?)?.toDouble() ?? 0;
-    final compra = (filas.first['compra'] as num?)?.toDouble() ?? 0;
+    final f = filas.first;
+    final venta = (f['venta'] as num?)?.toDouble() ?? 0;
+    final compra = (f['compra'] as num?)?.toDouble() ?? 0;
     final tc = venta > 0 ? venta : compra;
-    return tc > 0 ? tc : null;
+    if (tc <= 0) return null;
+    return (
+      fecha: f['fecha'] as String? ?? '',
+      tc: tc,
+      fuente: f['fuente'] as String? ?? '',
+    );
   }
 
   Future<void> guardarTipoCambio({
@@ -916,6 +924,18 @@ class Dao {
       'DELETE FROM log WHERE id NOT IN '
       '(SELECT id FROM log ORDER BY id DESC LIMIT 500)',
     );
+  }
+
+  /// Cuando corrio por ultima vez [proceso], o vacio si nunca.
+  Future<String> ultimaVez(String proceso) async {
+    final d = await _db;
+    final f = await d.query('log',
+        columns: ['timestamp'],
+        where: 'proceso = ?',
+        whereArgs: [proceso],
+        orderBy: 'id DESC',
+        limit: 1);
+    return f.isEmpty ? '' : (f.first['timestamp'] as String? ?? '');
   }
 
   Future<List<Map<String, Object?>>> log({int limite = 100}) async {

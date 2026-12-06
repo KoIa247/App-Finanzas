@@ -1,140 +1,263 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/fechas.dart';
+import '../../core/fechas_idioma.dart';
 import '../../core/tema.dart';
+import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
-import '../../widgets/async.dart';
-import '../../widgets/comunes.dart';
 
-/// De donde salen los datos que la app no inventa.
+/// Fuentes de datos, con las tarjetas del v44.
 ///
-/// La lista es corta y dice la verdad: solo estan las fuentes que la app
-/// consulta de verdad hoy. El prototipo dibuja ademas la SBS, el BCRP, la SMV
-/// y la BVL, pero nada de eso esta conectado todavia, y una pantalla que
-/// promete datos que no llegan es peor que no tenerla.
-class PantallaFuentes extends ConsumerWidget {
+/// La lista dice la verdad: solo estan las fuentes que la app consulta hoy.
+/// El prototipo dibuja ademas la SBS, el BCRP, la SMV y la BVL, pero nada de
+/// eso esta conectado todavia, y una pantalla que promete datos que no
+/// llegan es peor que no tenerla.
+class PantallaFuentes extends ConsumerStatefulWidget {
   const PantallaFuentes({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final futuro = ref.watch(configProvider);
-
-    return futuro.vista((config) {
-      final remitentes = ref.watch(remitentesProvider).valueOrNull ?? const [];
-      final activos = remitentes.where((r) => r.activo).length;
-      final sesion = ref.watch(sesionProvider).valueOrNull ?? false;
-      final correo = ref.watch(autenticacionProvider).correo;
-      final conectado = sesion && correo.isNotEmpty;
-
-      return ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-        children: [
-          Text(
-            'Lo que la app no calcula sola lo pide afuera. Esto es todo lo '
-            'que consulta y para que.',
-            style: context.texto.bodyMedium,
-          ),
-          const SizedBox(height: 18),
-
-          _Fuente(
-            sello: 'GOOGLE',
-            titulo: 'Correo de tus bancos',
-            detalle: 'Permiso de lectura y nada mas: no puede escribir, '
-                'enviar ni borrar. Solo mira los remitentes que tengas '
-                'activos.',
-            alimenta: 'Los movimientos',
-            frecuencia: 'Cuando tocas sincronizar',
-            origen: 'gmail.googleapis.com',
-            estado: conectado ? 'Conectado como $correo' : 'Sin conectar',
-            conectada: conectado,
-          ),
-
-          _Fuente(
-            sello: 'TIPO DE CAMBIO',
-            titulo: 'open.er-api.com',
-            detalle: 'La primera que se prueba. Gratuita y sin llave.',
-            alimenta: 'El equivalente en soles de lo que gastas en dolares',
-            frecuencia: 'Una vez al dia, al abrir la app',
-            origen: 'open.er-api.com',
-            estado: _ultimoTc(config),
-            conectada: true,
-          ),
-
-          const _Fuente(
-            sello: 'RESPALDO',
-            titulo: 'frankfurter.app',
-            detalle: 'Solo se consulta si la primera no respondio.',
-            alimenta: 'Lo mismo, cuando la de arriba falla',
-            frecuencia: 'Solo si hace falta',
-            origen: 'api.frankfurter.app',
-            estado: 'En reserva',
-            conectada: true,
-          ),
-
-          const SizedBox(height: 6),
-          Aviso(
-            tono: TonoAviso.info,
-            titulo: 'Los remitentes los eliges tu',
-            texto: activos == 0
-                ? 'Todavia no tienes remitentes activos: sin eso la lectura '
-                    'del correo no trae nada.'
-                : 'Hay $activos remitente(s) activo(s). Solo se leen correos '
-                    'de esos; el resto de tu bandeja no se toca.',
-          ),
-          const SizedBox(height: 12),
-          const Aviso(
-            tono: TonoAviso.bueno,
-            titulo: 'Nada sale del telefono',
-            texto: 'Estas fuentes son de entrada. La app no manda tus '
-                'movimientos a ningun lado: no hay servidor al que mandarlos.',
-          ),
-        ],
-      );
-    });
-  }
-
-  String _ultimoTc(Map<String, String> config) {
-    final f = config['tc_ultima_fecha'] ?? '';
-    final v = config['tc_ultimo_valor'] ?? '';
-    if (f.isEmpty) return 'Sin consultar todavia';
-    return v.isEmpty ? 'Ultima: ${fechaCorta(f)}' : 'S/ $v · ${fechaCorta(f)}';
-  }
+  ConsumerState<PantallaFuentes> createState() => _Estado();
 }
 
-/// Una fuente, con lo que alimenta y cada cuanto.
-class _Fuente extends StatelessWidget {
-  const _Fuente({
-    required this.sello,
-    required this.titulo,
-    required this.detalle,
-    required this.alimenta,
-    required this.frecuencia,
-    required this.origen,
-    required this.estado,
-    required this.conectada,
-  });
+class _Estado extends ConsumerState<PantallaFuentes> {
+  bool _consultando = false;
 
-  final String sello;
-  final String titulo;
-  final String detalle;
-  final String alimenta;
-  final String frecuencia;
-  final String origen;
-  final String estado;
-  final bool conectada;
+  Future<void> _actualizar() async {
+    final l = L10n.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _consultando = true);
+    final tc = await ref.read(tipoCambioProvider).actualizar();
+    if (!mounted) return;
+    setState(() => _consultando = false);
+    ref.invalidate(ultimoTipoCambioProvider);
+    messenger.showSnackBar(SnackBar(
+      content: Text(tc == null ? l.fueSinRespuesta : l.fueActualizado),
+    ));
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l = L10n.of(context);
     final t = context.tokens;
+    final tenue = t.tinta.withValues(alpha: 0.64);
+
+    final remitentes = ref.watch(remitentesProvider).valueOrNull ?? const [];
+    final activos = remitentes.where((r) => r.activo).length;
+    final sesion = ref.watch(sesionProvider).valueOrNull ?? false;
+    final correo = ref.watch(autenticacionProvider).correo;
+    final conectado = sesion && correo.isNotEmpty;
+    final leido = ref.watch(ultimaLecturaCorreoProvider).valueOrNull ?? '';
+    final tc = ref.watch(ultimoTipoCambioProvider).valueOrNull;
+
+    String cuando(String f) =>
+        f.isEmpty ? l.fueNunca : fechaCortaL(context, f.substring(0, 10));
+
+    final usaPrimera = tc == null || tc.fuente != 'frankfurter.app';
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 110),
+      children: [
+        Text(
+          l.fueIntro,
+          style: TextStyle(fontSize: 13, height: 1.65, color: tenue),
+        ),
+        const SizedBox(height: 20),
+        _Fuente(
+          org: 'GOOGLE · GMAIL',
+          estado: conectado ? l.fueConectado : l.fueSinConectar,
+          ok: conectado,
+          dato: l.fueCorreoDato,
+          detalle:
+              '${l.fueCorreoDetalle} ${activos == 0 ? l.fueSinRemitentes : l.fueRemitentes(activos)}',
+          alimenta: l.fueCorreoAlimenta,
+          ultima: cuando(leido),
+          cadencia: l.fueCorreoCadencia,
+          origen: conectado ? correo : 'gmail.googleapis.com',
+        ),
+        const SizedBox(height: 13),
+        _Fuente(
+          org: 'OPEN.ER-API.COM',
+          estado: tc == null
+              ? l.fueSinConsultar
+              : (usaPrimera ? l.fueEnUso : l.fueEnReserva),
+          ok: tc != null && usaPrimera,
+          dato: tc == null || !usaPrimera
+              ? l.fueTcDato
+              : 'USD/PEN · ${tc.tc.toStringAsFixed(3)}',
+          detalle: l.fueTcDetalle,
+          alimenta: l.fueTcAlimenta,
+          ultima: usaPrimera && tc != null ? cuando(tc.fecha) : '—',
+          cadencia: l.fueTcCadencia,
+          origen: 'open.er-api.com/v6/latest/USD',
+        ),
+        const SizedBox(height: 13),
+        _Fuente(
+          org: 'FRANKFURTER.APP',
+          estado: !usaPrimera ? l.fueEnUso : l.fueEnReserva,
+          ok: !usaPrimera,
+          dato: !usaPrimera
+              ? 'USD/PEN · ${tc.tc.toStringAsFixed(3)}'
+              : l.fueRespaldoDato,
+          detalle: l.fueRespaldoDetalle,
+          alimenta: l.fueTcAlimenta,
+          ultima: !usaPrimera ? cuando(tc.fecha) : '—',
+          cadencia: l.fueRespaldoCadencia,
+          origen: 'api.frankfurter.app',
+        ),
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+          decoration: BoxDecoration(
+            color: const Color(0x3386C79A),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.fueOrden,
+                style: TextStyle(
+                  fontFamily: fuenteTitular,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                  color: t.tinta,
+                ),
+              ),
+              const SizedBox(height: 12),
+              for (final (i, (a, b)) in [
+                (l.fueOrden1, l.fueOrden1Sub),
+                (l.fueOrden2, l.fueOrden2Sub),
+                (l.fueOrden3, l.fueOrden3Sub),
+              ].indexed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 11),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 21,
+                        height: 21,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: i == 2 ? const Color(0xFF9E4420) : t.marca,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Text(
+                          '${i + 1}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFFF5EAD8),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 11),
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(children: [
+                            TextSpan(
+                              text: '$a ',
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            TextSpan(text: b),
+                          ]),
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 1.55,
+                            color: t.tinta.withValues(alpha: 0.75),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          onPressed: _consultando ? null : _actualizar,
+          icon: _consultando
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.refresh_rounded, size: 18),
+          label: Text(l.fueActualizar),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          l.fueNadaSale,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 11.5, height: 1.55, color: tenue),
+        ),
+      ],
+    );
+  }
+}
+
+/// Una fuente, como en el v44: quien la publica, que dato da y la grilla de
+/// lo que alimenta, cuando se leyo, cada cuanto y de donde.
+class _Fuente extends StatelessWidget {
+  const _Fuente({
+    required this.org,
+    required this.estado,
+    required this.ok,
+    required this.dato,
+    required this.detalle,
+    required this.alimenta,
+    required this.ultima,
+    required this.cadencia,
+    required this.origen,
+  });
+
+  final String org;
+  final String estado;
+  final bool ok;
+  final String dato;
+  final String detalle;
+  final String alimenta;
+  final String ultima;
+  final String cadencia;
+  final String origen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final t = context.tokens;
+    final punto = ok ? t.bueno : t.tinta.withValues(alpha: 0.3);
+
+    Widget celda(String etiqueta, String valor, {bool fuerte = true}) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              etiqueta.toUpperCase(),
+              style: TextStyle(
+                fontSize: 9.5,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.95,
+                color: t.tinta.withValues(alpha: 0.5),
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              valor,
+              style: TextStyle(
+                fontSize: fuerte ? 12 : 11.5,
+                fontWeight: fuerte ? FontWeight.w600 : FontWeight.w400,
+                color: fuerte ? t.tinta : t.tinta.withValues(alpha: 0.7),
+              ),
+            ),
+          ],
+        );
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.fromLTRB(21, 19, 21, 19),
       decoration: BoxDecoration(
         color: t.superficie,
-        borderRadius: BorderRadius.circular(radioTarjeta),
-        border: Border.all(color: t.borde),
+        borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,48 +265,85 @@ class _Fuente extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 7,
-                height: 7,
-                decoration: BoxDecoration(
-                  color: conectada ? t.bueno : t.apagado,
-                  shape: BoxShape.circle,
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(color: punto, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  org,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: fuenteTitular,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    letterSpacing: 0.24,
+                    color: t.tinta,
+                  ),
                 ),
               ),
-              const SizedBox(width: 8),
-              Text(sello, style: context.texto.labelSmall),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
+                decoration: BoxDecoration(
+                  color: ok
+                      ? t.bueno.withValues(alpha: 0.16)
+                      : t.tinta.withValues(alpha: 0.07),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  estado,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                    color: ok ? t.bueno : t.tinta.withValues(alpha: 0.64),
+                  ),
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(titulo, style: context.texto.titleMedium),
-          const SizedBox(height: 4),
-          Text(detalle, style: context.texto.bodySmall),
+          const SizedBox(height: 9),
+          Text(
+            dato,
+            style: TextStyle(
+              fontFamily: fuenteTitular,
+              fontWeight: FontWeight.w600,
+              fontSize: 15,
+              height: 1.3,
+              color: t.tinta,
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            detalle,
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.6,
+              color: t.tinta.withValues(alpha: 0.66),
+            ),
+          ),
+          const SizedBox(height: 15),
+          Container(height: 1, color: t.tinta.withValues(alpha: 0.1)),
           const SizedBox(height: 14),
-          _Par(etiqueta: 'ALIMENTA', valor: alimenta),
-          _Par(etiqueta: 'FRECUENCIA', valor: frecuencia),
-          _Par(etiqueta: 'ORIGEN', valor: origen),
-          _Par(etiqueta: 'ESTADO', valor: estado),
-        ],
-      ),
-    );
-  }
-}
-
-class _Par extends StatelessWidget {
-  const _Par({required this.etiqueta, required this.valor});
-
-  final String etiqueta;
-  final String valor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 9),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(etiqueta, style: context.texto.labelSmall),
-          const SizedBox(height: 2),
-          Text(valor, style: context.texto.bodyMedium),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: celda(l.fueAlimenta, alimenta)),
+              const SizedBox(width: 12),
+              Expanded(child: celda(l.fueUltima, ultima)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: celda(l.fueFrecuencia, cadencia, fuerte: false)),
+              const SizedBox(width: 12),
+              Expanded(child: celda(l.fueOrigen, origen, fuerte: false)),
+            ],
+          ),
         ],
       ),
     );

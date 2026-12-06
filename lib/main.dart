@@ -26,12 +26,13 @@ class AppFinanzas extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final a11y = ref.watch(accesibilidadProvider);
     return MaterialApp(
       title: 'Leep',
       debugShowCheckedModeBanner: false,
       themeMode: ref.watch(temaProvider),
-      theme: construirTema(Brightness.light),
-      darkTheme: construirTema(Brightness.dark),
+      theme: _conToque(construirTema(Brightness.light), a11y.toque),
+      darkTheme: _conToque(construirTema(Brightness.dark), a11y.toque),
       // La app esta pensada para Peru: castellano de fabrica, con el ingles
       // del prototipo para quien lo elija en el cajon.
       locale: ref.watch(idiomaProvider),
@@ -52,6 +53,7 @@ class AppFinanzas extends ConsumerWidget {
           data: mq.copyWith(
             textScaler:
                 TextScaler.linear(delTelefono * ref.watch(escalaProvider)),
+            disableAnimations: mq.disableAnimations || !a11y.animaciones,
           ),
           child: child!,
         );
@@ -60,3 +62,11 @@ class AppFinanzas extends ConsumerWidget {
     );
   }
 }
+
+/// Areas de toque grandes: botones y filas del tema crecen un paso.
+ThemeData _conToque(ThemeData tema, bool toque) => toque
+    ? tema.copyWith(
+        visualDensity: const VisualDensity(vertical: 2, horizontal: 1),
+        materialTapTargetSize: MaterialTapTargetSize.padded,
+      )
+    : tema;

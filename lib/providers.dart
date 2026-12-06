@@ -130,6 +130,67 @@ class EscalaNotifier extends Notifier<double> {
   }
 }
 
+/// Los interruptores de Accesibilidad, como en el v44. Solo estan los que la
+/// app de verdad cumple: un interruptor que no cambia nada es peor que no
+/// tenerlo.
+class Accesibilidad {
+  const Accesibilidad({
+    this.animaciones = true,
+    this.etiquetas = false,
+    this.toque = false,
+  });
+
+  /// Las barras y anillos crecen al entrar. Apagado se suma a lo que pida
+  /// el telefono, no lo reemplaza.
+  final bool animaciones;
+
+  /// Cada movimiento dice con palabras si es gasto o ingreso.
+  final bool etiquetas;
+
+  /// Filas y botones mas altos.
+  final bool toque;
+
+  Accesibilidad copyWith({bool? animaciones, bool? etiquetas, bool? toque}) =>
+      Accesibilidad(
+        animaciones: animaciones ?? this.animaciones,
+        etiquetas: etiquetas ?? this.etiquetas,
+        toque: toque ?? this.toque,
+      );
+}
+
+final accesibilidadProvider =
+    NotifierProvider<AccesibilidadNotifier, Accesibilidad>(
+        AccesibilidadNotifier.new);
+
+class AccesibilidadNotifier extends Notifier<Accesibilidad> {
+  static const _animaciones = 'a11y_animaciones';
+  static const _etiquetas = 'a11y_etiquetas';
+  static const _toque = 'a11y_toque';
+
+  @override
+  Accesibilidad build() {
+    _cargar();
+    return const Accesibilidad();
+  }
+
+  Future<void> _cargar() async {
+    final prefs = await SharedPreferences.getInstance();
+    state = Accesibilidad(
+      animaciones: prefs.getBool(_animaciones) ?? true,
+      etiquetas: prefs.getBool(_etiquetas) ?? false,
+      toque: prefs.getBool(_toque) ?? false,
+    );
+  }
+
+  Future<void> poner(Accesibilidad a) async {
+    state = a;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_animaciones, a.animaciones);
+    await prefs.setBool(_etiquetas, a.etiquetas);
+    await prefs.setBool(_toque, a.toque);
+  }
+}
+
 final temaProvider =
     NotifierProvider<TemaNotifier, ThemeMode>(TemaNotifier.new);
 
@@ -289,6 +350,18 @@ final categoriasProvider = FutureProvider<List<Categoria>>((ref) {
 final reglasProvider = FutureProvider<List<Regla>>((ref) {
   ref.watch(revisionProvider);
   return ref.watch(daoProvider).reglas();
+});
+
+/// La ultima cotizacion guardada, para mostrar en Fuentes de donde sale.
+final ultimoTipoCambioProvider = FutureProvider((ref) {
+  ref.watch(revisionProvider);
+  return ref.watch(daoProvider).ultimoTipoCambio();
+});
+
+/// La ultima vez que se leyo el correo.
+final ultimaLecturaCorreoProvider = FutureProvider((ref) {
+  ref.watch(revisionProvider);
+  return ref.watch(daoProvider).ultimaVez('sincronizar');
 });
 
 final remitentesProvider = FutureProvider<List<Remitente>>((ref) {

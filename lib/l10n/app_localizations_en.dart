@@ -3726,4 +3726,198 @@ class L10nEn extends L10n {
 
   @override
   String get actEsSuscripcion => 'It\'s a subscription';
+
+  @override
+  String get a11yIntro =>
+      'Everything here applies instantly and stays saved. Try it and watch the app change behind.';
+
+  @override
+  String get a11yTamanio => 'Text size';
+
+  @override
+  String get a11yTamanioSub =>
+      'Scales the whole interface, not just the letters: buttons grow with it. It adds to what your phone already asks for.';
+
+  @override
+  String get a11yNormal => 'Normal';
+
+  @override
+  String get a11yGrande => 'Large';
+
+  @override
+  String get a11yMuyGrande => 'Extra large';
+
+  @override
+  String get a11yToque => 'Large touch targets';
+
+  @override
+  String get a11yToqueSub => 'Taller rows and buttons, easier to hit';
+
+  @override
+  String get a11yEtiquetas => 'Label income and expense';
+
+  @override
+  String get a11yEtiquetasSub =>
+      'Don’t rely on color: every transaction says whether it adds or subtracts';
+
+  @override
+  String get a11yAnimaciones => 'Animations';
+
+  @override
+  String get a11yAnimacionesSub =>
+      'Bars and rings grow in on entry. Turn it off if motion makes you dizzy';
+
+  @override
+  String get a11yPuesto => 'What’s already built in';
+
+  @override
+  String get a11yPuesto1 =>
+      'No figure relies on color alone: every amount has a sign and, if you want, the word “expense” or “income”.';
+
+  @override
+  String get a11yPuesto2 =>
+      'Every icon-only button has a name for screen readers.';
+
+  @override
+  String get a11yPuesto3 =>
+      'If your phone asks to “reduce motion”, the app follows without you touching anything.';
+
+  @override
+  String get a11yPuesto4 =>
+      'Tabular figures: a column of amounts never goes crooked.';
+
+  @override
+  String get a11yPuesto5 =>
+      'The eye at the top hides and shows figures on any screen, without coming here.';
+
+  @override
+  String get a11yVerResumen => 'See the overview with these settings';
+
+  @override
+  String get a11yEsGasto => 'expense';
+
+  @override
+  String get a11yEsIngreso => 'income';
+
+  @override
+  String get fueIntro =>
+      'What the app can’t work out on its own, it asks for outside. These are all the sources it queries today, and every figure in the app can be traced back here.';
+
+  @override
+  String get fueConectado => 'Connected';
+
+  @override
+  String get fueSinConectar => 'Not connected';
+
+  @override
+  String get fueEnUso => 'In use';
+
+  @override
+  String get fueEnReserva => 'Standby';
+
+  @override
+  String get fueSinConsultar => 'Not queried yet';
+
+  @override
+  String get fueNunca => 'Not yet';
+
+  @override
+  String get fueCorreoDato => 'Your banks’ emails';
+
+  @override
+  String get fueCorreoDetalle =>
+      'Read-only permission and nothing else: it can’t write, send or delete.';
+
+  @override
+  String get fueSinRemitentes =>
+      'You have no active senders yet, so it brings nothing in.';
+
+  @override
+  String fueRemitentes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'It only reads the $n senders you have active.',
+      one: 'It only reads the one sender you have active.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fueCorreoAlimenta => 'Transactions';
+
+  @override
+  String get fueCorreoCadencia => 'When you tap sync';
+
+  @override
+  String get fueTcDato => 'USD/PEN exchange rate';
+
+  @override
+  String get fueTcDetalle => 'The first one tried. Free and keyless.';
+
+  @override
+  String get fueTcAlimenta => 'The soles equivalent';
+
+  @override
+  String get fueTcCadencia => 'Once a day, when reading email';
+
+  @override
+  String get fueRespaldoDato => 'Backup exchange rate';
+
+  @override
+  String get fueRespaldoDetalle =>
+      'Only queried if the first one didn’t answer.';
+
+  @override
+  String get fueRespaldoCadencia => 'Only when needed';
+
+  @override
+  String get fueAlimenta => 'Feeds';
+
+  @override
+  String get fueUltima => 'Last read';
+
+  @override
+  String get fueFrecuencia => 'Frequency';
+
+  @override
+  String get fueOrigen => 'Source';
+
+  @override
+  String get fueOrden => 'Order of preference';
+
+  @override
+  String get fueOrden1 => 'What’s saved.';
+
+  @override
+  String get fueOrden1Sub =>
+      'A March expense is valued at March’s rate, never today’s.';
+
+  @override
+  String get fueOrden2 => 'The online source.';
+
+  @override
+  String get fueOrden2Sub =>
+      'open.er-api.com first; if it doesn’t answer, frankfurter.app.';
+
+  @override
+  String get fueOrden3 => 'The fallback.';
+
+  @override
+  String get fueOrden3Sub =>
+      'With nothing saved and no network, the fallback value is used. An unconverted amount would break every total of the month, so it never fails silently.';
+
+  @override
+  String get fueActualizar => 'Refresh the exchange rate';
+
+  @override
+  String get fueActualizado => 'Today’s exchange rate saved';
+
+  @override
+  String get fueSinRespuesta =>
+      'No source answered. The last saved one is still in use.';
+
+  @override
+  String get fueNadaSale =>
+      'These sources only bring data in: the app doesn’t send your transactions anywhere.';
 }

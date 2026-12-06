@@ -3733,4 +3733,199 @@ class L10nEs extends L10n {
 
   @override
   String get actEsSuscripcion => 'Es una suscripción';
+
+  @override
+  String get a11yIntro =>
+      'Todo lo de acá se aplica al instante y se queda guardado. Pruébalo y mira cómo cambia la app detrás.';
+
+  @override
+  String get a11yTamanio => 'Tamaño de texto';
+
+  @override
+  String get a11yTamanioSub =>
+      'Escala toda la interfaz, no solo las letras: los botones crecen con ella. Se suma a lo que ya pida tu teléfono.';
+
+  @override
+  String get a11yNormal => 'Normal';
+
+  @override
+  String get a11yGrande => 'Grande';
+
+  @override
+  String get a11yMuyGrande => 'Muy grande';
+
+  @override
+  String get a11yToque => 'Áreas de toque grandes';
+
+  @override
+  String get a11yToqueSub =>
+      'Filas y botones más altos, más fáciles de acertar';
+
+  @override
+  String get a11yEtiquetas => 'Nombrar ingreso y gasto';
+
+  @override
+  String get a11yEtiquetasSub =>
+      'No depender del color: cada movimiento dice si suma o resta';
+
+  @override
+  String get a11yAnimaciones => 'Animaciones';
+
+  @override
+  String get a11yAnimacionesSub =>
+      'Las barras y anillos crecen al entrar. Apágalo si el movimiento te marea';
+
+  @override
+  String get a11yPuesto => 'Lo que ya viene puesto';
+
+  @override
+  String get a11yPuesto1 =>
+      'Ninguna cifra se explica solo con color: todo monto lleva signo y, si lo pides, la palabra «gasto» o «ingreso».';
+
+  @override
+  String get a11yPuesto2 =>
+      'Cada botón de solo ícono tiene su nombre para el lector de pantalla.';
+
+  @override
+  String get a11yPuesto3 =>
+      'Si tu teléfono pide «reducir movimiento», la app le hace caso sin que toques nada.';
+
+  @override
+  String get a11yPuesto4 =>
+      'Cifras tabulares: una columna de montos nunca queda torcida.';
+
+  @override
+  String get a11yPuesto5 =>
+      'El ojo de arriba tapa y destapa las cifras en cualquier pantalla, sin entrar acá.';
+
+  @override
+  String get a11yVerResumen => 'Ver el resumen con estos ajustes';
+
+  @override
+  String get a11yEsGasto => 'gasto';
+
+  @override
+  String get a11yEsIngreso => 'ingreso';
+
+  @override
+  String get fueIntro =>
+      'Lo que la app no calcula sola lo pide afuera. Estas son todas las fuentes que consulta hoy, y cada número de la app puede rastrearse hasta acá.';
+
+  @override
+  String get fueConectado => 'Conectado';
+
+  @override
+  String get fueSinConectar => 'Sin conectar';
+
+  @override
+  String get fueEnUso => 'En uso';
+
+  @override
+  String get fueEnReserva => 'En reserva';
+
+  @override
+  String get fueSinConsultar => 'Sin consultar';
+
+  @override
+  String get fueNunca => 'Todavía no';
+
+  @override
+  String get fueCorreoDato => 'Los correos de tus bancos';
+
+  @override
+  String get fueCorreoDetalle =>
+      'Permiso de lectura y nada más: no puede escribir, enviar ni borrar.';
+
+  @override
+  String get fueSinRemitentes =>
+      'Todavía no tienes remitentes activos, así que no trae nada.';
+
+  @override
+  String fueRemitentes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Solo lee los $n remitentes que tienes activos.',
+      one: 'Solo lee el remitente que tienes activo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fueCorreoAlimenta => 'Los movimientos';
+
+  @override
+  String get fueCorreoCadencia => 'Cuando tocas sincronizar';
+
+  @override
+  String get fueTcDato => 'Tipo de cambio USD/PEN';
+
+  @override
+  String get fueTcDetalle => 'La primera que se prueba. Gratuita y sin llave.';
+
+  @override
+  String get fueTcAlimenta => 'El equivalente en soles';
+
+  @override
+  String get fueTcCadencia => 'Una vez al día, al leer el correo';
+
+  @override
+  String get fueRespaldoDato => 'Tipo de cambio de respaldo';
+
+  @override
+  String get fueRespaldoDetalle =>
+      'Solo se consulta si la primera no respondió.';
+
+  @override
+  String get fueRespaldoCadencia => 'Solo si hace falta';
+
+  @override
+  String get fueAlimenta => 'Alimenta';
+
+  @override
+  String get fueUltima => 'Última lectura';
+
+  @override
+  String get fueFrecuencia => 'Frecuencia';
+
+  @override
+  String get fueOrigen => 'Origen';
+
+  @override
+  String get fueOrden => 'Orden de preferencia';
+
+  @override
+  String get fueOrden1 => 'Lo guardado.';
+
+  @override
+  String get fueOrden1Sub =>
+      'Un gasto de marzo se valúa con el cambio de marzo, nunca con el de hoy.';
+
+  @override
+  String get fueOrden2 => 'La fuente en línea.';
+
+  @override
+  String get fueOrden2Sub =>
+      'open.er-api.com primero; si no responde, frankfurter.app.';
+
+  @override
+  String get fueOrden3 => 'El respaldo.';
+
+  @override
+  String get fueOrden3Sub =>
+      'Si no hay nada guardado ni red, se usa el valor de respaldo. Un importe sin convertir rompería todas las sumas del mes, así que nunca falla en silencio.';
+
+  @override
+  String get fueActualizar => 'Actualizar el tipo de cambio';
+
+  @override
+  String get fueActualizado => 'Tipo de cambio de hoy guardado';
+
+  @override
+  String get fueSinRespuesta =>
+      'Ninguna fuente respondió. Se sigue usando el último guardado.';
+
+  @override
+  String get fueNadaSale =>
+      'Estas fuentes son de entrada: la app no manda tus movimientos a ningún lado.';
 }

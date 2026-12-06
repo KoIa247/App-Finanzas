@@ -27,15 +27,15 @@ class ServicioTipoCambio {
     final enCache = _cache[f];
     if (enCache != null) return enCache;
 
-    final guardado = await _dao.tipoCambioDe(f);
-    if (guardado != null) {
-      _cache[f] = guardado;
-      return guardado;
+    final guardado = await _dao.ultimoTipoCambio(hasta: f);
+    if (guardado != null && !salirPorHoy(guardado.fecha, f, hoyLima())) {
+      _cache[f] = guardado.tc;
+      return guardado.tc;
     }
 
     // Solo se sale a la red por el TC de hoy. Reconstruir el historico de un
     // dia cualquiera no lo ofrecen las fuentes gratuitas, y adivinarlo con el
-    // valor de hoy seria peor que usar el respaldo.
+    // valor de hoy seria peor que usar el ultimo guardado.
     if (f == hoyLima()) {
       final vivo = await actualizar();
       if (vivo != null) {
@@ -44,6 +44,10 @@ class ServicioTipoCambio {
       }
     }
 
+    if (guardado != null) {
+      _cache[f] = guardado.tc;
+      return guardado.tc;
+    }
     _cache[f] = respaldo;
     return respaldo;
   }
@@ -85,6 +89,12 @@ class ServicioTipoCambio {
   }
 }
 
+/// Si hay que pedir el TC a la red aunque haya uno guardado: solo cuando se
+/// pide el de hoy y lo guardado es de otro dia. Sin esto, con la primera
+/// cotizacion guardada la app no volvia a consultar nunca.
+bool salirPorHoy(String fechaGuardada, String fechaPedida, String hoy) =>
+    fechaPedida == hoy && fechaGuardada != hoy;
+
 /// Una fuente de tipo de cambio.
 class _FuenteTc {
   const _FuenteTc(this.nombre, this.url, this.extraer);
@@ -94,9 +104,8 @@ class _FuenteTc {
   final double? Function(Map<String, dynamic>) extraer;
 
   Future<double?> leer(http.Client cliente) async {
-    final r = await cliente
-        .get(Uri.parse(url))
-        .timeout(const Duration(seconds: 10));
+    final r =
+        await cliente.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
     if (r.statusCode != 200) return null;
     final json = jsonDecode(r.body);
     if (json is! Map<String, dynamic>) return null;
