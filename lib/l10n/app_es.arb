@@ -5,7 +5,7 @@
   "navPlan": "Plan",
   "navMetas": "Metas",
   "navMiDinero": "Mi dinero",
-  "secRevisar": "Revisar",
+  "secRevisar": "Del correo",
   "secCategorias": "Categorías",
   "secSuscripciones": "Suscripciones",
   "secAccesibilidad": "Accesibilidad",
@@ -2510,5 +2510,154 @@
   },
   "actParecidosTexto": "Mismo comercio y monto en días seguidos · revísalos",
   "actViendoDuplicados": "Viendo posibles duplicados",
-  "actVolverLista": "Toca para volver a la lista completa"
+  "actVolverLista": "Toca para volver a la lista completa",
+  "selTitulo": "Elige la categoría",
+  "selTexto": "Toca una categoría para ver sus subcategorías.",
+  "edComercio": "Comercio",
+  "edMonto": "Monto",
+  "edEquivale": "Equivale a {pen} (TC {tc})",
+  "@edEquivale": {
+    "placeholders": {
+      "pen": {
+        "type": "String"
+      },
+      "tc": {
+        "type": "String"
+      }
+    }
+  },
+  "edOpcional": "Opcional",
+  "edSuscripcion": "Es una suscripción",
+  "edSuscripcionTexto": "Se cobra sola cada mes y aparece en Suscripciones.",
+  "edRecordar": "Recordar esta corrección",
+  "edRecordarTexto": "La próxima compra en {comercio} se clasificará sola.",
+  "@edRecordarTexto": {
+    "placeholders": {
+      "comercio": {
+        "type": "String"
+      }
+    }
+  },
+  "edRecordarTextoSin": "La próxima compra en este comercio se clasificará sola.",
+  "edDescartar": "Descartar",
+  "edGuardar": "Guardar",
+  "edCancelar": "Cancelar",
+  "edElige": "Elige una categoría.",
+  "edEligeCategoria": "Elegir categoría",
+  "edDescartarTitulo": "¿Descartar este movimiento?",
+  "edDescartarTexto": "Sale de tus totales. No se borra del todo: queda guardado para que el mismo correo no se vuelva a registrar.",
+  "motRevisaDatos": "Revisa que los datos estén bien.",
+  "motTransferencia": "Confirma si es un gasto, un préstamo o un aporte a inversión.",
+  "motSinCategoria": "Ninguna regla lo reconoce todavía. Elige su categoría y la próxima vez entra solo.",
+  "motDevolucion": "Vincula la devolución con el gasto original si corresponde.",
+  "motSinCuenta": "No reconocimos la cuenta o tarjeta.",
+  "motSinCuentaDe": "No reconocimos la cuenta o tarjeta {cuenta}.",
+  "@motSinCuentaDe": {
+    "placeholders": {
+      "cuenta": {
+        "type": "String"
+      }
+    }
+  },
+  "motEntradaAjena": "Entró plata a tu cuenta desde {quien}.",
+  "@motEntradaAjena": {
+    "placeholders": {
+      "quien": {
+        "type": "String"
+      }
+    }
+  },
+  "motSalidaAjena": "Salió hacia una cuenta que no es tuya: {quien}.",
+  "@motSalidaAjena": {
+    "placeholders": {
+      "quien": {
+        "type": "String"
+      }
+    }
+  },
+  "revIntro": "Lo que ya tiene regla entró solo. Esto no la tiene todavía: cuando eliges la categoría, se vuelve regla y la próxima vez lo hace sin ti.",
+  "revReaplicar": "Reaplicar reglas",
+  "revNadaQueReaplicar": "No hubo nada que reclasificar.",
+  "revResueltos": "{n, plural, =1{1 movimiento se resolvió solo.} other{{n} movimientos se resolvieron solos.}}",
+  "@revResueltos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "revEntraronSolas": "Entraron solas",
+  "revEsteMes": "{n} este mes",
+  "@revEsteMes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "revTodoEnOrden": "Todo en orden",
+  "revTodoEnOrdenTexto": "Nada espera tu decisión. Las reglas que creaste ya trabajan solas.",
+  "revSugerida": "Sugerida",
+  "revSinSugerencia": "Sin sugerencia",
+  "revCambiar": "cambiar",
+  "revElegir": "elegir",
+  "revEsMio": "Es mío, clasifícalo",
+  "revNoEsMio": "No es mío",
+  "revClasificado": "Listo: {categoria}. La próxima vez entra solo.",
+  "@revClasificado": {
+    "placeholders": {
+      "categoria": {
+        "type": "String"
+      }
+    }
+  },
+  "regNuevoGasto": "Nuevo gasto",
+  "regNuevoIngreso": "Nuevo ingreso",
+  "regSubGasto": "Lo que el banco no te avisa por correo.",
+  "regSubIngreso": "El banco no avisa cuando te cae el sueldo.",
+  "regPaso": "Paso {n} de 2",
+  "@regPaso": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "regComoPagaste": "¿Cómo pagaste?",
+  "regDondeEntro": "¿Dónde entró?",
+  "regEfectivo": "Efectivo",
+  "regSinCuentas": "Sin cuentas en esta moneda: queda anotado sin cuenta.",
+  "regFecha": "Fecha",
+  "regSiguiente": "Siguiente",
+  "regEscribeMonto": "Escribe un monto",
+  "regCambiar": "Cambiar",
+  "regEfectivoNota": "En efectivo: cuenta como gasto del mes, pero no descuenta de ninguna cuenta porque Leep no lleva tu efectivo como saldo.",
+  "regEnQue": "¿En qué?",
+  "regDeDonde": "¿De dónde?",
+  "regCategoriaNota": "Toca para ver todas las categorías",
+  "regLasDeSiempre": "Las de siempre",
+  "regDonde": "Dónde",
+  "regConcepto": "Concepto",
+  "regRegistrar": "Registrar gasto",
+  "regAnotar": "Anotar ingreso",
+  "regAnotado": "Anotado: {monto}",
+  "@regAnotado": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "regComercioEfectivo": "Gasto en efectivo",
+  "regComercioGasto": "Gasto",
+  "regComercioIngreso": "Ingreso",
+  "regSueldo": "Sueldo",
+  "regQuincena": "Quincena",
+  "regGratificacion": "Gratificación",
+  "regDividendos": "Dividendos",
+  "regIntereses": "Intereses",
+  "regAlquiler": "Alquiler",
+  "regFreelance": "Freelance",
+  "regReembolso": "Reembolso",
+  "regOtro": "Otro"
 }

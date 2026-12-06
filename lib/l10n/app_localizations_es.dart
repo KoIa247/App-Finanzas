@@ -24,7 +24,7 @@ class L10nEs extends L10n {
   String get navMiDinero => 'Mi dinero';
 
   @override
-  String get secRevisar => 'Revisar';
+  String get secRevisar => 'Del correo';
 
   @override
   String get secCategorias => 'Categorías';
@@ -3244,4 +3244,268 @@ class L10nEs extends L10n {
 
   @override
   String get actVolverLista => 'Toca para volver a la lista completa';
+
+  @override
+  String get selTitulo => 'Elige la categoría';
+
+  @override
+  String get selTexto => 'Toca una categoría para ver sus subcategorías.';
+
+  @override
+  String get edComercio => 'Comercio';
+
+  @override
+  String get edMonto => 'Monto';
+
+  @override
+  String edEquivale(String pen, String tc) {
+    return 'Equivale a $pen (TC $tc)';
+  }
+
+  @override
+  String get edOpcional => 'Opcional';
+
+  @override
+  String get edSuscripcion => 'Es una suscripción';
+
+  @override
+  String get edSuscripcionTexto =>
+      'Se cobra sola cada mes y aparece en Suscripciones.';
+
+  @override
+  String get edRecordar => 'Recordar esta corrección';
+
+  @override
+  String edRecordarTexto(String comercio) {
+    return 'La próxima compra en $comercio se clasificará sola.';
+  }
+
+  @override
+  String get edRecordarTextoSin =>
+      'La próxima compra en este comercio se clasificará sola.';
+
+  @override
+  String get edDescartar => 'Descartar';
+
+  @override
+  String get edGuardar => 'Guardar';
+
+  @override
+  String get edCancelar => 'Cancelar';
+
+  @override
+  String get edElige => 'Elige una categoría.';
+
+  @override
+  String get edEligeCategoria => 'Elegir categoría';
+
+  @override
+  String get edDescartarTitulo => '¿Descartar este movimiento?';
+
+  @override
+  String get edDescartarTexto =>
+      'Sale de tus totales. No se borra del todo: queda guardado para que el mismo correo no se vuelva a registrar.';
+
+  @override
+  String get motRevisaDatos => 'Revisa que los datos estén bien.';
+
+  @override
+  String get motTransferencia =>
+      'Confirma si es un gasto, un préstamo o un aporte a inversión.';
+
+  @override
+  String get motSinCategoria =>
+      'Ninguna regla lo reconoce todavía. Elige su categoría y la próxima vez entra solo.';
+
+  @override
+  String get motDevolucion =>
+      'Vincula la devolución con el gasto original si corresponde.';
+
+  @override
+  String get motSinCuenta => 'No reconocimos la cuenta o tarjeta.';
+
+  @override
+  String motSinCuentaDe(String cuenta) {
+    return 'No reconocimos la cuenta o tarjeta $cuenta.';
+  }
+
+  @override
+  String motEntradaAjena(String quien) {
+    return 'Entró plata a tu cuenta desde $quien.';
+  }
+
+  @override
+  String motSalidaAjena(String quien) {
+    return 'Salió hacia una cuenta que no es tuya: $quien.';
+  }
+
+  @override
+  String get revIntro =>
+      'Lo que ya tiene regla entró solo. Esto no la tiene todavía: cuando eliges la categoría, se vuelve regla y la próxima vez lo hace sin ti.';
+
+  @override
+  String get revReaplicar => 'Reaplicar reglas';
+
+  @override
+  String get revNadaQueReaplicar => 'No hubo nada que reclasificar.';
+
+  @override
+  String revResueltos(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n movimientos se resolvieron solos.',
+      one: '1 movimiento se resolvió solo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revEntraronSolas => 'Entraron solas';
+
+  @override
+  String revEsteMes(int n) {
+    return '$n este mes';
+  }
+
+  @override
+  String get revTodoEnOrden => 'Todo en orden';
+
+  @override
+  String get revTodoEnOrdenTexto =>
+      'Nada espera tu decisión. Las reglas que creaste ya trabajan solas.';
+
+  @override
+  String get revSugerida => 'Sugerida';
+
+  @override
+  String get revSinSugerencia => 'Sin sugerencia';
+
+  @override
+  String get revCambiar => 'cambiar';
+
+  @override
+  String get revElegir => 'elegir';
+
+  @override
+  String get revEsMio => 'Es mío, clasifícalo';
+
+  @override
+  String get revNoEsMio => 'No es mío';
+
+  @override
+  String revClasificado(String categoria) {
+    return 'Listo: $categoria. La próxima vez entra solo.';
+  }
+
+  @override
+  String get regNuevoGasto => 'Nuevo gasto';
+
+  @override
+  String get regNuevoIngreso => 'Nuevo ingreso';
+
+  @override
+  String get regSubGasto => 'Lo que el banco no te avisa por correo.';
+
+  @override
+  String get regSubIngreso => 'El banco no avisa cuando te cae el sueldo.';
+
+  @override
+  String regPaso(int n) {
+    return 'Paso $n de 2';
+  }
+
+  @override
+  String get regComoPagaste => '¿Cómo pagaste?';
+
+  @override
+  String get regDondeEntro => '¿Dónde entró?';
+
+  @override
+  String get regEfectivo => 'Efectivo';
+
+  @override
+  String get regSinCuentas =>
+      'Sin cuentas en esta moneda: queda anotado sin cuenta.';
+
+  @override
+  String get regFecha => 'Fecha';
+
+  @override
+  String get regSiguiente => 'Siguiente';
+
+  @override
+  String get regEscribeMonto => 'Escribe un monto';
+
+  @override
+  String get regCambiar => 'Cambiar';
+
+  @override
+  String get regEfectivoNota =>
+      'En efectivo: cuenta como gasto del mes, pero no descuenta de ninguna cuenta porque Leep no lleva tu efectivo como saldo.';
+
+  @override
+  String get regEnQue => '¿En qué?';
+
+  @override
+  String get regDeDonde => '¿De dónde?';
+
+  @override
+  String get regCategoriaNota => 'Toca para ver todas las categorías';
+
+  @override
+  String get regLasDeSiempre => 'Las de siempre';
+
+  @override
+  String get regDonde => 'Dónde';
+
+  @override
+  String get regConcepto => 'Concepto';
+
+  @override
+  String get regRegistrar => 'Registrar gasto';
+
+  @override
+  String get regAnotar => 'Anotar ingreso';
+
+  @override
+  String regAnotado(String monto) {
+    return 'Anotado: $monto';
+  }
+
+  @override
+  String get regComercioEfectivo => 'Gasto en efectivo';
+
+  @override
+  String get regComercioGasto => 'Gasto';
+
+  @override
+  String get regComercioIngreso => 'Ingreso';
+
+  @override
+  String get regSueldo => 'Sueldo';
+
+  @override
+  String get regQuincena => 'Quincena';
+
+  @override
+  String get regGratificacion => 'Gratificación';
+
+  @override
+  String get regDividendos => 'Dividendos';
+
+  @override
+  String get regIntereses => 'Intereses';
+
+  @override
+  String get regAlquiler => 'Alquiler';
+
+  @override
+  String get regFreelance => 'Freelance';
+
+  @override
+  String get regReembolso => 'Reembolso';
+
+  @override
+  String get regOtro => 'Otro';
 }

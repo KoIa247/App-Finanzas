@@ -273,9 +273,9 @@ La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP 
 
 | Donde nacen | |
 |---|---|
-| **Revisar** | Desde su aviso en Inicio y en Actividad. |
+| **Del correo** (revisar) | Desde su aviso en Inicio y en Actividad. Cada movimiento dudoso con su motivo, la categoria sugerida y «Es mio, clasificalo» o «No es mio»; lo que eliges se vuelve regla. Abajo, lo que este mes ya entro solo. |
 | **Insights** | Desde «Explora tu mes» en Inicio, la fila de Plan y el cajon. Avisos calculados en el telefono (limites, pilares, liquidez, suscripciones, Impulso, metas, meses atipicos), cada uno con su cuenta, sus movimientos y la opcion de descartarlo hasta que sus datos cambien. |
-| **Registro manual** | Desde el boton redondo «+». |
+| **Registro manual** | Desde el boton redondo «+». En dos pasos, como el v44: cuanto, con que cuenta (o efectivo) y que dia; despues en que, con «las de siempre» a un toque. |
 | **Categorias, Suscripciones, Perfil, Fuentes de datos, Accesibilidad, Ajustes** | Desde el cajon, que tambien elige tema e idioma. |
 | **Onboarding** | La primera vez, y se puede saltar entero. |
 
@@ -332,6 +332,9 @@ Cubren lo que de verdad se puede romper sin que nadie se de cuenta:
 - **`actividad_test.dart`** — los filtros de Actividad, la busqueda por monto
   con punto o con coma, que una transferencia no caiga en «Sin clasificar» y
   los posibles duplicados.
+- **`revision_test.dart`** — que los motivos de revision, guardados como
+  texto fijo, se traduzcan sin perder la tarjeta o el nombre que llevan
+  detras.
 - **`cuentas_ajenas_test.dart`** — las tres direcciones del dinero ajeno, que
   la marca sobreviva a desactivar la cuenta, que un retiro en cajero no se
   confunda con un traslado, y las huellas de deduplicacion.

@@ -60,6 +60,32 @@ String nombreTipoMovimiento(L10n l, TipoMovimiento t) => switch (t) {
       TipoMovimiento.comision => l.tmComision,
     };
 
+/// El motivo de revision en el idioma de la app. Se guarda como texto fijo
+/// (ver [MotivoRevision]) y, si hay varios, unidos con « · ».
+String motivoL(L10n l, String motivo) {
+  if (motivo.isEmpty) return l.motRevisaDatos;
+  String uno(String x) {
+    if (x == MotivoRevision.confirmarTransferencia) return l.motTransferencia;
+    if (x == MotivoRevision.sinCategoria) return l.motSinCategoria;
+    if (x == MotivoRevision.vincularDevolucion) return l.motDevolucion;
+    if (x.startsWith(MotivoRevision.sinCuenta)) {
+      final resto = x.substring(MotivoRevision.sinCuenta.length).trim();
+      return resto.isEmpty ? l.motSinCuenta : l.motSinCuentaDe(resto);
+    }
+    if (x.startsWith(MotivoRevision.entradaAjena)) {
+      return l.motEntradaAjena(
+          x.substring(MotivoRevision.entradaAjena.length).trim());
+    }
+    if (x.startsWith(MotivoRevision.salidaAjena)) {
+      return l.motSalidaAjena(
+          x.substring(MotivoRevision.salidaAjena.length).trim());
+    }
+    return x;
+  }
+
+  return motivo.split(' · ').map(uno).join(' · ');
+}
+
 class _Detalle extends ConsumerWidget {
   const _Detalle(this.m);
 
@@ -320,7 +346,7 @@ class _Detalle extends ConsumerWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  m.notas.isNotEmpty ? m.notas : m.motivoRevision,
+                  m.notas.isNotEmpty ? m.notas : motivoL(l, m.motivoRevision),
                   style: TextStyle(fontSize: 13, color: t.tinta, height: 1.45),
                 ),
               ],

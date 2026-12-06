@@ -130,7 +130,7 @@ abstract class L10n {
   /// No description provided for @secRevisar.
   ///
   /// In es, this message translates to:
-  /// **'Revisar'**
+  /// **'Del correo'**
   String get secRevisar;
 
   /// No description provided for @secCategorias.
@@ -5095,6 +5095,462 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Toca para volver a la lista completa'**
   String get actVolverLista;
+
+  /// No description provided for @selTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige la categoría'**
+  String get selTitulo;
+
+  /// No description provided for @selTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una categoría para ver sus subcategorías.'**
+  String get selTexto;
+
+  /// No description provided for @edComercio.
+  ///
+  /// In es, this message translates to:
+  /// **'Comercio'**
+  String get edComercio;
+
+  /// No description provided for @edMonto.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto'**
+  String get edMonto;
+
+  /// No description provided for @edEquivale.
+  ///
+  /// In es, this message translates to:
+  /// **'Equivale a {pen} (TC {tc})'**
+  String edEquivale(String pen, String tc);
+
+  /// No description provided for @edOpcional.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get edOpcional;
+
+  /// No description provided for @edSuscripcion.
+  ///
+  /// In es, this message translates to:
+  /// **'Es una suscripción'**
+  String get edSuscripcion;
+
+  /// No description provided for @edSuscripcionTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Se cobra sola cada mes y aparece en Suscripciones.'**
+  String get edSuscripcionTexto;
+
+  /// No description provided for @edRecordar.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordar esta corrección'**
+  String get edRecordar;
+
+  /// No description provided for @edRecordarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'La próxima compra en {comercio} se clasificará sola.'**
+  String edRecordarTexto(String comercio);
+
+  /// No description provided for @edRecordarTextoSin.
+  ///
+  /// In es, this message translates to:
+  /// **'La próxima compra en este comercio se clasificará sola.'**
+  String get edRecordarTextoSin;
+
+  /// No description provided for @edDescartar.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get edDescartar;
+
+  /// No description provided for @edGuardar.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get edGuardar;
+
+  /// No description provided for @edCancelar.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get edCancelar;
+
+  /// No description provided for @edElige.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una categoría.'**
+  String get edElige;
+
+  /// No description provided for @edEligeCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir categoría'**
+  String get edEligeCategoria;
+
+  /// No description provided for @edDescartarTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Descartar este movimiento?'**
+  String get edDescartarTitulo;
+
+  /// No description provided for @edDescartarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale de tus totales. No se borra del todo: queda guardado para que el mismo correo no se vuelva a registrar.'**
+  String get edDescartarTexto;
+
+  /// No description provided for @motRevisaDatos.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa que los datos estén bien.'**
+  String get motRevisaDatos;
+
+  /// No description provided for @motTransferencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirma si es un gasto, un préstamo o un aporte a inversión.'**
+  String get motTransferencia;
+
+  /// No description provided for @motSinCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna regla lo reconoce todavía. Elige su categoría y la próxima vez entra solo.'**
+  String get motSinCategoria;
+
+  /// No description provided for @motDevolucion.
+  ///
+  /// In es, this message translates to:
+  /// **'Vincula la devolución con el gasto original si corresponde.'**
+  String get motDevolucion;
+
+  /// No description provided for @motSinCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'No reconocimos la cuenta o tarjeta.'**
+  String get motSinCuenta;
+
+  /// No description provided for @motSinCuentaDe.
+  ///
+  /// In es, this message translates to:
+  /// **'No reconocimos la cuenta o tarjeta {cuenta}.'**
+  String motSinCuentaDe(String cuenta);
+
+  /// No description provided for @motEntradaAjena.
+  ///
+  /// In es, this message translates to:
+  /// **'Entró plata a tu cuenta desde {quien}.'**
+  String motEntradaAjena(String quien);
+
+  /// No description provided for @motSalidaAjena.
+  ///
+  /// In es, this message translates to:
+  /// **'Salió hacia una cuenta que no es tuya: {quien}.'**
+  String motSalidaAjena(String quien);
+
+  /// No description provided for @revIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que ya tiene regla entró solo. Esto no la tiene todavía: cuando eliges la categoría, se vuelve regla y la próxima vez lo hace sin ti.'**
+  String get revIntro;
+
+  /// No description provided for @revReaplicar.
+  ///
+  /// In es, this message translates to:
+  /// **'Reaplicar reglas'**
+  String get revReaplicar;
+
+  /// No description provided for @revNadaQueReaplicar.
+  ///
+  /// In es, this message translates to:
+  /// **'No hubo nada que reclasificar.'**
+  String get revNadaQueReaplicar;
+
+  /// No description provided for @revResueltos.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 movimiento se resolvió solo.} other{{n} movimientos se resolvieron solos.}}'**
+  String revResueltos(int n);
+
+  /// No description provided for @revEntraronSolas.
+  ///
+  /// In es, this message translates to:
+  /// **'Entraron solas'**
+  String get revEntraronSolas;
+
+  /// No description provided for @revEsteMes.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} este mes'**
+  String revEsteMes(int n);
+
+  /// No description provided for @revTodoEnOrden.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo en orden'**
+  String get revTodoEnOrden;
+
+  /// No description provided for @revTodoEnOrdenTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada espera tu decisión. Las reglas que creaste ya trabajan solas.'**
+  String get revTodoEnOrdenTexto;
+
+  /// No description provided for @revSugerida.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerida'**
+  String get revSugerida;
+
+  /// No description provided for @revSinSugerencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin sugerencia'**
+  String get revSinSugerencia;
+
+  /// No description provided for @revCambiar.
+  ///
+  /// In es, this message translates to:
+  /// **'cambiar'**
+  String get revCambiar;
+
+  /// No description provided for @revElegir.
+  ///
+  /// In es, this message translates to:
+  /// **'elegir'**
+  String get revElegir;
+
+  /// No description provided for @revEsMio.
+  ///
+  /// In es, this message translates to:
+  /// **'Es mío, clasifícalo'**
+  String get revEsMio;
+
+  /// No description provided for @revNoEsMio.
+  ///
+  /// In es, this message translates to:
+  /// **'No es mío'**
+  String get revNoEsMio;
+
+  /// No description provided for @revClasificado.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo: {categoria}. La próxima vez entra solo.'**
+  String revClasificado(String categoria);
+
+  /// No description provided for @regNuevoGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo gasto'**
+  String get regNuevoGasto;
+
+  /// No description provided for @regNuevoIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo ingreso'**
+  String get regNuevoIngreso;
+
+  /// No description provided for @regSubGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que el banco no te avisa por correo.'**
+  String get regSubGasto;
+
+  /// No description provided for @regSubIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'El banco no avisa cuando te cae el sueldo.'**
+  String get regSubIngreso;
+
+  /// No description provided for @regPaso.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {n} de 2'**
+  String regPaso(int n);
+
+  /// No description provided for @regComoPagaste.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo pagaste?'**
+  String get regComoPagaste;
+
+  /// No description provided for @regDondeEntro.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dónde entró?'**
+  String get regDondeEntro;
+
+  /// No description provided for @regEfectivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectivo'**
+  String get regEfectivo;
+
+  /// No description provided for @regSinCuentas.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin cuentas en esta moneda: queda anotado sin cuenta.'**
+  String get regSinCuentas;
+
+  /// No description provided for @regFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get regFecha;
+
+  /// No description provided for @regSiguiente.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get regSiguiente;
+
+  /// No description provided for @regEscribeMonto.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un monto'**
+  String get regEscribeMonto;
+
+  /// No description provided for @regCambiar.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar'**
+  String get regCambiar;
+
+  /// No description provided for @regEfectivoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'En efectivo: cuenta como gasto del mes, pero no descuenta de ninguna cuenta porque Leep no lleva tu efectivo como saldo.'**
+  String get regEfectivoNota;
+
+  /// No description provided for @regEnQue.
+  ///
+  /// In es, this message translates to:
+  /// **'¿En qué?'**
+  String get regEnQue;
+
+  /// No description provided for @regDeDonde.
+  ///
+  /// In es, this message translates to:
+  /// **'¿De dónde?'**
+  String get regDeDonde;
+
+  /// No description provided for @regCategoriaNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para ver todas las categorías'**
+  String get regCategoriaNota;
+
+  /// No description provided for @regLasDeSiempre.
+  ///
+  /// In es, this message translates to:
+  /// **'Las de siempre'**
+  String get regLasDeSiempre;
+
+  /// No description provided for @regDonde.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde'**
+  String get regDonde;
+
+  /// No description provided for @regConcepto.
+  ///
+  /// In es, this message translates to:
+  /// **'Concepto'**
+  String get regConcepto;
+
+  /// No description provided for @regRegistrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar gasto'**
+  String get regRegistrar;
+
+  /// No description provided for @regAnotar.
+  ///
+  /// In es, this message translates to:
+  /// **'Anotar ingreso'**
+  String get regAnotar;
+
+  /// No description provided for @regAnotado.
+  ///
+  /// In es, this message translates to:
+  /// **'Anotado: {monto}'**
+  String regAnotado(String monto);
+
+  /// No description provided for @regComercioEfectivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto en efectivo'**
+  String get regComercioEfectivo;
+
+  /// No description provided for @regComercioGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto'**
+  String get regComercioGasto;
+
+  /// No description provided for @regComercioIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso'**
+  String get regComercioIngreso;
+
+  /// No description provided for @regSueldo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sueldo'**
+  String get regSueldo;
+
+  /// No description provided for @regQuincena.
+  ///
+  /// In es, this message translates to:
+  /// **'Quincena'**
+  String get regQuincena;
+
+  /// No description provided for @regGratificacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Gratificación'**
+  String get regGratificacion;
+
+  /// No description provided for @regDividendos.
+  ///
+  /// In es, this message translates to:
+  /// **'Dividendos'**
+  String get regDividendos;
+
+  /// No description provided for @regIntereses.
+  ///
+  /// In es, this message translates to:
+  /// **'Intereses'**
+  String get regIntereses;
+
+  /// No description provided for @regAlquiler.
+  ///
+  /// In es, this message translates to:
+  /// **'Alquiler'**
+  String get regAlquiler;
+
+  /// No description provided for @regFreelance.
+  ///
+  /// In es, this message translates to:
+  /// **'Freelance'**
+  String get regFreelance;
+
+  /// No description provided for @regReembolso.
+  ///
+  /// In es, this message translates to:
+  /// **'Reembolso'**
+  String get regReembolso;
+
+  /// No description provided for @regOtro.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro'**
+  String get regOtro;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
