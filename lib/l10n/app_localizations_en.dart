@@ -4131,4 +4131,142 @@ class L10nEn extends L10n {
 
   @override
   String get cajVerOnboarding => 'See the onboarding';
+
+  @override
+  String get ajCorreo => 'Your email';
+
+  @override
+  String get ajCorreoNota =>
+      'The app only reads emails from the banks you allow. Nothing else in your inbox is touched, and it can’t write, send or delete anything.';
+
+  @override
+  String get ajConectaNota =>
+      'Connect your Gmail so your spending records itself. Until then you can use the app by entering everything by hand.';
+
+  @override
+  String get ajConectarGoogle => 'Connect with Google';
+
+  @override
+  String get ajDesconectarTitulo => 'Disconnect your email?';
+
+  @override
+  String get ajDesconectarNota =>
+      'The read permission is removed. Transactions already recorded stay on the phone: nothing is deleted.';
+
+  @override
+  String get ajCancelar => 'Cancel';
+
+  @override
+  String get ajDesconectar => 'Disconnect';
+
+  @override
+  String get ajSync => 'Sync';
+
+  @override
+  String get ajSyncNota =>
+      'A normal sync checks the last few days. If you just installed the app, process a past range to bring in your earlier months at once.';
+
+  @override
+  String ajDesde(String fecha) {
+    return 'From $fecha';
+  }
+
+  @override
+  String ajHasta(String fecha) {
+    return 'To $fecha';
+  }
+
+  @override
+  String get ajProcesando => 'Processing…';
+
+  @override
+  String get ajProcesar => 'Process past emails';
+
+  @override
+  String get ajUltimaCorrida => 'Last run';
+
+  @override
+  String get ajSyncFallo => 'Couldn’t sync';
+
+  @override
+  String get ajTarjetas => 'Which cards are recorded';
+
+  @override
+  String get ajTarjetasNota =>
+      'By default only credit card purchases are recorded. Debit card emails are ignored. Plin payments are the built-in exception: they aren’t a card purchase, they’re money you send to a person.';
+
+  @override
+  String get ajDebito => 'Also record the debit card';
+
+  @override
+  String get ajTerceros => 'Transfers to someone else';
+
+  @override
+  String get ajTercerosNota =>
+      'What to do when you send money to someone: your mom, a friend, a supplier. It doesn’t apply to transfers between your own accounts, which are always neutral.';
+
+  @override
+  String get ajTerIgnorar => 'Don’t record them';
+
+  @override
+  String get ajTerNeutro => 'Record as an internal transfer';
+
+  @override
+  String get ajTerGasto => 'Record as an expense';
+
+  @override
+  String get ajTerIgnorarSub => 'The email is ignored. This is the default.';
+
+  @override
+  String get ajTerNeutroSub =>
+      'It’s noted but doesn’t count as a monthly expense.';
+
+  @override
+  String get ajTerGastoSub =>
+      'It counts as an expense and goes to From email for review.';
+
+  @override
+  String get ajReglas => 'Classification rules';
+
+  @override
+  String get ajReglasNota =>
+      'They’re checked in priority order and the first match wins. Learned ones came from your corrections.';
+
+  @override
+  String ajReglasCuenta(int n, int a) {
+    return '$n rules · $a learned from your corrections';
+  }
+
+  @override
+  String get ajReglasTop => 'The busiest ones';
+
+  @override
+  String get ajRemitentes => 'Allowed senders';
+
+  @override
+  String get ajRemitentesNota =>
+      'Only emails from these addresses are read. BANKS ONLY: don’t add shops like Rappi or stores. The real expense is what the bank charges; if the store’s receipt came in too, the same purchase would count twice and your totals would be inflated without any warning.';
+
+  @override
+  String get ajDatos => 'Your data';
+
+  @override
+  String get ajDatosNota =>
+      'Everything you see in this app lives only on this phone, in a local database. There’s no server, no account to create and nothing is uploaded anywhere. Emails are read straight from Gmail with the permission you gave, processed right here and not stored: all that’s left of each one is the transaction it produced.';
+
+  @override
+  String get ajBorrarTodo => 'Erase everything and start over';
+
+  @override
+  String get ajBorrarTitulo => 'Erase everything?';
+
+  @override
+  String get ajBorrarNota =>
+      'Your transactions, budgets, accounts and learned rules are erased. Everything goes back to factory state. This can’t be undone.';
+
+  @override
+  String get ajBorrar => 'Erase everything';
+
+  @override
+  String get ajBorrado => 'Done, starting from scratch.';
 }

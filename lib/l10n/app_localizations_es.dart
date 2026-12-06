@@ -4140,4 +4140,143 @@ class L10nEs extends L10n {
 
   @override
   String get cajVerOnboarding => 'Ver el onboarding';
+
+  @override
+  String get ajCorreo => 'Tu correo';
+
+  @override
+  String get ajCorreoNota =>
+      'La app solo lee los correos de los bancos que autorices. Nada más de tu bandeja se toca, y no puede escribir, enviar ni borrar nada.';
+
+  @override
+  String get ajConectaNota =>
+      'Conecta tu Gmail para que tus gastos se registren solos. Hasta entonces puedes usar la app registrando todo a mano.';
+
+  @override
+  String get ajConectarGoogle => 'Conectar con Google';
+
+  @override
+  String get ajDesconectarTitulo => '¿Desconectar tu correo?';
+
+  @override
+  String get ajDesconectarNota =>
+      'Se quita el permiso de lectura. Tus movimientos ya registrados se quedan en el teléfono: no se borra nada.';
+
+  @override
+  String get ajCancelar => 'Cancelar';
+
+  @override
+  String get ajDesconectar => 'Desconectar';
+
+  @override
+  String get ajSync => 'Sincronización';
+
+  @override
+  String get ajSyncNota =>
+      'La sincronización normal revisa los últimos días. Si acabas de instalar la app, procesa un rango histórico para traer tus meses anteriores de una vez.';
+
+  @override
+  String ajDesde(String fecha) {
+    return 'Desde $fecha';
+  }
+
+  @override
+  String ajHasta(String fecha) {
+    return 'Hasta $fecha';
+  }
+
+  @override
+  String get ajProcesando => 'Procesando…';
+
+  @override
+  String get ajProcesar => 'Procesar histórico';
+
+  @override
+  String get ajUltimaCorrida => 'Última corrida';
+
+  @override
+  String get ajSyncFallo => 'No se pudo sincronizar';
+
+  @override
+  String get ajTarjetas => 'Qué tarjetas se registran';
+
+  @override
+  String get ajTarjetasNota =>
+      'De fábrica solo se registran los consumos con tarjeta de crédito. Los correos de la tarjeta de débito se ignoran. Los Plin son la excepción que viene puesta: no son una compra con la tarjeta, es plata que le mandas a una persona.';
+
+  @override
+  String get ajDebito => 'Registrar también la tarjeta de débito';
+
+  @override
+  String get ajTerceros => 'Transferencias a otra persona';
+
+  @override
+  String get ajTercerosNota =>
+      'Qué hacer cuando envías dinero a alguien: tu mamá, un amigo, un proveedor. No aplica a las transferencias entre tus propias cuentas, que siempre son neutras.';
+
+  @override
+  String get ajTerIgnorar => 'No registrarlas';
+
+  @override
+  String get ajTerNeutro => 'Registrar como movimiento interno';
+
+  @override
+  String get ajTerGasto => 'Registrar como gasto';
+
+  @override
+  String get ajTerIgnorarSub =>
+      'El correo se ignora. Es lo que viene de fábrica.';
+
+  @override
+  String get ajTerNeutroSub =>
+      'Queda anotado pero no cuenta como gasto del mes.';
+
+  @override
+  String get ajTerGastoSub =>
+      'Cuenta como gasto y pasa por Del correo para revisarlo.';
+
+  @override
+  String get ajReglas => 'Reglas de clasificación';
+
+  @override
+  String get ajReglasNota =>
+      'Se evalúan en orden de prioridad y gana la primera que calza. Las aprendidas salieron de correcciones tuyas.';
+
+  @override
+  String ajReglasCuenta(int n, int a) {
+    return '$n reglas · $a aprendidas de tus correcciones';
+  }
+
+  @override
+  String get ajReglasTop => 'Las que más trabajan';
+
+  @override
+  String get ajRemitentes => 'Remitentes autorizados';
+
+  @override
+  String get ajRemitentesNota =>
+      'Solo se leen correos de estas direcciones. SOLO BANCOS: no agregues comercios como Rappi o tiendas. El gasto real es el que cobra el banco; si entrara también la boleta del comercio, la misma compra se contaría dos veces y tus totales saldrían inflados sin que nada avise.';
+
+  @override
+  String get ajDatos => 'Tus datos';
+
+  @override
+  String get ajDatosNota =>
+      'Todo lo que ves en esta app vive solo en este teléfono, en una base de datos local. No hay servidor, no hay cuenta que crear y nada se sube a ningún lado. Los correos se leen directamente desde Gmail con el permiso que le diste, se procesan aquí mismo y no se guardan: de cada uno solo queda el movimiento que generó.';
+
+  @override
+  String get ajBorrarTodo => 'Borrar todo y empezar de cero';
+
+  @override
+  String get ajBorrarTitulo => '¿Borrar todo?';
+
+  @override
+  String get ajBorrarNota =>
+      'Se borran tus movimientos, presupuestos, cuentas y reglas aprendidas. Vuelve todo al estado de fábrica. Esto no se puede deshacer.';
+
+  @override
+  String get ajBorrar => 'Borrar todo';
+
+  @override
+  String get ajBorrado => 'Listo, todo de cero.';
 }

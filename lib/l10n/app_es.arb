@@ -2960,5 +2960,69 @@
   "cajSoles": "Soles",
   "cajDolares": "Dólares",
   "cajCambioHoy": "Cambio de hoy",
-  "cajVerOnboarding": "Ver el onboarding"
+  "cajVerOnboarding": "Ver el onboarding",
+  "ajCorreo": "Tu correo",
+  "ajCorreoNota": "La app solo lee los correos de los bancos que autorices. Nada más de tu bandeja se toca, y no puede escribir, enviar ni borrar nada.",
+  "ajConectaNota": "Conecta tu Gmail para que tus gastos se registren solos. Hasta entonces puedes usar la app registrando todo a mano.",
+  "ajConectarGoogle": "Conectar con Google",
+  "ajDesconectarTitulo": "¿Desconectar tu correo?",
+  "ajDesconectarNota": "Se quita el permiso de lectura. Tus movimientos ya registrados se quedan en el teléfono: no se borra nada.",
+  "ajCancelar": "Cancelar",
+  "ajDesconectar": "Desconectar",
+  "ajSync": "Sincronización",
+  "ajSyncNota": "La sincronización normal revisa los últimos días. Si acabas de instalar la app, procesa un rango histórico para traer tus meses anteriores de una vez.",
+  "ajDesde": "Desde {fecha}",
+  "@ajDesde": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "ajHasta": "Hasta {fecha}",
+  "@ajHasta": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "ajProcesando": "Procesando…",
+  "ajProcesar": "Procesar histórico",
+  "ajUltimaCorrida": "Última corrida",
+  "ajSyncFallo": "No se pudo sincronizar",
+  "ajTarjetas": "Qué tarjetas se registran",
+  "ajTarjetasNota": "De fábrica solo se registran los consumos con tarjeta de crédito. Los correos de la tarjeta de débito se ignoran. Los Plin son la excepción que viene puesta: no son una compra con la tarjeta, es plata que le mandas a una persona.",
+  "ajDebito": "Registrar también la tarjeta de débito",
+  "ajTerceros": "Transferencias a otra persona",
+  "ajTercerosNota": "Qué hacer cuando envías dinero a alguien: tu mamá, un amigo, un proveedor. No aplica a las transferencias entre tus propias cuentas, que siempre son neutras.",
+  "ajTerIgnorar": "No registrarlas",
+  "ajTerNeutro": "Registrar como movimiento interno",
+  "ajTerGasto": "Registrar como gasto",
+  "ajTerIgnorarSub": "El correo se ignora. Es lo que viene de fábrica.",
+  "ajTerNeutroSub": "Queda anotado pero no cuenta como gasto del mes.",
+  "ajTerGastoSub": "Cuenta como gasto y pasa por Del correo para revisarlo.",
+  "ajReglas": "Reglas de clasificación",
+  "ajReglasNota": "Se evalúan en orden de prioridad y gana la primera que calza. Las aprendidas salieron de correcciones tuyas.",
+  "ajReglasCuenta": "{n} reglas · {a} aprendidas de tus correcciones",
+  "@ajReglasCuenta": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "a": {
+        "type": "int"
+      }
+    }
+  },
+  "ajReglasTop": "Las que más trabajan",
+  "ajRemitentes": "Remitentes autorizados",
+  "ajRemitentesNota": "Solo se leen correos de estas direcciones. SOLO BANCOS: no agregues comercios como Rappi o tiendas. El gasto real es el que cobra el banco; si entrara también la boleta del comercio, la misma compra se contaría dos veces y tus totales saldrían inflados sin que nada avise.",
+  "ajDatos": "Tus datos",
+  "ajDatosNota": "Todo lo que ves en esta app vive solo en este teléfono, en una base de datos local. No hay servidor, no hay cuenta que crear y nada se sube a ningún lado. Los correos se leen directamente desde Gmail con el permiso que le diste, se procesan aquí mismo y no se guardan: de cada uno solo queda el movimiento que generó.",
+  "ajBorrarTodo": "Borrar todo y empezar de cero",
+  "ajBorrarTitulo": "¿Borrar todo?",
+  "ajBorrarNota": "Se borran tus movimientos, presupuestos, cuentas y reglas aprendidas. Vuelve todo al estado de fábrica. Esto no se puede deshacer.",
+  "ajBorrar": "Borrar todo",
+  "ajBorrado": "Listo, todo de cero."
 }

@@ -6649,6 +6649,246 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Ver el onboarding'**
   String get cajVerOnboarding;
+
+  /// No description provided for @ajCorreo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu correo'**
+  String get ajCorreo;
+
+  /// No description provided for @ajCorreoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'La app solo lee los correos de los bancos que autorices. Nada más de tu bandeja se toca, y no puede escribir, enviar ni borrar nada.'**
+  String get ajCorreoNota;
+
+  /// No description provided for @ajConectaNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Conecta tu Gmail para que tus gastos se registren solos. Hasta entonces puedes usar la app registrando todo a mano.'**
+  String get ajConectaNota;
+
+  /// No description provided for @ajConectarGoogle.
+  ///
+  /// In es, this message translates to:
+  /// **'Conectar con Google'**
+  String get ajConectarGoogle;
+
+  /// No description provided for @ajDesconectarTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desconectar tu correo?'**
+  String get ajDesconectarTitulo;
+
+  /// No description provided for @ajDesconectarNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Se quita el permiso de lectura. Tus movimientos ya registrados se quedan en el teléfono: no se borra nada.'**
+  String get ajDesconectarNota;
+
+  /// No description provided for @ajCancelar.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get ajCancelar;
+
+  /// No description provided for @ajDesconectar.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconectar'**
+  String get ajDesconectar;
+
+  /// No description provided for @ajSync.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincronización'**
+  String get ajSync;
+
+  /// No description provided for @ajSyncNota.
+  ///
+  /// In es, this message translates to:
+  /// **'La sincronización normal revisa los últimos días. Si acabas de instalar la app, procesa un rango histórico para traer tus meses anteriores de una vez.'**
+  String get ajSyncNota;
+
+  /// No description provided for @ajDesde.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde {fecha}'**
+  String ajDesde(String fecha);
+
+  /// No description provided for @ajHasta.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta {fecha}'**
+  String ajHasta(String fecha);
+
+  /// No description provided for @ajProcesando.
+  ///
+  /// In es, this message translates to:
+  /// **'Procesando…'**
+  String get ajProcesando;
+
+  /// No description provided for @ajProcesar.
+  ///
+  /// In es, this message translates to:
+  /// **'Procesar histórico'**
+  String get ajProcesar;
+
+  /// No description provided for @ajUltimaCorrida.
+  ///
+  /// In es, this message translates to:
+  /// **'Última corrida'**
+  String get ajUltimaCorrida;
+
+  /// No description provided for @ajSyncFallo.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo sincronizar'**
+  String get ajSyncFallo;
+
+  /// No description provided for @ajTarjetas.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué tarjetas se registran'**
+  String get ajTarjetas;
+
+  /// No description provided for @ajTarjetasNota.
+  ///
+  /// In es, this message translates to:
+  /// **'De fábrica solo se registran los consumos con tarjeta de crédito. Los correos de la tarjeta de débito se ignoran. Los Plin son la excepción que viene puesta: no son una compra con la tarjeta, es plata que le mandas a una persona.'**
+  String get ajTarjetasNota;
+
+  /// No description provided for @ajDebito.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar también la tarjeta de débito'**
+  String get ajDebito;
+
+  /// No description provided for @ajTerceros.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencias a otra persona'**
+  String get ajTerceros;
+
+  /// No description provided for @ajTercerosNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué hacer cuando envías dinero a alguien: tu mamá, un amigo, un proveedor. No aplica a las transferencias entre tus propias cuentas, que siempre son neutras.'**
+  String get ajTercerosNota;
+
+  /// No description provided for @ajTerIgnorar.
+  ///
+  /// In es, this message translates to:
+  /// **'No registrarlas'**
+  String get ajTerIgnorar;
+
+  /// No description provided for @ajTerNeutro.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar como movimiento interno'**
+  String get ajTerNeutro;
+
+  /// No description provided for @ajTerGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar como gasto'**
+  String get ajTerGasto;
+
+  /// No description provided for @ajTerIgnorarSub.
+  ///
+  /// In es, this message translates to:
+  /// **'El correo se ignora. Es lo que viene de fábrica.'**
+  String get ajTerIgnorarSub;
+
+  /// No description provided for @ajTerNeutroSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Queda anotado pero no cuenta como gasto del mes.'**
+  String get ajTerNeutroSub;
+
+  /// No description provided for @ajTerGastoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta como gasto y pasa por Del correo para revisarlo.'**
+  String get ajTerGastoSub;
+
+  /// No description provided for @ajReglas.
+  ///
+  /// In es, this message translates to:
+  /// **'Reglas de clasificación'**
+  String get ajReglas;
+
+  /// No description provided for @ajReglasNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Se evalúan en orden de prioridad y gana la primera que calza. Las aprendidas salieron de correcciones tuyas.'**
+  String get ajReglasNota;
+
+  /// No description provided for @ajReglasCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} reglas · {a} aprendidas de tus correcciones'**
+  String ajReglasCuenta(int n, int a);
+
+  /// No description provided for @ajReglasTop.
+  ///
+  /// In es, this message translates to:
+  /// **'Las que más trabajan'**
+  String get ajReglasTop;
+
+  /// No description provided for @ajRemitentes.
+  ///
+  /// In es, this message translates to:
+  /// **'Remitentes autorizados'**
+  String get ajRemitentes;
+
+  /// No description provided for @ajRemitentesNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se leen correos de estas direcciones. SOLO BANCOS: no agregues comercios como Rappi o tiendas. El gasto real es el que cobra el banco; si entrara también la boleta del comercio, la misma compra se contaría dos veces y tus totales saldrían inflados sin que nada avise.'**
+  String get ajRemitentesNota;
+
+  /// No description provided for @ajDatos.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus datos'**
+  String get ajDatos;
+
+  /// No description provided for @ajDatosNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo lo que ves en esta app vive solo en este teléfono, en una base de datos local. No hay servidor, no hay cuenta que crear y nada se sube a ningún lado. Los correos se leen directamente desde Gmail con el permiso que le diste, se procesan aquí mismo y no se guardan: de cada uno solo queda el movimiento que generó.'**
+  String get ajDatosNota;
+
+  /// No description provided for @ajBorrarTodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar todo y empezar de cero'**
+  String get ajBorrarTodo;
+
+  /// No description provided for @ajBorrarTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar todo?'**
+  String get ajBorrarTitulo;
+
+  /// No description provided for @ajBorrarNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borran tus movimientos, presupuestos, cuentas y reglas aprendidas. Vuelve todo al estado de fábrica. Esto no se puede deshacer.'**
+  String get ajBorrarNota;
+
+  /// No description provided for @ajBorrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar todo'**
+  String get ajBorrar;
+
+  /// No description provided for @ajBorrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo, todo de cero.'**
+  String get ajBorrado;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

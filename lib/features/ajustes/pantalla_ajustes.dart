@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/fechas.dart';
+import '../../core/fechas_idioma.dart';
 import '../../core/tema.dart';
 import '../../domain/catalogo.dart';
 import '../../domain/enums.dart';
+import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/async.dart';
 import '../../widgets/comunes.dart';
@@ -43,27 +46,22 @@ class _Cuenta extends ConsumerWidget {
     final sesion = ref.watch(sesionProvider);
     final auth = ref.watch(autenticacionProvider);
     final t = context.tokens;
+    final l = L10n.of(context);
 
     return Bloque(
-      titulo: 'Tu correo',
-      nota: 'La app solo lee los correos de los bancos que autorices. Nada mas '
-          'de tu bandeja se toca, y no puede escribir, enviar ni borrar nada.',
+      titulo: l.ajCorreo,
+      nota: l.ajCorreoNota,
       child: sesion.vista(
         (conectado) {
           if (!conectado) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Aviso(
-                  tono: TonoAviso.info,
-                  texto: 'Conecta tu Gmail para que tus gastos se registren '
-                      'solos. Hasta entonces puedes usar la app registrando '
-                      'todo a mano.',
-                ),
+                Aviso(tono: TonoAviso.info, texto: l.ajConectaNota),
                 const SizedBox(height: 14),
                 FilledButton.icon(
                   icon: const Icon(Icons.mail_outline),
-                  label: const Text('Conectar con Google'),
+                  label: Text(l.ajConectarGoogle),
                   onPressed: () => ref.read(sesionProvider.notifier).entrar(),
                 ),
               ],
@@ -77,14 +75,13 @@ class _Cuenta extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: CircleAvatar(
                   backgroundColor: t.superficie2,
-                  backgroundImage: auth.fotoUrl == null
-                      ? null
-                      : NetworkImage(auth.fotoUrl!),
+                  backgroundImage:
+                      auth.fotoUrl == null ? null : NetworkImage(auth.fotoUrl!),
                   child: auth.fotoUrl == null
                       ? Icon(Icons.person, color: t.apagado)
                       : null,
                 ),
-                title: Text(auth.nombre.isEmpty ? 'Conectado' : auth.nombre),
+                title: Text(auth.nombre.isEmpty ? l.fueConectado : auth.nombre),
                 subtitle: Text(auth.correo),
               ),
               const SizedBox(height: 8),
@@ -93,20 +90,16 @@ class _Cuenta extends ConsumerWidget {
                   final ok = await showDialog<bool>(
                     context: context,
                     builder: (_) => AlertDialog(
-                      title: const Text('Desconectar tu correo?'),
-                      content: const Text(
-                        'Se quita el permiso de lectura. Tus movimientos ya '
-                        'registrados se quedan en el telefono: no se borra '
-                        'nada.',
-                      ),
+                      title: Text(l.ajDesconectarTitulo),
+                      content: Text(l.ajDesconectarNota),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(context, false),
-                          child: const Text('Cancelar'),
+                          child: Text(l.ajCancelar),
                         ),
                         FilledButton(
                           onPressed: () => Navigator.pop(context, true),
-                          child: const Text('Desconectar'),
+                          child: Text(l.ajDesconectar),
                         ),
                       ],
                     ),
@@ -115,7 +108,7 @@ class _Cuenta extends ConsumerWidget {
                     await ref.read(sesionProvider.notifier).desconectar();
                   }
                 },
-                child: const Text('Desconectar'),
+                child: Text(l.ajDesconectar),
               ),
             ],
           );
@@ -141,12 +134,11 @@ class _EstadoSincronizacion extends ConsumerState<_Sincronizacion> {
   Widget build(BuildContext context) {
     final estado = ref.watch(syncProvider);
     final corriendo = estado is SyncCorriendo;
+    final l = L10n.of(context);
 
     return Bloque(
-      titulo: 'Sincronizacion',
-      nota: 'La sincronizacion normal revisa los ultimos dias. Si acabas de '
-          'instalar la app, procesa un rango historico para traer tus meses '
-          'anteriores de una vez.',
+      titulo: l.ajSync,
+      nota: l.ajSyncNota,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -155,14 +147,14 @@ class _EstadoSincronizacion extends ConsumerState<_Sincronizacion> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: corriendo ? null : () => _elegir(esDesde: true),
-                  child: Text('Desde ${_fmt(_desde)}'),
+                  child: Text(l.ajDesde(_fmt(_desde))),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: OutlinedButton(
                   onPressed: corriendo ? null : () => _elegir(esDesde: false),
-                  child: Text('Hasta ${_fmt(_hasta)}'),
+                  child: Text(l.ajHasta(_fmt(_hasta))),
                 ),
               ),
             ],
@@ -177,18 +169,17 @@ class _EstadoSincronizacion extends ConsumerState<_Sincronizacion> {
                         strokeWidth: 2, color: Colors.white),
                   )
                 : const Icon(Icons.history),
-            label: Text(corriendo ? 'Procesando...' : 'Procesar historico'),
+            label: Text(corriendo ? l.ajProcesando : l.ajProcesar),
             onPressed: corriendo
                 ? null
-                : () => ref
-                    .read(syncProvider.notifier)
-                    .historico(_desde, _hasta),
+                : () =>
+                    ref.read(syncProvider.notifier).historico(_desde, _hasta),
           ),
           if (estado is SyncListo) ...[
             const SizedBox(height: 14),
             Aviso(
               tono: TonoAviso.bueno,
-              titulo: 'Ultima corrida',
+              titulo: l.ajUltimaCorrida,
               texto: estado.resultado.resumen,
             ),
           ],
@@ -196,7 +187,7 @@ class _EstadoSincronizacion extends ConsumerState<_Sincronizacion> {
             const SizedBox(height: 14),
             Aviso(
               tono: TonoAviso.critico,
-              titulo: 'No se pudo sincronizar',
+              titulo: l.ajSyncFallo,
               texto: estado.mensaje,
             ),
           ],
@@ -205,7 +196,8 @@ class _EstadoSincronizacion extends ConsumerState<_Sincronizacion> {
     );
   }
 
-  String _fmt(DateTime d) => '${d.day}/${d.month}/${d.year}';
+  String _fmt(DateTime d) =>
+      '${fechaCortaL(context, normalizarFecha(d))} ${d.year}';
 
   Future<void> _elegir({required bool esDesde}) async {
     final d = await showDatePicker(
@@ -226,18 +218,16 @@ class _PoliticaDebito extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(configProvider);
+    final l = L10n.of(context);
 
     return Bloque(
-      titulo: 'Que tarjetas se registran',
-      nota: 'De fabrica solo se registran los consumos con tarjeta de credito. '
-          'Los correos de la tarjeta de debito se ignoran. Los Plin son la '
-          'excepcion que viene puesta: no son una compra con la tarjeta, es '
-          'plata que le mandas a una persona.',
+      titulo: l.ajTarjetas,
+      nota: l.ajTarjetasNota,
       child: config.vista(
         (c) => SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: (c['registrar_debito'] ?? 'NO') == 'SI',
-          title: const Text('Registrar tambien la tarjeta de debito'),
+          title: Text(l.ajDebito),
           onChanged: (v) async {
             await ref
                 .read(daoProvider)
@@ -258,16 +248,14 @@ class _PoliticaTerceros extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(configProvider);
+    final l = L10n.of(context);
 
     return Bloque(
-      titulo: 'Transferencias a otra persona',
-      nota: 'Que hacer cuando envias dinero a alguien: tu mama, un amigo, un '
-          'proveedor. No aplica a las transferencias entre tus propias '
-          'cuentas, que siempre son neutras.',
+      titulo: l.ajTerceros,
+      nota: l.ajTercerosNota,
       child: config.vista(
         (c) {
-          final actual =
-              PoliticaTerceros.desde(c['transferencias_terceros']);
+          final actual = PoliticaTerceros.desde(c['transferencias_terceros']);
           return RadioGroup<PoliticaTerceros>(
             groupValue: actual,
             onChanged: (v) async {
@@ -284,18 +272,14 @@ class _PoliticaTerceros extends ConsumerWidget {
                     contentPadding: EdgeInsets.zero,
                     value: p,
                     title: Text(switch (p) {
-                      PoliticaTerceros.ignorar => 'No registrarlas',
-                      PoliticaTerceros.neutro =>
-                        'Registrar como movimiento interno',
-                      PoliticaTerceros.gasto => 'Registrar como gasto',
+                      PoliticaTerceros.ignorar => l.ajTerIgnorar,
+                      PoliticaTerceros.neutro => l.ajTerNeutro,
+                      PoliticaTerceros.gasto => l.ajTerGasto,
                     }),
                     subtitle: Text(switch (p) {
-                      PoliticaTerceros.ignorar =>
-                        'El correo se ignora. Es lo que viene de fabrica.',
-                      PoliticaTerceros.neutro =>
-                        'Queda anotado pero no cuenta como gasto del mes.',
-                      PoliticaTerceros.gasto =>
-                        'Cuenta como gasto y pasa por la bandeja de revision.',
+                      PoliticaTerceros.ignorar => l.ajTerIgnorarSub,
+                      PoliticaTerceros.neutro => l.ajTerNeutroSub,
+                      PoliticaTerceros.gasto => l.ajTerGastoSub,
                     }),
                   ),
               ],
@@ -314,11 +298,11 @@ class _Reglas extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final reglas = ref.watch(reglasProvider);
+    final l = L10n.of(context);
 
     return Bloque(
-      titulo: 'Reglas de clasificacion',
-      nota: 'Se evaluan en orden de prioridad y gana la primera que calza. Las '
-          'que dicen "aprendida" salieron de correcciones tuyas.',
+      titulo: l.ajReglas,
+      nota: l.ajReglasNota,
       child: reglas.vista(
         (lista) {
           final aprendidas =
@@ -330,13 +314,12 @@ class _Reglas extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '${lista.length} reglas · ${aprendidas.length} aprendidas de '
-                'tus correcciones',
+                l.ajReglasCuenta(lista.length, aprendidas.length),
                 style: context.texto.bodyMedium,
               ),
               if (usadas.isNotEmpty) ...[
                 const SizedBox(height: 14),
-                Text('Las que mas trabajan', style: context.texto.labelSmall),
+                Text(l.ajReglasTop, style: context.texto.labelSmall),
                 const SizedBox(height: 8),
                 for (final r in usadas.take(6)) _FilaRegla(r),
               ],
@@ -386,14 +369,11 @@ class _Remitentes extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final remitentes = ref.watch(remitentesProvider);
+    final l = L10n.of(context);
 
     return Bloque(
-      titulo: 'Remitentes autorizados',
-      nota: 'Solo se leen correos de estas direcciones. SOLO BANCOS: no '
-          'agregues comercios como Rappi o tiendas. El gasto real es el que '
-          'cobra el banco; si entrara tambien la boleta del comercio, la misma '
-          'compra se contaria dos veces y tus totales saldrian inflados sin '
-          'que nada avise.',
+      titulo: l.ajRemitentes,
+      nota: l.ajRemitentesNota,
       child: remitentes.vista(
         (lista) => Column(
           children: [
@@ -424,44 +404,37 @@ class _Privacidad extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = L10n.of(context);
     return Bloque(
-      titulo: 'Tus datos',
+      titulo: l.ajDatos,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Todo lo que ves en esta app vive solo en este telefono, en una '
-            'base de datos local. No hay servidor, no hay cuenta que crear y '
-            'nada se sube a ningun lado. Los correos se leen directamente '
-            'desde Gmail con el permiso que le diste, se procesan aqui mismo '
-            'y no se guardan: de cada uno solo queda el movimiento que genero.',
+            l.ajDatosNota,
             style: context.texto.bodySmall?.copyWith(height: 1.55),
           ),
           const SizedBox(height: 14),
           OutlinedButton.icon(
             icon: const Icon(Icons.delete_forever_outlined, size: 18),
-            label: const Text('Borrar todo y empezar de cero'),
+            label: Text(l.ajBorrarTodo),
             onPressed: () async {
               final ok = await showDialog<bool>(
                 context: context,
                 builder: (_) => AlertDialog(
-                  title: const Text('Borrar todo?'),
-                  content: const Text(
-                    'Se borran tus movimientos, presupuestos, cuentas y '
-                    'reglas aprendidas. Vuelve todo al estado de fabrica. '
-                    'Esto no se puede deshacer.',
-                  ),
+                  title: Text(l.ajBorrarTitulo),
+                  content: Text(l.ajBorrarNota),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context, false),
-                      child: const Text('Cancelar'),
+                      child: Text(l.ajCancelar),
                     ),
                     FilledButton(
                       style: FilledButton.styleFrom(
                         backgroundColor: context.tokens.critico,
                       ),
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Borrar todo'),
+                      child: Text(l.ajBorrar),
                     ),
                   ],
                 ),
@@ -471,7 +444,7 @@ class _Privacidad extends ConsumerWidget {
               ref.read(revisionProvider.notifier).refrescar();
               if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Listo, todo de cero.')),
+                SnackBar(content: Text(l.ajBorrado)),
               );
             },
           ),
