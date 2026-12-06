@@ -6889,6 +6889,210 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Listo, todo de cero.'**
   String get ajBorrado;
+
+  /// No description provided for @onbLema.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu dinero da el siguiente salto.'**
+  String get onbLema;
+
+  /// No description provided for @onbPaso.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {n} de {total}'**
+  String onbPaso(int n, int total);
+
+  /// No description provided for @onbAtras.
+  ///
+  /// In es, this message translates to:
+  /// **'Atrás'**
+  String get onbAtras;
+
+  /// No description provided for @onbSeguir.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir'**
+  String get onbSeguir;
+
+  /// No description provided for @onbEntrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrar a Leep'**
+  String get onbEntrar;
+
+  /// No description provided for @onbTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus finanzas, en orden y en un solo lugar.'**
+  String get onbTitulo;
+
+  /// No description provided for @onbIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'LEEP lee los avisos que tu banco ya te manda y los convierte en movimientos clasificados, para que tú te concentres en entenderlos.'**
+  String get onbIntro;
+
+  /// No description provided for @onbMisFinanzas.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis finanzas'**
+  String get onbMisFinanzas;
+
+  /// No description provided for @onbEmpezar.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar con mis datos'**
+  String get onbEmpezar;
+
+  /// No description provided for @onbEmpezarSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Tres pasos cortos, ninguno obligatorio. Puedes cambiar todo después.'**
+  String get onbEmpezarSub;
+
+  /// No description provided for @onbComenzar.
+  ///
+  /// In es, this message translates to:
+  /// **'Comenzar'**
+  String get onbComenzar;
+
+  /// No description provided for @onbPrivacidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus datos se guardan en este teléfono. LEEP no los envía a ningún servidor.'**
+  String get onbPrivacidad;
+
+  /// No description provided for @onbMonedasTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma y moneda'**
+  String get onbMonedasTitulo;
+
+  /// No description provided for @onbMonedasSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Define cómo se ven las fechas y los importes. Puedes cambiarlos cuando quieras desde el cajón.'**
+  String get onbMonedasSub;
+
+  /// No description provided for @onbMonedaLibro.
+  ///
+  /// In es, this message translates to:
+  /// **'Empiezas viendo'**
+  String get onbMonedaLibro;
+
+  /// No description provided for @onbMonedasNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada moneda lleva su propia cuenta: sus movimientos, su presupuesto y sus metas. Nada se suma entre monedas sin decírtelo.'**
+  String get onbMonedasNota;
+
+  /// No description provided for @onbCorreoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo llegan tus movimientos'**
+  String get onbCorreoTitulo;
+
+  /// No description provided for @onbCorreoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo mejor es conectar el correo donde te llegan los avisos del banco. Si no, los registras a mano con el botón +.'**
+  String get onbCorreoSub;
+
+  /// No description provided for @onbFuenteCorreo.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisos del banco por correo'**
+  String get onbFuenteCorreo;
+
+  /// No description provided for @onbFuenteCorreoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Gmail, con permiso de solo lectura. Hoy lee completo los avisos del BCP.'**
+  String get onbFuenteCorreoSub;
+
+  /// No description provided for @onbConGoogle.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar con Google'**
+  String get onbConGoogle;
+
+  /// No description provided for @onbFuenteMano.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro manual'**
+  String get onbFuenteMano;
+
+  /// No description provided for @onbFuenteManoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Con el botón + de cualquier pantalla, en dos pasos.'**
+  String get onbFuenteManoSub;
+
+  /// No description provided for @onbSiempre.
+  ///
+  /// In es, this message translates to:
+  /// **'Siempre'**
+  String get onbSiempre;
+
+  /// No description provided for @onbCorreoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'LEEP nunca te pedirá contraseñas de tu banco ni de tu correo, y no marca nada como conectado si no lo está.'**
+  String get onbCorreoNota;
+
+  /// No description provided for @onbPlanTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu plan del mes'**
+  String get onbPlanTitulo;
+
+  /// No description provided for @onbPlanSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional. Si lo dejas en blanco, LEEP no inventa cifras: te las pedirá cuando hagan falta.'**
+  String get onbPlanSub;
+
+  /// No description provided for @onbIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso mensual esperado'**
+  String get onbIngreso;
+
+  /// No description provided for @onbPresupuesto.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto por categoría'**
+  String get onbPresupuesto;
+
+  /// No description provided for @onbPresupuestoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo armamos con tus últimos tres meses de movimientos.'**
+  String get onbPresupuestoSub;
+
+  /// No description provided for @onbPresupuestoVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay historial para calcularlo. Lo pones a mano desde Plan cuando quieras.'**
+  String get onbPresupuestoVacio;
+
+  /// No description provided for @onbPresupuestoListo.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Listo: 1 categoría con límite sacado de lo que ya gastas.} other{Listo: {n} categorías con límite sacado de lo que ya gastas.}}'**
+  String onbPresupuestoListo(int n);
+
+  /// No description provided for @onbArmar.
+  ///
+  /// In es, this message translates to:
+  /// **'Armarlo con mi historial'**
+  String get onbArmar;
+
+  /// No description provided for @onbPlanNota.
+  ///
+  /// In es, this message translates to:
+  /// **'El ingreso reparte tu plan en Base, Disfrute e Impulso. Lo ajustas cuando quieras desde Plan.'**
+  String get onbPlanNota;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

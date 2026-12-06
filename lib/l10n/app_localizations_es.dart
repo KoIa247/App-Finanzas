@@ -4279,4 +4279,129 @@ class L10nEs extends L10n {
 
   @override
   String get ajBorrado => 'Listo, todo de cero.';
+
+  @override
+  String get onbLema => 'Tu dinero da el siguiente salto.';
+
+  @override
+  String onbPaso(int n, int total) {
+    return 'Paso $n de $total';
+  }
+
+  @override
+  String get onbAtras => 'Atrás';
+
+  @override
+  String get onbSeguir => 'Seguir';
+
+  @override
+  String get onbEntrar => 'Entrar a Leep';
+
+  @override
+  String get onbTitulo => 'Tus finanzas, en orden y en un solo lugar.';
+
+  @override
+  String get onbIntro =>
+      'LEEP lee los avisos que tu banco ya te manda y los convierte en movimientos clasificados, para que tú te concentres en entenderlos.';
+
+  @override
+  String get onbMisFinanzas => 'Mis finanzas';
+
+  @override
+  String get onbEmpezar => 'Empezar con mis datos';
+
+  @override
+  String get onbEmpezarSub =>
+      'Tres pasos cortos, ninguno obligatorio. Puedes cambiar todo después.';
+
+  @override
+  String get onbComenzar => 'Comenzar';
+
+  @override
+  String get onbPrivacidad =>
+      'Tus datos se guardan en este teléfono. LEEP no los envía a ningún servidor.';
+
+  @override
+  String get onbMonedasTitulo => 'Idioma y moneda';
+
+  @override
+  String get onbMonedasSub =>
+      'Define cómo se ven las fechas y los importes. Puedes cambiarlos cuando quieras desde el cajón.';
+
+  @override
+  String get onbMonedaLibro => 'Empiezas viendo';
+
+  @override
+  String get onbMonedasNota =>
+      'Cada moneda lleva su propia cuenta: sus movimientos, su presupuesto y sus metas. Nada se suma entre monedas sin decírtelo.';
+
+  @override
+  String get onbCorreoTitulo => 'Cómo llegan tus movimientos';
+
+  @override
+  String get onbCorreoSub =>
+      'Lo mejor es conectar el correo donde te llegan los avisos del banco. Si no, los registras a mano con el botón +.';
+
+  @override
+  String get onbFuenteCorreo => 'Avisos del banco por correo';
+
+  @override
+  String get onbFuenteCorreoSub =>
+      'Gmail, con permiso de solo lectura. Hoy lee completo los avisos del BCP.';
+
+  @override
+  String get onbConGoogle => 'Continuar con Google';
+
+  @override
+  String get onbFuenteMano => 'Registro manual';
+
+  @override
+  String get onbFuenteManoSub =>
+      'Con el botón + de cualquier pantalla, en dos pasos.';
+
+  @override
+  String get onbSiempre => 'Siempre';
+
+  @override
+  String get onbCorreoNota =>
+      'LEEP nunca te pedirá contraseñas de tu banco ni de tu correo, y no marca nada como conectado si no lo está.';
+
+  @override
+  String get onbPlanTitulo => 'Tu plan del mes';
+
+  @override
+  String get onbPlanSub =>
+      'Opcional. Si lo dejas en blanco, LEEP no inventa cifras: te las pedirá cuando hagan falta.';
+
+  @override
+  String get onbIngreso => 'Ingreso mensual esperado';
+
+  @override
+  String get onbPresupuesto => 'Presupuesto por categoría';
+
+  @override
+  String get onbPresupuestoSub =>
+      'Lo armamos con tus últimos tres meses de movimientos.';
+
+  @override
+  String get onbPresupuestoVacio =>
+      'Todavía no hay historial para calcularlo. Lo pones a mano desde Plan cuando quieras.';
+
+  @override
+  String onbPresupuestoListo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Listo: $n categorías con límite sacado de lo que ya gastas.',
+      one: 'Listo: 1 categoría con límite sacado de lo que ya gastas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbArmar => 'Armarlo con mi historial';
+
+  @override
+  String get onbPlanNota =>
+      'El ingreso reparte tu plan en Base, Disfrute e Impulso. Lo ajustas cuando quieras desde Plan.';
 }

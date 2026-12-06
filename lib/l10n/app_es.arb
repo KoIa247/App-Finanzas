@@ -3024,5 +3024,56 @@
   "ajBorrarTitulo": "¿Borrar todo?",
   "ajBorrarNota": "Se borran tus movimientos, presupuestos, cuentas y reglas aprendidas. Vuelve todo al estado de fábrica. Esto no se puede deshacer.",
   "ajBorrar": "Borrar todo",
-  "ajBorrado": "Listo, todo de cero."
+  "ajBorrado": "Listo, todo de cero.",
+  "onbLema": "Tu dinero da el siguiente salto.",
+  "onbPaso": "Paso {n} de {total}",
+  "@onbPaso": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbAtras": "Atrás",
+  "onbSeguir": "Seguir",
+  "onbEntrar": "Entrar a Leep",
+  "onbTitulo": "Tus finanzas, en orden y en un solo lugar.",
+  "onbIntro": "LEEP lee los avisos que tu banco ya te manda y los convierte en movimientos clasificados, para que tú te concentres en entenderlos.",
+  "onbMisFinanzas": "Mis finanzas",
+  "onbEmpezar": "Empezar con mis datos",
+  "onbEmpezarSub": "Tres pasos cortos, ninguno obligatorio. Puedes cambiar todo después.",
+  "onbComenzar": "Comenzar",
+  "onbPrivacidad": "Tus datos se guardan en este teléfono. LEEP no los envía a ningún servidor.",
+  "onbMonedasTitulo": "Idioma y moneda",
+  "onbMonedasSub": "Define cómo se ven las fechas y los importes. Puedes cambiarlos cuando quieras desde el cajón.",
+  "onbMonedaLibro": "Empiezas viendo",
+  "onbMonedasNota": "Cada moneda lleva su propia cuenta: sus movimientos, su presupuesto y sus metas. Nada se suma entre monedas sin decírtelo.",
+  "onbCorreoTitulo": "Cómo llegan tus movimientos",
+  "onbCorreoSub": "Lo mejor es conectar el correo donde te llegan los avisos del banco. Si no, los registras a mano con el botón +.",
+  "onbFuenteCorreo": "Avisos del banco por correo",
+  "onbFuenteCorreoSub": "Gmail, con permiso de solo lectura. Hoy lee completo los avisos del BCP.",
+  "onbConGoogle": "Continuar con Google",
+  "onbFuenteMano": "Registro manual",
+  "onbFuenteManoSub": "Con el botón + de cualquier pantalla, en dos pasos.",
+  "onbSiempre": "Siempre",
+  "onbCorreoNota": "LEEP nunca te pedirá contraseñas de tu banco ni de tu correo, y no marca nada como conectado si no lo está.",
+  "onbPlanTitulo": "Tu plan del mes",
+  "onbPlanSub": "Opcional. Si lo dejas en blanco, LEEP no inventa cifras: te las pedirá cuando hagan falta.",
+  "onbIngreso": "Ingreso mensual esperado",
+  "onbPresupuesto": "Presupuesto por categoría",
+  "onbPresupuestoSub": "Lo armamos con tus últimos tres meses de movimientos.",
+  "onbPresupuestoVacio": "Todavía no hay historial para calcularlo. Lo pones a mano desde Plan cuando quieras.",
+  "onbPresupuestoListo": "{n, plural, =1{Listo: 1 categoría con límite sacado de lo que ya gastas.} other{Listo: {n} categorías con límite sacado de lo que ya gastas.}}",
+  "@onbPresupuestoListo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "onbArmar": "Armarlo con mi historial",
+  "onbPlanNota": "El ingreso reparte tu plan en Base, Disfrute e Impulso. Lo ajustas cuando quieras desde Plan."
 }
