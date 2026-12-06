@@ -154,7 +154,7 @@ abstract class L10n {
   /// No description provided for @secPerfil.
   ///
   /// In es, this message translates to:
-  /// **'Perfil'**
+  /// **'Mi perfil'**
   String get secPerfil;
 
   /// No description provided for @secFuentes.
@@ -6247,6 +6247,252 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Estas fuentes son de entrada: la app no manda tus movimientos a ningún lado.'**
   String get fueNadaSale;
+
+  /// No description provided for @perSinNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin nombre todavía'**
+  String get perSinNombre;
+
+  /// No description provided for @perSinCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin cuenta de Google conectada'**
+  String get perSinCuenta;
+
+  /// No description provided for @perCompletada.
+  ///
+  /// In es, this message translates to:
+  /// **'Información completada'**
+  String get perCompletada;
+
+  /// No description provided for @perLlenos.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} de {total}'**
+  String perLlenos(int n, int total);
+
+  /// No description provided for @perNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Estos datos son opcionales y se quedan en este teléfono. Sirven para ajustar el plan a tu situación.'**
+  String get perNota;
+
+  /// No description provided for @perPersonales.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos personales'**
+  String get perPersonales;
+
+  /// No description provided for @perNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre preferido'**
+  String get perNombre;
+
+  /// No description provided for @perNombreHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo quieres que te llamemos'**
+  String get perNombreHint;
+
+  /// No description provided for @perNacimiento.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de nacimiento'**
+  String get perNacimiento;
+
+  /// No description provided for @perCiudad.
+  ///
+  /// In es, this message translates to:
+  /// **'Ciudad'**
+  String get perCiudad;
+
+  /// No description provided for @perOcupacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocupación'**
+  String get perOcupacion;
+
+  /// No description provided for @perOcupacionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. ingeniero, docente, estudiante'**
+  String get perOcupacionHint;
+
+  /// No description provided for @perFinanciera.
+  ///
+  /// In es, this message translates to:
+  /// **'Información financiera'**
+  String get perFinanciera;
+
+  /// No description provided for @perIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso mensual aproximado'**
+  String get perIngreso;
+
+  /// No description provided for @perTipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de ingreso'**
+  String get perTipo;
+
+  /// No description provided for @perFijo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sueldo fijo'**
+  String get perFijo;
+
+  /// No description provided for @perVariable.
+  ///
+  /// In es, this message translates to:
+  /// **'Variable'**
+  String get perVariable;
+
+  /// No description provided for @perMixto.
+  ///
+  /// In es, this message translates to:
+  /// **'Mixto'**
+  String get perMixto;
+
+  /// No description provided for @perDiaPago.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de pago'**
+  String get perDiaPago;
+
+  /// No description provided for @perDiaPagoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'El ciclo mensual inicia en esta fecha'**
+  String get perDiaPagoSub;
+
+  /// No description provided for @perHogar.
+  ///
+  /// In es, this message translates to:
+  /// **'Hogar'**
+  String get perHogar;
+
+  /// No description provided for @perConvivencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Convivencia'**
+  String get perConvivencia;
+
+  /// No description provided for @perSolo.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo'**
+  String get perSolo;
+
+  /// No description provided for @perPareja.
+  ///
+  /// In es, this message translates to:
+  /// **'En pareja'**
+  String get perPareja;
+
+  /// No description provided for @perFamilia.
+  ///
+  /// In es, this message translates to:
+  /// **'Con familia'**
+  String get perFamilia;
+
+  /// No description provided for @perDependientes.
+  ///
+  /// In es, this message translates to:
+  /// **'Dependientes económicos'**
+  String get perDependientes;
+
+  /// No description provided for @perDependientesSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Personas a tu cargo'**
+  String get perDependientesSub;
+
+  /// No description provided for @perUnaMenos.
+  ///
+  /// In es, this message translates to:
+  /// **'Una menos'**
+  String get perUnaMenos;
+
+  /// No description provided for @perUnaMas.
+  ///
+  /// In es, this message translates to:
+  /// **'Una más'**
+  String get perUnaMas;
+
+  /// No description provided for @perBuscas.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué buscas con Leep'**
+  String get perBuscas;
+
+  /// No description provided for @perBuscasSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige las que quieras'**
+  String get perBuscasSub;
+
+  /// No description provided for @perObjSaber.
+  ///
+  /// In es, this message translates to:
+  /// **'Saber en qué se me va'**
+  String get perObjSaber;
+
+  /// No description provided for @perObjAhorrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorrar para algo'**
+  String get perObjAhorrar;
+
+  /// No description provided for @perObjDeudas.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir de deudas'**
+  String get perObjDeudas;
+
+  /// No description provided for @perObjInvertir.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar a invertir'**
+  String get perObjInvertir;
+
+  /// No description provided for @perObjAntojos.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastar menos en antojos'**
+  String get perObjAntojos;
+
+  /// No description provided for @perGuardar.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get perGuardar;
+
+  /// No description provided for @perTodoGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo guardado'**
+  String get perTodoGuardado;
+
+  /// No description provided for @perGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil guardado'**
+  String get perGuardado;
+
+  /// No description provided for @perNota2.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo se guarda en este teléfono, como el resto de tus datos. No hay servidor al que mandarlo.'**
+  String get perNota2;
+
+  /// No description provided for @perCerrarSesion.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión'**
+  String get perCerrarSesion;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

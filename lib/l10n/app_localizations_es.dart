@@ -36,7 +36,7 @@ class L10nEs extends L10n {
   String get secAccesibilidad => 'Accesibilidad';
 
   @override
-  String get secPerfil => 'Perfil';
+  String get secPerfil => 'Mi perfil';
 
   @override
   String get secFuentes => 'Fuentes de datos';
@@ -3928,4 +3928,131 @@ class L10nEs extends L10n {
   @override
   String get fueNadaSale =>
       'Estas fuentes son de entrada: la app no manda tus movimientos a ningún lado.';
+
+  @override
+  String get perSinNombre => 'Sin nombre todavía';
+
+  @override
+  String get perSinCuenta => 'Sin cuenta de Google conectada';
+
+  @override
+  String get perCompletada => 'Información completada';
+
+  @override
+  String perLlenos(int n, int total) {
+    return '$n de $total';
+  }
+
+  @override
+  String get perNota =>
+      'Estos datos son opcionales y se quedan en este teléfono. Sirven para ajustar el plan a tu situación.';
+
+  @override
+  String get perPersonales => 'Datos personales';
+
+  @override
+  String get perNombre => 'Nombre preferido';
+
+  @override
+  String get perNombreHint => 'Cómo quieres que te llamemos';
+
+  @override
+  String get perNacimiento => 'Fecha de nacimiento';
+
+  @override
+  String get perCiudad => 'Ciudad';
+
+  @override
+  String get perOcupacion => 'Ocupación';
+
+  @override
+  String get perOcupacionHint => 'Ej. ingeniero, docente, estudiante';
+
+  @override
+  String get perFinanciera => 'Información financiera';
+
+  @override
+  String get perIngreso => 'Ingreso mensual aproximado';
+
+  @override
+  String get perTipo => 'Tipo de ingreso';
+
+  @override
+  String get perFijo => 'Sueldo fijo';
+
+  @override
+  String get perVariable => 'Variable';
+
+  @override
+  String get perMixto => 'Mixto';
+
+  @override
+  String get perDiaPago => 'Día de pago';
+
+  @override
+  String get perDiaPagoSub => 'El ciclo mensual inicia en esta fecha';
+
+  @override
+  String get perHogar => 'Hogar';
+
+  @override
+  String get perConvivencia => 'Convivencia';
+
+  @override
+  String get perSolo => 'Solo';
+
+  @override
+  String get perPareja => 'En pareja';
+
+  @override
+  String get perFamilia => 'Con familia';
+
+  @override
+  String get perDependientes => 'Dependientes económicos';
+
+  @override
+  String get perDependientesSub => 'Personas a tu cargo';
+
+  @override
+  String get perUnaMenos => 'Una menos';
+
+  @override
+  String get perUnaMas => 'Una más';
+
+  @override
+  String get perBuscas => 'Qué buscas con Leep';
+
+  @override
+  String get perBuscasSub => 'Elige las que quieras';
+
+  @override
+  String get perObjSaber => 'Saber en qué se me va';
+
+  @override
+  String get perObjAhorrar => 'Ahorrar para algo';
+
+  @override
+  String get perObjDeudas => 'Salir de deudas';
+
+  @override
+  String get perObjInvertir => 'Empezar a invertir';
+
+  @override
+  String get perObjAntojos => 'Gastar menos en antojos';
+
+  @override
+  String get perGuardar => 'Guardar cambios';
+
+  @override
+  String get perTodoGuardado => 'Todo guardado';
+
+  @override
+  String get perGuardado => 'Perfil guardado';
+
+  @override
+  String get perNota2 =>
+      'Todo se guarda en este teléfono, como el resto de tus datos. No hay servidor al que mandarlo.';
+
+  @override
+  String get perCerrarSesion => 'Cerrar sesión';
 }

@@ -9,7 +9,7 @@
   "secCategorias": "Categorías",
   "secSuscripciones": "Suscripciones",
   "secAccesibilidad": "Accesibilidad",
-  "secPerfil": "Perfil",
+  "secPerfil": "Mi perfil",
   "secFuentes": "Fuentes de datos",
   "secAjustes": "Ajustes",
   "miDineroCuentas": "Cuentas",
@@ -2869,5 +2869,56 @@
   "fueActualizar": "Actualizar el tipo de cambio",
   "fueActualizado": "Tipo de cambio de hoy guardado",
   "fueSinRespuesta": "Ninguna fuente respondió. Se sigue usando el último guardado.",
-  "fueNadaSale": "Estas fuentes son de entrada: la app no manda tus movimientos a ningún lado."
+  "fueNadaSale": "Estas fuentes son de entrada: la app no manda tus movimientos a ningún lado.",
+  "perSinNombre": "Sin nombre todavía",
+  "perSinCuenta": "Sin cuenta de Google conectada",
+  "perCompletada": "Información completada",
+  "perLlenos": "{n} de {total}",
+  "@perLlenos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "perNota": "Estos datos son opcionales y se quedan en este teléfono. Sirven para ajustar el plan a tu situación.",
+  "perPersonales": "Datos personales",
+  "perNombre": "Nombre preferido",
+  "perNombreHint": "Cómo quieres que te llamemos",
+  "perNacimiento": "Fecha de nacimiento",
+  "perCiudad": "Ciudad",
+  "perOcupacion": "Ocupación",
+  "perOcupacionHint": "Ej. ingeniero, docente, estudiante",
+  "perFinanciera": "Información financiera",
+  "perIngreso": "Ingreso mensual aproximado",
+  "perTipo": "Tipo de ingreso",
+  "perFijo": "Sueldo fijo",
+  "perVariable": "Variable",
+  "perMixto": "Mixto",
+  "perDiaPago": "Día de pago",
+  "perDiaPagoSub": "El ciclo mensual inicia en esta fecha",
+  "perHogar": "Hogar",
+  "perConvivencia": "Convivencia",
+  "perSolo": "Solo",
+  "perPareja": "En pareja",
+  "perFamilia": "Con familia",
+  "perDependientes": "Dependientes económicos",
+  "perDependientesSub": "Personas a tu cargo",
+  "perUnaMenos": "Una menos",
+  "perUnaMas": "Una más",
+  "perBuscas": "Qué buscas con Leep",
+  "perBuscasSub": "Elige las que quieras",
+  "perObjSaber": "Saber en qué se me va",
+  "perObjAhorrar": "Ahorrar para algo",
+  "perObjDeudas": "Salir de deudas",
+  "perObjInvertir": "Empezar a invertir",
+  "perObjAntojos": "Gastar menos en antojos",
+  "perGuardar": "Guardar cambios",
+  "perTodoGuardado": "Todo guardado",
+  "perGuardado": "Perfil guardado",
+  "perNota2": "Todo se guarda en este teléfono, como el resto de tus datos. No hay servidor al que mandarlo.",
+  "perCerrarSesion": "Cerrar sesión"
 }
