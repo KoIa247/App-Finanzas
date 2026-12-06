@@ -3075,5 +3075,58 @@
     }
   },
   "onbArmar": "Armarlo con mi historial",
-  "onbPlanNota": "El ingreso reparte tu plan en Base, Disfrute e Impulso. Lo ajustas cuando quieras desde Plan."
+  "onbPlanNota": "El ingreso reparte tu plan en Base, Disfrute e Impulso. Lo ajustas cuando quieras desde Plan.",
+  "invPortafolio": "Portafolio",
+  "invVacio": "Todavía no registraste inversiones",
+  "invVacioSub": "Si ya tienes plata invertida, usa el botón de abajo: te pide cuánto pusiste y cuánto vale hoy, y listo. No necesitas reconstruir cada compra.",
+  "invYaTengo": "Ya tengo invertido",
+  "invEnDolares": "dólares",
+  "invEnSoles": "soles",
+  "invOtraMoneda": "{n, plural, =1{Tienes 1 inversión en {moneda}: se ve en ese libro, con el botón de arriba.} other{Tienes {n} inversiones en {moneda}: se ven en ese libro, con el botón de arriba.}}",
+  "@invOtraMoneda": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "moneda": {
+        "type": "String"
+      }
+    }
+  },
+  "invInvertido": "Invertido",
+  "invValeHoy": "Vale hoy",
+  "invGanancia": "Ganancia",
+  "invRendimiento": "Rendimiento",
+  "invPosiciones": "Posiciones",
+  "invAgregar": "Agregar",
+  "invCosto": "Costo {monto}",
+  "@invCosto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "invDistribucion": "Distribución",
+  "invFormSub": "Sin reconstruir cada compra: solo cuánto pusiste y cuánto vale hoy.",
+  "invQueEs": "Qué es",
+  "invQueEsHint": "Fondo Trii, acciones, depósitos a plazo…",
+  "invCodigo": "Código corto",
+  "invPusiste": "Cuánto pusiste",
+  "invValeHoyForm": "Cuánto vale hoy",
+  "invMoneda": "Moneda",
+  "invGuardar": "Guardar",
+  "invFalta": "Falta el código o el monto invertido.",
+  "errCargar": "No se pudo cargar",
+  "errReintentar": "Reintentar",
+  "grafOtras": "Otras {n}",
+  "@grafOtras": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "grafIngresos": "Ingresos",
+  "grafGastos": "Gastos"
 }

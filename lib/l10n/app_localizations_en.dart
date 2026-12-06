@@ -4394,4 +4394,107 @@ class L10nEn extends L10n {
   @override
   String get onbPlanNota =>
       'Your income splits the plan into Base, Joy and Boost. Adjust it anytime in Plan.';
+
+  @override
+  String get invPortafolio => 'Portfolio';
+
+  @override
+  String get invVacio => 'You haven’t recorded any investments yet';
+
+  @override
+  String get invVacioSub =>
+      'If you already have money invested, use the button below: it asks how much you put in and what it’s worth today, and that’s it. No need to rebuild every purchase.';
+
+  @override
+  String get invYaTengo => 'I already have investments';
+
+  @override
+  String get invEnDolares => 'dollars';
+
+  @override
+  String get invEnSoles => 'soles';
+
+  @override
+  String invOtraMoneda(int n, String moneda) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'You have $n investments in $moneda: they show in that book, using the button at the top.',
+      one:
+          'You have 1 investment in $moneda: it shows in that book, using the button at the top.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invInvertido => 'Invested';
+
+  @override
+  String get invValeHoy => 'Worth today';
+
+  @override
+  String get invGanancia => 'Gain';
+
+  @override
+  String get invRendimiento => 'Return';
+
+  @override
+  String get invPosiciones => 'Holdings';
+
+  @override
+  String get invAgregar => 'Add';
+
+  @override
+  String invCosto(String monto) {
+    return 'Cost $monto';
+  }
+
+  @override
+  String get invDistribucion => 'Allocation';
+
+  @override
+  String get invFormSub =>
+      'No need to rebuild every purchase: just how much you put in and what it’s worth today.';
+
+  @override
+  String get invQueEs => 'What it is';
+
+  @override
+  String get invQueEsHint => 'Trii fund, stocks, term deposits…';
+
+  @override
+  String get invCodigo => 'Short code';
+
+  @override
+  String get invPusiste => 'How much you put in';
+
+  @override
+  String get invValeHoyForm => 'What it’s worth today';
+
+  @override
+  String get invMoneda => 'Currency';
+
+  @override
+  String get invGuardar => 'Save';
+
+  @override
+  String get invFalta => 'The code or the amount invested is missing.';
+
+  @override
+  String get errCargar => 'Couldn’t load';
+
+  @override
+  String get errReintentar => 'Try again';
+
+  @override
+  String grafOtras(int n) {
+    return '$n others';
+  }
+
+  @override
+  String get grafIngresos => 'Income';
+
+  @override
+  String get grafGastos => 'Expenses';
 }

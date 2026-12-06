@@ -7093,6 +7093,180 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'El ingreso reparte tu plan en Base, Disfrute e Impulso. Lo ajustas cuando quieras desde Plan.'**
   String get onbPlanNota;
+
+  /// No description provided for @invPortafolio.
+  ///
+  /// In es, this message translates to:
+  /// **'Portafolio'**
+  String get invPortafolio;
+
+  /// No description provided for @invVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no registraste inversiones'**
+  String get invVacio;
+
+  /// No description provided for @invVacioSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Si ya tienes plata invertida, usa el botón de abajo: te pide cuánto pusiste y cuánto vale hoy, y listo. No necesitas reconstruir cada compra.'**
+  String get invVacioSub;
+
+  /// No description provided for @invYaTengo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tengo invertido'**
+  String get invYaTengo;
+
+  /// No description provided for @invEnDolares.
+  ///
+  /// In es, this message translates to:
+  /// **'dólares'**
+  String get invEnDolares;
+
+  /// No description provided for @invEnSoles.
+  ///
+  /// In es, this message translates to:
+  /// **'soles'**
+  String get invEnSoles;
+
+  /// No description provided for @invOtraMoneda.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{Tienes 1 inversión en {moneda}: se ve en ese libro, con el botón de arriba.} other{Tienes {n} inversiones en {moneda}: se ven en ese libro, con el botón de arriba.}}'**
+  String invOtraMoneda(int n, String moneda);
+
+  /// No description provided for @invInvertido.
+  ///
+  /// In es, this message translates to:
+  /// **'Invertido'**
+  String get invInvertido;
+
+  /// No description provided for @invValeHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Vale hoy'**
+  String get invValeHoy;
+
+  /// No description provided for @invGanancia.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganancia'**
+  String get invGanancia;
+
+  /// No description provided for @invRendimiento.
+  ///
+  /// In es, this message translates to:
+  /// **'Rendimiento'**
+  String get invRendimiento;
+
+  /// No description provided for @invPosiciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Posiciones'**
+  String get invPosiciones;
+
+  /// No description provided for @invAgregar.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar'**
+  String get invAgregar;
+
+  /// No description provided for @invCosto.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo {monto}'**
+  String invCosto(String monto);
+
+  /// No description provided for @invDistribucion.
+  ///
+  /// In es, this message translates to:
+  /// **'Distribución'**
+  String get invDistribucion;
+
+  /// No description provided for @invFormSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin reconstruir cada compra: solo cuánto pusiste y cuánto vale hoy.'**
+  String get invFormSub;
+
+  /// No description provided for @invQueEs.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué es'**
+  String get invQueEs;
+
+  /// No description provided for @invQueEsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo Trii, acciones, depósitos a plazo…'**
+  String get invQueEsHint;
+
+  /// No description provided for @invCodigo.
+  ///
+  /// In es, this message translates to:
+  /// **'Código corto'**
+  String get invCodigo;
+
+  /// No description provided for @invPusiste.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto pusiste'**
+  String get invPusiste;
+
+  /// No description provided for @invValeHoyForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto vale hoy'**
+  String get invValeHoyForm;
+
+  /// No description provided for @invMoneda.
+  ///
+  /// In es, this message translates to:
+  /// **'Moneda'**
+  String get invMoneda;
+
+  /// No description provided for @invGuardar.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get invGuardar;
+
+  /// No description provided for @invFalta.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta el código o el monto invertido.'**
+  String get invFalta;
+
+  /// No description provided for @errCargar.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar'**
+  String get errCargar;
+
+  /// No description provided for @errReintentar.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get errReintentar;
+
+  /// No description provided for @grafOtras.
+  ///
+  /// In es, this message translates to:
+  /// **'Otras {n}'**
+  String grafOtras(int n);
+
+  /// No description provided for @grafIngresos.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos'**
+  String get grafIngresos;
+
+  /// No description provided for @grafGastos.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos'**
+  String get grafGastos;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

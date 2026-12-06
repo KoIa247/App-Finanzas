@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/formato.dart';
 import '../../core/tema.dart';
 import '../../domain/finanzas.dart';
+import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/async.dart';
 import '../../widgets/comunes.dart';
@@ -15,6 +16,7 @@ class PantallaInversiones extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final posiciones = ref.watch(posicionesProvider);
+    final moneda = ref.watch(monedaProvider);
 
     return RefreshIndicator(
       onRefresh: () async => ref.read(revisionProvider.notifier).refrescar(),
@@ -22,7 +24,12 @@ class PantallaInversiones extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
         children: [
           posiciones.vista(
-            (lista) => _Contenido(lista),
+            // Como en el patrimonio de Mi dinero: cada libro suma lo suyo.
+            // Sumar soles con dolares daria un total que no existe.
+            (lista) => _Contenido(
+              lista.where((p) => p.moneda == moneda).toList(),
+              enOtra: lista.where((p) => p.moneda != moneda).length,
+            ),
             alReintentar: () => ref.invalidate(posicionesProvider),
             altoCarga: 260,
           ),
@@ -33,28 +40,45 @@ class PantallaInversiones extends ConsumerWidget {
 }
 
 class _Contenido extends ConsumerWidget {
-  const _Contenido(this.posiciones);
+  const _Contenido(this.posiciones, {required this.enOtra});
 
   final List<PosicionInversion> posiciones;
+
+  /// Cuantas hay en la otra moneda, para avisar que existen.
+  final int enOtra;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final l = L10n.of(context);
+    final libro = ref.watch(monedaProvider);
+    final otra = libro == 'PEN' ? l.invEnDolares : l.invEnSoles;
+    final aviso = enOtra == 0
+        ? null
+        : Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Aviso(
+                tono: TonoAviso.info, texto: l.invOtraMoneda(enOtra, otra)),
+          );
 
     if (posiciones.isEmpty) {
-      return Bloque(
-        titulo: 'Portafolio',
-        child: Vacio(
-          titulo: 'Todavia no registraste inversiones',
-          detalle: 'Si ya tienes plata invertida, usa el boton de abajo: te '
-              'pide cuanto pusiste y cuanto vale hoy, y listo. No necesitas '
-              'reconstruir cada compra.',
-          icono: Icons.trending_up,
-          accion: FilledButton(
-            onPressed: () => _abrirPosicionInicial(context, ref),
-            child: const Text('Ya tengo invertido'),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Bloque(
+            titulo: l.invPortafolio,
+            child: Vacio(
+              titulo: l.invVacio,
+              detalle: l.invVacioSub,
+              icono: Icons.trending_up,
+              accion: FilledButton(
+                onPressed: () => _abrirPosicionInicial(context, ref),
+                child: Text(l.invYaTengo),
+              ),
+            ),
           ),
-        ),
+          if (aviso != null) aviso,
+        ],
       );
     }
 
@@ -68,25 +92,25 @@ class _Contenido extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         RejillaFichas(fichas: [
-          Ficha(etiqueta: 'Invertido', valor: plata(costo, moneda: moneda)),
-          Ficha(etiqueta: 'Vale hoy', valor: plata(valor, moneda: moneda)),
+          Ficha(etiqueta: l.invInvertido, valor: plata(costo, moneda: moneda)),
+          Ficha(etiqueta: l.invValeHoy, valor: plata(valor, moneda: moneda)),
           Ficha(
-            etiqueta: 'Ganancia',
+            etiqueta: l.invGanancia,
             valor: plata(ganancia, moneda: moneda),
             color: ganancia >= 0 ? t.bueno : t.critico,
           ),
           Ficha(
-            etiqueta: 'Rendimiento',
+            etiqueta: l.invRendimiento,
             valor: porcentajeConSigno(rendimiento),
             color: rendimiento >= 0 ? t.bueno : t.critico,
           ),
         ]),
         const SizedBox(height: 14),
         Bloque(
-          titulo: 'Posiciones',
+          titulo: l.invPosiciones,
           accion: TextButton.icon(
             icon: const Icon(Icons.add, size: 18),
-            label: const Text('Agregar'),
+            label: Text(l.invAgregar),
             onPressed: () => _abrirPosicionInicial(context, ref),
           ),
           child: Column(
@@ -104,7 +128,7 @@ class _Contenido extends ConsumerWidget {
                                 style: context.texto.bodyMedium
                                     ?.copyWith(color: t.tinta)),
                             Text(
-                              'Costo ${plata(p.costoTotal, moneda: p.moneda)}',
+                              l.invCosto(plata(p.costoTotal, moneda: p.moneda)),
                               style: context.texto.bodySmall,
                             ),
                           ],
@@ -131,7 +155,7 @@ class _Contenido extends ConsumerWidget {
         ),
         const SizedBox(height: 14),
         Bloque(
-          titulo: 'Distribucion',
+          titulo: l.invDistribucion,
           child: BarraApilada(
             porciones: [
               for (var i = 0; i < posiciones.length; i++)
@@ -143,6 +167,7 @@ class _Contenido extends ConsumerWidget {
             ],
           ),
         ),
+        if (aviso != null) aviso,
       ],
     );
   }
@@ -169,7 +194,8 @@ class _Estado extends ConsumerState<_FormularioPosicionInicial> {
   final _nombre = TextEditingController();
   final _invertido = TextEditingController();
   final _valorHoy = TextEditingController();
-  String _moneda = 'USD';
+  // Empieza en el libro que estas mirando: es donde la vas a buscar.
+  late String _moneda = ref.read(monedaProvider);
 
   @override
   void dispose() {
@@ -182,10 +208,10 @@ class _Estado extends ConsumerState<_FormularioPosicionInicial> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l = L10n.of(context);
 
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
@@ -204,29 +230,27 @@ class _Estado extends ConsumerState<_FormularioPosicionInicial> {
                 ),
               ),
               const SizedBox(height: 16),
-              Text('Ya tengo invertido', style: context.texto.titleMedium),
+              Text(l.invYaTengo, style: context.texto.titleMedium),
               const SizedBox(height: 4),
               Text(
-                'Sin reconstruir cada compra: solo cuanto pusiste y cuanto '
-                'vale hoy.',
+                l.invFormSub,
                 style: context.texto.bodySmall,
               ),
               const SizedBox(height: 18),
-
               TextField(
                 controller: _nombre,
-                decoration: const InputDecoration(
-                  labelText: 'Que es',
-                  hintText: 'Fondo Trii, acciones, depositos a plazo...',
+                decoration: InputDecoration(
+                  labelText: l.invQueEs,
+                  hintText: l.invQueEsHint,
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: _simbolo,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(
-                  labelText: 'Codigo corto',
-                  hintText: 'TRII, VOO, DPF...',
+                decoration: InputDecoration(
+                  labelText: l.invCodigo,
+                  hintText: 'TRII, VOO, DPF…',
                 ),
               ),
               const SizedBox(height: 12),
@@ -237,9 +261,7 @@ class _Estado extends ConsumerState<_FormularioPosicionInicial> {
                       controller: _invertido,
                       keyboardType:
                           const TextInputType.numberWithOptions(decimal: true),
-                      decoration: const InputDecoration(
-                        labelText: 'Cuanto pusiste',
-                      ),
+                      decoration: InputDecoration(labelText: l.invPusiste),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -248,9 +270,7 @@ class _Estado extends ConsumerState<_FormularioPosicionInicial> {
                       controller: _valorHoy,
                       keyboardType:
                           const TextInputType.numberWithOptions(decimal: true),
-                      decoration: const InputDecoration(
-                        labelText: 'Cuanto vale hoy',
-                      ),
+                      decoration: InputDecoration(labelText: l.invValeHoyForm),
                     ),
                   ),
                 ],
@@ -258,15 +278,15 @@ class _Estado extends ConsumerState<_FormularioPosicionInicial> {
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 initialValue: _moneda,
-                decoration: const InputDecoration(labelText: 'Moneda'),
-                items: const [
-                  DropdownMenuItem(value: 'USD', child: Text('Dolares')),
-                  DropdownMenuItem(value: 'PEN', child: Text('Soles')),
+                decoration: InputDecoration(labelText: l.invMoneda),
+                items: [
+                  DropdownMenuItem(value: 'PEN', child: Text(l.cajSoles)),
+                  DropdownMenuItem(value: 'USD', child: Text(l.cajDolares)),
                 ],
                 onChanged: (v) => setState(() => _moneda = v ?? _moneda),
               ),
               const SizedBox(height: 20),
-              FilledButton(onPressed: _guardar, child: const Text('Guardar')),
+              FilledButton(onPressed: _guardar, child: Text(l.invGuardar)),
             ],
           ),
         ),
@@ -282,16 +302,14 @@ class _Estado extends ConsumerState<_FormularioPosicionInicial> {
 
     if (simbolo.isEmpty || invertido <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Falta el codigo o el monto invertido.')),
+        SnackBar(content: Text(L10n.of(context).invFalta)),
       );
       return;
     }
 
     await ref.read(repositorioProvider).posicionInicial(
           simbolo: simbolo,
-          nombre: _nombre.text.trim().isEmpty
-              ? simbolo
-              : _nombre.text.trim(),
+          nombre: _nombre.text.trim().isEmpty ? simbolo : _nombre.text.trim(),
           invertido: invertido,
           valorHoy: valorHoy > 0 ? valorHoy : invertido,
           moneda: _moneda,

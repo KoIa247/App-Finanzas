@@ -4404,4 +4404,107 @@ class L10nEs extends L10n {
   @override
   String get onbPlanNota =>
       'El ingreso reparte tu plan en Base, Disfrute e Impulso. Lo ajustas cuando quieras desde Plan.';
+
+  @override
+  String get invPortafolio => 'Portafolio';
+
+  @override
+  String get invVacio => 'Todavía no registraste inversiones';
+
+  @override
+  String get invVacioSub =>
+      'Si ya tienes plata invertida, usa el botón de abajo: te pide cuánto pusiste y cuánto vale hoy, y listo. No necesitas reconstruir cada compra.';
+
+  @override
+  String get invYaTengo => 'Ya tengo invertido';
+
+  @override
+  String get invEnDolares => 'dólares';
+
+  @override
+  String get invEnSoles => 'soles';
+
+  @override
+  String invOtraMoneda(int n, String moneda) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'Tienes $n inversiones en $moneda: se ven en ese libro, con el botón de arriba.',
+      one:
+          'Tienes 1 inversión en $moneda: se ve en ese libro, con el botón de arriba.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invInvertido => 'Invertido';
+
+  @override
+  String get invValeHoy => 'Vale hoy';
+
+  @override
+  String get invGanancia => 'Ganancia';
+
+  @override
+  String get invRendimiento => 'Rendimiento';
+
+  @override
+  String get invPosiciones => 'Posiciones';
+
+  @override
+  String get invAgregar => 'Agregar';
+
+  @override
+  String invCosto(String monto) {
+    return 'Costo $monto';
+  }
+
+  @override
+  String get invDistribucion => 'Distribución';
+
+  @override
+  String get invFormSub =>
+      'Sin reconstruir cada compra: solo cuánto pusiste y cuánto vale hoy.';
+
+  @override
+  String get invQueEs => 'Qué es';
+
+  @override
+  String get invQueEsHint => 'Fondo Trii, acciones, depósitos a plazo…';
+
+  @override
+  String get invCodigo => 'Código corto';
+
+  @override
+  String get invPusiste => 'Cuánto pusiste';
+
+  @override
+  String get invValeHoyForm => 'Cuánto vale hoy';
+
+  @override
+  String get invMoneda => 'Moneda';
+
+  @override
+  String get invGuardar => 'Guardar';
+
+  @override
+  String get invFalta => 'Falta el código o el monto invertido.';
+
+  @override
+  String get errCargar => 'No se pudo cargar';
+
+  @override
+  String get errReintentar => 'Reintentar';
+
+  @override
+  String grafOtras(int n) {
+    return 'Otras $n';
+  }
+
+  @override
+  String get grafIngresos => 'Ingresos';
+
+  @override
+  String get grafGastos => 'Gastos';
 }

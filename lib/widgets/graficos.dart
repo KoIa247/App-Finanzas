@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../core/formato.dart';
 import '../core/tema.dart';
+import '../l10n/app_localizations.dart';
 
 /// Un trozo de un grafico.
 class Porcion {
@@ -134,7 +135,8 @@ class LeyendaDona extends StatelessWidget {
   Widget build(BuildContext context) {
     final total = porciones.fold<double>(0.0, (a, p) => a + p.valor);
     final visibles = porciones.take(maximo).toList();
-    final resto = porciones.skip(maximo).fold<double>(0.0, (a, p) => a + p.valor);
+    final resto =
+        porciones.skip(maximo).fold<double>(0.0, (a, p) => a + p.valor);
 
     return Column(
       children: [
@@ -148,7 +150,7 @@ class LeyendaDona extends StatelessWidget {
         if (resto > 0)
           _Fila(
             color: context.tokens.apagado,
-            etiqueta: 'Otras ${porciones.length - maximo}',
+            etiqueta: L10n.of(context).grafOtras(porciones.length - maximo),
             monto: resto,
             pct: total > 0 ? resto / total : 0,
           ),
@@ -188,8 +190,7 @@ class _Fila extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis),
           ),
-          Text(porcentaje(pct),
-              style: context.texto.bodySmall),
+          Text(porcentaje(pct), style: context.texto.bodySmall),
           const SizedBox(width: 12),
           SizedBox(
             width: 88,
@@ -257,8 +258,7 @@ class BarrasEvolucion extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               _Barra(
-                                  fraccion:
-                                      tope > 0 ? m.ingresos / tope : 0,
+                                  fraccion: tope > 0 ? m.ingresos / tope : 0,
                                   color: t.bueno),
                               const SizedBox(width: 2),
                               _Barra(
@@ -287,9 +287,9 @@ class BarrasEvolucion extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _Clave(color: t.bueno, texto: 'Ingresos'),
+            _Clave(color: t.bueno, texto: L10n.of(context).grafIngresos),
             const SizedBox(width: 18),
-            _Clave(color: t.serie[1], texto: 'Gastos'),
+            _Clave(color: t.serie[1], texto: L10n.of(context).grafGastos),
           ],
         ),
       ],
@@ -354,7 +354,8 @@ class BarraApilada extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final total = porciones.fold<double>(0.0, (a, p) => a + math.max(p.valor, 0));
+    final total =
+        porciones.fold<double>(0.0, (a, p) => a + math.max(p.valor, 0));
     if (total <= 0) {
       return Container(
         height: alto,
