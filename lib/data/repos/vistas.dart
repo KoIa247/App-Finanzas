@@ -587,6 +587,7 @@ class DatosMiDinero {
     required this.ciclos,
     required this.debito,
     required this.ajenas,
+    this.reservado = const {},
   });
 
   final String moneda;
@@ -599,6 +600,9 @@ class DatosMiDinero {
 
   /// Cuentas que operas pero no son tuyas.
   final int ajenas;
+
+  /// Lo reservado para metas en cada cuenta: sigue ahi, pero no esta libre.
+  final Map<String, double> reservado;
 
   List<SaldoCuenta> get inmediatas =>
       saldos.where((s) => !s.esTarjeta && !s.inmovilizada).toList();

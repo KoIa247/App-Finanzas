@@ -104,7 +104,8 @@ Future<void> abrirFormCuenta(
   required String moneda,
   bool tarjeta = false,
 }) =>
-    _hoja(context, _FormCuenta(previa: previa, moneda: moneda, tarjeta: tarjeta));
+    _hoja(
+        context, _FormCuenta(previa: previa, moneda: moneda, tarjeta: tarjeta));
 
 class _FormCuenta extends ConsumerStatefulWidget {
   const _FormCuenta({this.previa, required this.moneda, required this.tarjeta});
@@ -124,8 +125,11 @@ class _EstadoFormCuenta extends ConsumerState<_FormCuenta> {
   late final _u4 = TextEditingController(text: _p?.ultimos4 ?? '');
   final _saldo = TextEditingController();
   late final _linea = TextEditingController(
-      text: (_p?.lineaCredito ?? 0) > 0 ? _p!.lineaCredito.toStringAsFixed(0) : '');
-  late final _cierre = TextEditingController(text: _p?.diaCierre?.toString() ?? '');
+      text: (_p?.lineaCredito ?? 0) > 0
+          ? _p!.lineaCredito.toStringAsFixed(0)
+          : '');
+  late final _cierre =
+      TextEditingController(text: _p?.diaCierre?.toString() ?? '');
   late final _pago = TextEditingController(text: _p?.diaPago?.toString() ?? '');
   late String _tipo = _p?.tipo ??
       (widget.tarjeta ? TipoCuenta.tarjetaCredito : TipoCuenta.ahorros);
@@ -199,7 +203,8 @@ class _EstadoFormCuenta extends ConsumerState<_FormCuenta> {
   @override
   Widget build(BuildContext context) {
     final l = L10n.of(context);
-    final tipos = widget.tarjeta || (_p?.esTarjetaCredito ?? false) ||
+    final tipos = widget.tarjeta ||
+            (_p?.esTarjetaCredito ?? false) ||
             _p?.tipo == TipoCuenta.tarjetaDebito
         ? [TipoCuenta.tarjetaCredito, TipoCuenta.tarjetaDebito]
         : [
@@ -336,8 +341,10 @@ class _EstadoFormCuenta extends ConsumerState<_FormCuenta> {
         ),
         const SizedBox(height: 12),
         FilledButton(
-          onPressed: _nombre.text.trim().isEmpty || _guardando ? null : _guardar,
-          child: Text(_nombre.text.trim().isEmpty ? l.progPonleNombre : l.guardar),
+          onPressed:
+              _nombre.text.trim().isEmpty || _guardando ? null : _guardar,
+          child:
+              Text(_nombre.text.trim().isEmpty ? l.progPonleNombre : l.guardar),
         ),
       ],
     );
@@ -365,16 +372,18 @@ class _DetalleCuenta extends ConsumerWidget {
     final d = ref.watch(miDineroProvider).valueOrNull;
     final s = d?.saldos.where((x) => x.cuenta.id == id).firstOrNull;
     if (d == null || s == null) {
-      return const SizedBox(height: 200, child: Center(child: CircularProgressIndicator()));
+      return const SizedBox(
+          height: 200, child: Center(child: CircularProgressIndicator()));
     }
     final c = s.cuenta;
     final tapado = ref.watch(privacidadProvider);
     String p(double v) => plataQuiza(v, moneda: c.moneda, tapado: tapado);
     final tenue = t.tinta.withValues(alpha: 0.66);
     final verificado = s.desde.length > 10;
-    final movs = (ref.watch(movimientosDeCuentaProvider(id)).valueOrNull ?? const [])
-        .take(8)
-        .toList();
+    final movs =
+        (ref.watch(movimientosDeCuentaProvider(id)).valueOrNull ?? const [])
+            .take(8)
+            .toList();
 
     Widget fila(String a, String b, [String? nota]) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
@@ -470,6 +479,15 @@ class _DetalleCuenta extends ConsumerWidget {
             color: s.conocido ? t.tinta : t.aviso,
           ),
         ),
+        if (s.conocido && (d.reservado[id] ?? 0) > 0.004)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              '${l.mdReservado(p(d.reservado[id]!))} · '
+              '${l.mdLibreEnCuenta} ${p(s.saldo! - d.reservado[id]!)}',
+              style: TextStyle(fontSize: 12, color: t.impulso),
+            ),
+          ),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
@@ -483,12 +501,15 @@ class _DetalleCuenta extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Text(l.mdSinSaldoTexto,
-                      style: TextStyle(fontSize: 12.5, height: 1.45, color: tenue)),
+                      style: TextStyle(
+                          fontSize: 12.5, height: 1.45, color: tenue)),
                 )
               else ...[
                 if (s.desde.isNotEmpty)
                   fila(
-                    verificado ? l.mdSaldoVerificado(cuando) : l.mdSaldoInicial(cuando),
+                    verificado
+                        ? l.mdSaldoVerificado(cuando)
+                        : l.mdSaldoInicial(cuando),
                     p(s.inicial),
                   )
                 else
@@ -544,7 +565,8 @@ class _DetalleCuenta extends ConsumerWidget {
     );
   }
 
-  Future<void> _confirmar(BuildContext context, WidgetRef ref, SaldoCuenta s) async {
+  Future<void> _confirmar(
+      BuildContext context, WidgetRef ref, SaldoCuenta s) async {
     final l = L10n.of(context);
     final ctrl = TextEditingController(
         text: s.conocido ? s.saldo!.toStringAsFixed(2) : '');
@@ -652,15 +674,18 @@ class _EstadoMovimiento extends ConsumerState<_Movimiento> {
     setState(() => _guardando = true);
     final repo = ref.read(repositorioProvider);
     if (widget.pago) {
-      await repo.pagarTarjeta(origen: _c(_origen), tarjeta: _c(_destino), monto: v);
+      await repo.pagarTarjeta(
+          origen: _c(_origen), tarjeta: _c(_destino), monto: v);
     } else {
-      await repo.transferir(origen: _c(_origen), destino: _c(_destino), monto: v);
+      await repo.transferir(
+          origen: _c(_origen), destino: _c(_destino), monto: v);
     }
     ref.read(revisionProvider.notifier).refrescar();
     if (!mounted) return;
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(widget.pago ? l.mdPagoRegistrado : l.mdTransferenciaRegistrada),
+      content:
+          Text(widget.pago ? l.mdPagoRegistrado : l.mdTransferenciaRegistrada),
     ));
   }
 
@@ -724,7 +749,8 @@ class _EstadoMovimiento extends ConsumerState<_Movimiento> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(l.mdMismaCuenta,
-                style: TextStyle(color: context.tokens.critico, fontSize: 12.5)),
+                style:
+                    TextStyle(color: context.tokens.critico, fontSize: 12.5)),
           ),
         const SizedBox(height: 18),
         FilledButton(

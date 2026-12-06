@@ -84,8 +84,7 @@ class ReglasPilar {
     }
   }
 
-  String aConfig() =>
-      jsonEncode(ajustes.map((k, v) => MapEntry(k, v.clave)));
+  String aConfig() => jsonEncode(ajustes.map((k, v) => MapEntry(k, v.clave)));
 }
 
 /// Como piensas repartir tu ingreso del mes. Uno por libro.
@@ -193,8 +192,7 @@ class Equilibrio {
   bool excedido(Pilar p) => p != Pilar.impulso && usado(p) > planDe(p) + 0.005;
 
   /// Lo que falta aportar para cumplir Impulso. Nunca negativo.
-  double get impulsoPendiente =>
-      math.max(0, planDe(Pilar.impulso) - aportado);
+  double get impulsoPendiente => math.max(0, planDe(Pilar.impulso) - aportado);
 }
 
 /// Lo que hay en caja para limitar «Libre para ti».
@@ -203,6 +201,7 @@ class CajaLibre {
     required this.enBancos,
     this.deudaTarjetas = 0,
     this.porCobrar = 0,
+    this.reservado = 0,
   });
 
   /// En cuentas de uso inmediato.
@@ -211,6 +210,10 @@ class CajaLibre {
 
   /// Ingreso programado entre hoy y fin de mes.
   final double porCobrar;
+
+  /// Lo reservado para metas en esas cuentas: sigue ahi, pero ya tiene
+  /// destino.
+  final double reservado;
 }
 
 /// Por que «Libre para ti» quedo en rojo. Se nombra la causa mas grande.
@@ -254,13 +257,13 @@ class LibreParaTi {
       final impRest = math.max(0.0, impPlan - e.aportado);
       libreCaja = caja.enBancos +
           caja.porCobrar -
+          caja.reservado -
           caja.deudaTarjetas -
           baseRest -
           impRest;
     }
-    final libre = libreCaja != null && libreCaja < librePlan
-        ? libreCaja
-        : librePlan;
+    final libre =
+        libreCaja != null && libreCaja < librePlan ? libreCaja : librePlan;
 
     CausaDeficit? causa;
     var exceso = 0.0;
@@ -319,6 +322,5 @@ class LibreParaTi {
   double get reservado => baseReservado + impulsoReservado;
 
   /// Lo libre repartido entre los dias que quedan, hoy incluido.
-  double porDia(int diasRestantes) =>
-      libre / math.max(1, diasRestantes);
+  double porDia(int diasRestantes) => libre / math.max(1, diasRestantes);
 }

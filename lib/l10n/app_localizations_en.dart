@@ -2798,4 +2798,224 @@ class L10nEn extends L10n {
 
   @override
   String get mdTransferenciaRegistrada => 'Transfer recorded.';
+
+  @override
+  String metAlDia(String monto) {
+    return 'On track: $monto this month';
+  }
+
+  @override
+  String get metAlMes => 'Per month';
+
+  @override
+  String get metAnotado => 'Contribution noted.';
+
+  @override
+  String get metAportar => 'Contribute';
+
+  @override
+  String metAportarA(String meta) {
+    return 'Contribute to $meta';
+  }
+
+  @override
+  String metAportaste(String aportado, String plan) {
+    return 'You contributed $aportado of $plan';
+  }
+
+  @override
+  String get metAporte => 'Contribution';
+
+  @override
+  String get metAporteMovido => 'Contribution · moved to another account';
+
+  @override
+  String get metArchivar => 'Archive';
+
+  @override
+  String get metComoSeCompone => 'What it\'s made of';
+
+  @override
+  String metComposicion(String reservado, String aportado) {
+    return '$reservado set aside · $aportado contributed';
+  }
+
+  @override
+  String get metCreada => 'Goal created.';
+
+  @override
+  String get metCuanto => 'How much do you need?';
+
+  @override
+  String metDe(String monto) {
+    return 'of $monto';
+  }
+
+  @override
+  String metDeObjetivo(String ahorrado, String objetivo) {
+    return '$ahorrado of $objetivo';
+  }
+
+  @override
+  String get metEditar => 'Edit goal';
+
+  @override
+  String get metEn1Anio => 'In 1 year';
+
+  @override
+  String get metEn2Anios => 'In 2 years';
+
+  @override
+  String get metEn6Meses => 'In 6 months';
+
+  @override
+  String get metEnCuenta => 'In account';
+
+  @override
+  String metEsteMesLlevas(String monto) {
+    return '$monto so far this month';
+  }
+
+  @override
+  String get metGuardada => 'Goal saved.';
+
+  @override
+  String get metHacerPrincipal => 'Make it the main one';
+
+  @override
+  String get metIdeaCasa => 'A home';
+
+  @override
+  String get metIdeaEmergencia => 'Emergency fund';
+
+  @override
+  String get metIdeaEquipo => 'New laptop';
+
+  @override
+  String get metIdeaViaje => 'Trip';
+
+  @override
+  String get metIdeas => 'Ideas';
+
+  @override
+  String metImpulsoDe(String mes) {
+    return '$mes Boost';
+  }
+
+  @override
+  String get metLiberar => 'Release';
+
+  @override
+  String get metLogradas => 'Achieved';
+
+  @override
+  String get metModoAnotar => 'Just note it';
+
+  @override
+  String get metModoAnotarSinCuentas =>
+      'We\'ll note it as a contribution. Once you add your accounts you can set it aside in one.';
+
+  @override
+  String get metModoAnotarTexto =>
+      'We note it as a contribution without touching your accounts: you already moved it yourself.';
+
+  @override
+  String get metModoMover => 'Move';
+
+  @override
+  String get metModoMoverTexto =>
+      'We record a transfer between your accounts and count it as a contribution.';
+
+  @override
+  String get metModoReservar => 'Set aside';
+
+  @override
+  String get metModoReservarTexto =>
+      'The money stays in your account but now has a purpose: it no longer counts as free.';
+
+  @override
+  String get metMovido => 'Contribution moved.';
+
+  @override
+  String get metMovimientos => 'History';
+
+  @override
+  String get metNombreHint => 'What are you saving for?';
+
+  @override
+  String metNotaPorMes(String monto, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months',
+      one: '1 month',
+    );
+    return 'That\'s $monto a month for $_temp0.';
+  }
+
+  @override
+  String get metNotaSinFecha => 'Without a date, you go at your own pace.';
+
+  @override
+  String get metNotaSinMonto =>
+      'Add an amount and we\'ll tell you how much to set aside each month.';
+
+  @override
+  String get metNueva => 'New goal';
+
+  @override
+  String get metNuevaSub =>
+      'Give it a name, an amount and, if you like, a date.';
+
+  @override
+  String get metParaCuando => 'By when?';
+
+  @override
+  String metParaSalto(String monto) {
+    return '$monto to the next leap';
+  }
+
+  @override
+  String get metPorPrioridad => 'By priority';
+
+  @override
+  String get metReserva => 'Set aside';
+
+  @override
+  String get metReservado => 'Set aside for your goal.';
+
+  @override
+  String get metReservadoT => 'Set aside';
+
+  @override
+  String get metSalioDeCuentas => 'Already left your accounts';
+
+  @override
+  String get metSigueEnCuentas => 'Still in your accounts';
+
+  @override
+  String get metSinAporteMes => 'No contribution yet this month';
+
+  @override
+  String get metSinFecha => 'No date';
+
+  @override
+  String get metSinMetasTexto =>
+      'A goal gives what you set aside a purpose. Start with one.';
+
+  @override
+  String metTeFalta(String monto) {
+    return '$monto to go this month';
+  }
+
+  @override
+  String get metTusOtras => 'Your other goals';
+
+  @override
+  String mdReservado(String monto) {
+    return '$monto set aside for goals';
+  }
+
+  @override
+  String get mdLibreEnCuenta => 'Free';
 }

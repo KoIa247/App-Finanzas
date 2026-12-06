@@ -2247,5 +2247,162 @@
   },
   "mdMismaCuenta": "Elige dos cuentas distintas.",
   "mdPagoRegistrado": "Pago registrado.",
-  "mdTransferenciaRegistrada": "Transferencia registrada."
+  "mdTransferenciaRegistrada": "Transferencia registrada.",
+  "metAlDia": "Al día: este mes llevas {monto}",
+  "@metAlDia": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "metAlMes": "Al mes",
+  "metAnotado": "Aporte anotado.",
+  "metAportar": "Aportar",
+  "metAportarA": "Aportar a {meta}",
+  "@metAportarA": {
+    "placeholders": {
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "metAportaste": "Aportaste {aportado} de {plan}",
+  "@metAportaste": {
+    "placeholders": {
+      "aportado": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "metAporte": "Aporte",
+  "metAporteMovido": "Aporte · movido a otra cuenta",
+  "metArchivar": "Archivar",
+  "metComoSeCompone": "Cómo se compone",
+  "metComposicion": "{reservado} reservado · {aportado} aportado",
+  "@metComposicion": {
+    "placeholders": {
+      "reservado": {
+        "type": "String"
+      },
+      "aportado": {
+        "type": "String"
+      }
+    }
+  },
+  "metCreada": "Meta creada.",
+  "metCuanto": "¿Cuánto necesitas?",
+  "metDe": "de {monto}",
+  "@metDe": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "metDeObjetivo": "{ahorrado} de {objetivo}",
+  "@metDeObjetivo": {
+    "placeholders": {
+      "ahorrado": {
+        "type": "String"
+      },
+      "objetivo": {
+        "type": "String"
+      }
+    }
+  },
+  "metEditar": "Editar meta",
+  "metEn1Anio": "En 1 año",
+  "metEn2Anios": "En 2 años",
+  "metEn6Meses": "En 6 meses",
+  "metEnCuenta": "En la cuenta",
+  "metEsteMesLlevas": "Este mes llevas {monto}",
+  "@metEsteMesLlevas": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "metGuardada": "Meta guardada.",
+  "metHacerPrincipal": "Hacer principal",
+  "metIdeaCasa": "Casa propia",
+  "metIdeaEmergencia": "Fondo de emergencia",
+  "metIdeaEquipo": "Laptop nueva",
+  "metIdeaViaje": "Viaje",
+  "metIdeas": "Ideas",
+  "metImpulsoDe": "Impulso de {mes}",
+  "@metImpulsoDe": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "metLiberar": "Liberar",
+  "metLogradas": "Logradas",
+  "metModoAnotar": "Solo anotar",
+  "metModoAnotarSinCuentas": "Lo anotamos como aporte. Cuando agregues tus cuentas podrás reservarlo en una.",
+  "metModoAnotarTexto": "Lo anotamos como aporte sin tocar tus cuentas: ya lo moviste por tu lado.",
+  "metModoMover": "Mover",
+  "metModoMoverTexto": "Registramos una transferencia entre tus cuentas y la contamos como aporte.",
+  "metModoReservar": "Reservar",
+  "metModoReservarTexto": "La plata se queda en tu cuenta, pero ya tiene destino: deja de contar como libre.",
+  "metMovido": "Aporte movido.",
+  "metMovimientos": "Movimientos",
+  "metNombreHint": "¿Para qué ahorras?",
+  "metNotaPorMes": "Son {monto} al mes durante {n, plural, =1{1 mes} other{{n} meses}}.",
+  "@metNotaPorMes": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metNotaSinFecha": "Sin fecha, avanzas a tu ritmo.",
+  "metNotaSinMonto": "Ponle un monto y te decimos cuánto apartar al mes.",
+  "metNueva": "Nueva meta",
+  "metNuevaSub": "Ponle nombre, monto y, si quieres, una fecha.",
+  "metParaCuando": "¿Para cuándo?",
+  "metParaSalto": "Faltan {monto} para el próximo salto",
+  "@metParaSalto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "metPorPrioridad": "Por prioridad",
+  "metReserva": "Reserva",
+  "metReservado": "Reservado para tu meta.",
+  "metReservadoT": "Reservado",
+  "metSalioDeCuentas": "Ya salió de tus cuentas",
+  "metSigueEnCuentas": "Sigue en tus cuentas",
+  "metSinAporteMes": "Este mes todavía no aportas",
+  "metSinFecha": "Sin fecha",
+  "metSinMetasTexto": "Una meta le da destino a lo que apartas. Empieza con una.",
+  "metTeFalta": "Te faltan {monto} este mes",
+  "@metTeFalta": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "metTusOtras": "Tus otras metas",
+  "mdReservado": "{monto} reservado para metas",
+  "@mdReservado": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "mdLibreEnCuenta": "Libre"
 }

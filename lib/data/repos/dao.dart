@@ -488,16 +488,21 @@ class Dao {
   }
 
   /// Lo aportado por meta, en total y en un periodo, de una sola pasada.
-  Future<({Map<String, double> total, Map<String, double> periodo})>
-      aportesPorMeta(String moneda, String periodo) async {
+  Future<
+      ({
+        Map<String, double> total,
+        Map<String, double> periodo,
+        Map<String, double> reservado,
+      })> aportesPorMeta(String moneda, String periodo) async {
     final d = await _db;
     final filas = await d.rawQuery(
-      'SELECT meta_id, periodo, SUM(importe) AS suma '
-      'FROM aportes_meta WHERE moneda = ? GROUP BY meta_id, periodo',
+      'SELECT meta_id, periodo, tipo, SUM(importe) AS suma '
+      'FROM aportes_meta WHERE moneda = ? GROUP BY meta_id, periodo, tipo',
       [moneda],
     );
     final total = <String, double>{};
     final delMes = <String, double>{};
+    final reservado = <String, double>{};
     for (final f in filas) {
       final id = (f['meta_id'] ?? '') as String;
       final suma = (f['suma'] as num?)?.toDouble() ?? 0;
@@ -505,8 +510,26 @@ class Dao {
       if (f['periodo'] == periodo) {
         delMes[id] = (delMes[id] ?? 0) + suma;
       }
+      if (f['tipo'] == TipoAporte.reserva.valor) {
+        reservado[id] = (reservado[id] ?? 0) + suma;
+      }
     }
-    return (total: total, periodo: delMes);
+    return (total: total, periodo: delMes, reservado: reservado);
+  }
+
+  /// Lo reservado para metas activas en cada cuenta.
+  Future<Map<String, double>> reservadoPorCuenta() async {
+    final d = await _db;
+    final filas = await d.rawQuery(
+      'SELECT a.cuenta_id, SUM(a.importe) AS suma FROM aportes_meta a '
+      'JOIN metas m ON m.id = a.meta_id '
+      "WHERE a.tipo = 'RESERVA' AND a.cuenta_id != '' AND m.activa = 1 "
+      'GROUP BY a.cuenta_id',
+    );
+    return {
+      for (final f in filas)
+        (f['cuenta_id'] ?? '') as String: (f['suma'] as num?)?.toDouble() ?? 0,
+    };
   }
 
   Future<List<AporteMeta>> aportesDe(String metaId) async {
@@ -631,7 +654,9 @@ class Dao {
     for (final p in precios.map(PrecioDeseo.fromMap)) {
       porDeseo.putIfAbsent(p.deseoId, () => []).add(p);
     }
-    return [for (final f in filas) Deseo.fromMap(f, porDeseo[f['id']] ?? const [])];
+    return [
+      for (final f in filas) Deseo.fromMap(f, porDeseo[f['id']] ?? const [])
+    ];
   }
 
   Future<void> guardarDeseo(Deseo x) async {

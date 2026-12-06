@@ -71,6 +71,10 @@ class Repositorio {
     // La caja: lo de uso inmediato con saldo conocido, la deuda de las
     // tarjetas y el ingreso programado que llega antes de fin de mes.
     final s = await saldosDe(moneda);
+    final reservas = await dao.reservadoPorCuenta();
+    final reservadoCtas = s.saldos
+        .where((x) => !x.esTarjeta && !x.inmovilizada)
+        .fold(0.0, (a, x) => a + (reservas[x.cuenta.id] ?? 0));
     final hayCaja = s.saldos.any((x) => !x.esTarjeta && !x.inmovilizada) &&
         s.saldos
             .where((x) => !x.esTarjeta && !x.inmovilizada)
@@ -107,6 +111,7 @@ class Repositorio {
               enBancos: s.patrimonio.inmediato,
               deudaTarjetas: s.patrimonio.deudaTarjetas,
               porCobrar: redondear(porCobrar),
+              reservado: redondear(reservadoCtas),
             )
           : null,
     );
@@ -685,11 +690,9 @@ class Repositorio {
     var prestado = false;
     if (limite <= 0 && !actual) {
       final hoy = await plan(periodoActual(), moneda);
-      limite = hoy.categorias
-              .where((x) => x.categoria == cat)
-              .firstOrNull
-              ?.limite ??
-          0;
+      limite =
+          hoy.categorias.where((x) => x.categoria == cat).firstOrNull?.limite ??
+              0;
       prestado = limite > 0;
     }
 
@@ -803,6 +806,7 @@ class Repositorio {
               c.tipo == TipoCuenta.tarjetaDebito)
           .toList(),
       ajenas: todas.where((c) => !c.esPropia && c.activa).length,
+      reservado: await dao.reservadoPorCuenta(),
     );
   }
 
@@ -816,7 +820,7 @@ class Repositorio {
       );
 
   /// Una transferencia entre tus cuentas: no es ingreso ni gasto.
-  Future<void> transferir({
+  Future<Movimiento> transferir({
     required Cuenta origen,
     required Cuenta destino,
     required double monto,
@@ -1218,6 +1222,7 @@ class Repositorio {
               meta: m,
               ahorrado: redondear(aportes.total[m.id] ?? 0),
               aportadoEnPeriodo: redondear(aportes.periodo[m.id] ?? 0),
+              reservado: redondear(aportes.reservado[m.id] ?? 0),
             ))
         .toList();
 
@@ -1230,14 +1235,30 @@ class Repositorio {
   }
 
   /// Anota un aporte. No toca el presupuesto: sale del ahorro del mes.
+  ///
+  /// Tres maneras, como en el prototipo:
+  /// - [reservaEn]: la plata se queda en esa cuenta, apartada. No cambia el
+  ///   saldo ni el patrimonio; deja de contar como libre.
+  /// - [desde] y [hacia]: se movio a otra cuenta tuya. Se registra la
+  ///   transferencia.
+  /// - Sin cuenta: solo se anota, como antes.
   Future<void> aportarAMeta({
     required String metaId,
     required double importe,
     required String moneda,
     String? fecha,
     String notas = '',
+    Cuenta? reservaEn,
+    Cuenta? desde,
+    Cuenta? hacia,
   }) async {
     final f = fecha ?? hoyLima();
+    var movId = '';
+    if (desde != null && hacia != null) {
+      final m = await transferir(
+          origen: desde, destino: hacia, monto: importe, fecha: f);
+      movId = m.id;
+    }
     await dao.aportarAMeta(AporteMeta(
       id: 'ap_${DateTime.now().microsecondsSinceEpoch}',
       metaId: metaId,
@@ -1245,8 +1266,29 @@ class Repositorio {
       importe: redondear(importe),
       moneda: moneda,
       notas: notas,
+      tipo: reservaEn != null ? TipoAporte.reserva : TipoAporte.aporte,
+      cuentaId: reservaEn?.id ?? desde?.id ?? '',
+      movimientoId: movId,
     ));
   }
+
+  /// Libera una reserva: la plata vuelve a estar libre en su cuenta y deja
+  /// de contar para la meta. Un aporte movido no se deshace aqui: la
+  /// transferencia fue real.
+  Future<void> borrarAporte(String id) => dao.borrarAporte(id);
+
+  Future<List<AporteMeta>> aportesDe(String metaId) => dao.aportesDe(metaId);
+
+  /// La meta pasa a ser «tu proximo salto»: la primera de la lista.
+  Future<void> hacerPrincipal(Meta m, List<Meta> todas) async {
+    final minimo =
+        todas.fold<int>(m.orden, (a, x) => x.orden < a ? x.orden : a);
+    await dao.guardarMeta(m.copyWith(orden: minimo - 1));
+  }
+
+  Future<void> guardarMeta(Meta m) => dao.guardarMeta(m);
+
+  Future<void> archivarMeta(String id) => dao.archivarMeta(id);
 
   Future<Meta> crearMeta({
     required String nombre,

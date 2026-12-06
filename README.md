@@ -268,7 +268,7 @@ La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP 
 | **Inicio** | «Libre para ti», tu equilibrio entre Base, Disfrute e Impulso, lo que necesita tu atencion y tu proxima meta. |
 | **Actividad** | El historial del mes, con busqueda y filtros. |
 | **Plan** | «Este mes»: presupuesto disponible, tu equilibrio con el detalle de cada pilar (y el boton para mudar una categoria entre Base y Disfrute) y los limites por categoria. «Historial»: doce meses, los meses que se salen de la curva y cada anio. «Calendario»: los proximos 30 dias con lo que programaste (sueldo, alquiler, aportes a metas), las suscripciones y los vencimientos de tarjeta, dia por dia y con lo que te quedaria. «Asi cerraras tu mes»: el gasto estimado al cierre con su rango, el grafico dia a dia, como cerraria cada pilar, un simulador de «que pasaria si» y la explicacion de la cuenta. «Deseos» (arriba a la derecha): lo que quieres comprar, con los precios que anotas, un precio objetivo, un plan de compra, su impacto en tu presupuesto y «Ya lo compre». LEEP no consulta tiendas: los precios los anotas tu. |
-| **Metas** | Cada una con su anillo, su plazo y su aporte de un toque. |
+| **Metas** | La principal arriba, con su camino de nenufares (un salto por cada cuarta parte), el Impulso del mes y las demas por prioridad. Se aporta de tres maneras: reservar (la plata se queda en su cuenta pero deja de estar libre), mover (una transferencia entre tus cuentas) o solo anotar. |
 | **Mi dinero** | El patrimonio neto del libro (de uso inmediato, inmovilizado, inversiones, menos la deuda de tarjetas) y Cuentas, Tarjetas e Inversiones. Cada cuenta tiene su saldo y cada tarjeta su deuda, con transferir, pagar tarjeta y confirmar saldo. |
 
 | Donde nacen | |
@@ -288,8 +288,10 @@ categoria; Impulso, de los aportes a metas e inversiones. El ingreso y el
 reparto (50 · 30 · 20 de fabrica) se fijan por libro desde Inicio y se guardan
 en `config`.
 
-El prototipo ademas limita la cifra por la caja (saldo en bancos menos tarjetas
-y reservas). Esa mitad espera a que Mi dinero calcule saldos por cuenta.
+Y la limita por la caja: lo que hay en las cuentas de uso inmediato, mas el
+ingreso programado que llega antes de fin de mes, menos la deuda de tarjetas,
+lo reservado para metas y lo que falta de Base e Impulso. Manda la menor de las
+dos.
 
 ## Idiomas
 
@@ -324,6 +326,9 @@ Cubren lo que de verdad se puede romper sin que nadie se de cuenta:
 - **`clasificador_test.dart`** — que "Google Workspace" le gane al comodin
   "GOOGLE", que YouTube Premium caiga en Streaming, y que **ir al supermercado
   todos los meses no sea una suscripcion**.
+- **`equilibrio_test.dart`** y **`metas_test.dart`** — «Libre para ti» con y
+  sin caja, que una reserva para una meta deje de estar libre, y el proximo
+  salto del camino de nenufares.
 - **`cuentas_ajenas_test.dart`** — las tres direcciones del dinero ajeno, que
   la marca sobreviva a desactivar la cuenta, que un retiro en cajero no se
   confunda con un traslado, y las huellas de deduplicacion.

@@ -17,7 +17,7 @@ class BaseDatos {
 
   static final BaseDatos instancia = BaseDatos._();
 
-  static const int _version = 8;
+  static const int _version = 9;
 
   Database? _db;
 
@@ -64,6 +64,7 @@ class BaseDatos {
     if (desde < 6) await _v6Metas(d);
     if (desde < 7) await _v7Programados(d);
     if (desde < 8) await _v8Deseos(d);
+    if (desde < 9) await _v9ReservasDeMetas(d);
   }
 
   /// v3: las categorias pasan a los colores de Leep.
@@ -109,6 +110,20 @@ class BaseDatos {
         whereArgs: ['Cafeteria', '#9E4420']);
 
     await b.commit(noResult: true);
+  }
+
+  /// v9: un aporte a una meta puede ser una reserva (la plata se queda en su
+  /// cuenta, apartada) o un aporte de verdad (salio de una cuenta). Se
+  /// guarda de que cuenta y, si se movio, la transferencia que lo hizo.
+  ///
+  /// Lo anterior queda como aporte sin cuenta: es lo que era.
+  Future<void> _v9ReservasDeMetas(Database d) async {
+    await d.execute(
+        "ALTER TABLE aportes_meta ADD COLUMN tipo TEXT DEFAULT 'APORTE'");
+    await d.execute(
+        "ALTER TABLE aportes_meta ADD COLUMN cuenta_id TEXT DEFAULT ''");
+    await d.execute(
+        "ALTER TABLE aportes_meta ADD COLUMN movimiento_id TEXT DEFAULT ''");
   }
 
   /// v8: la lista de deseos y los precios que se anotan de cada producto.
@@ -443,7 +458,10 @@ class BaseDatos {
         periodo  TEXT NOT NULL,
         importe  REAL NOT NULL DEFAULT 0,
         moneda   TEXT NOT NULL DEFAULT 'PEN',
-        notas    TEXT DEFAULT ''
+        notas    TEXT DEFAULT '',
+        tipo          TEXT DEFAULT 'APORTE',
+        cuenta_id     TEXT DEFAULT '',
+        movimiento_id TEXT DEFAULT ''
       )
     ''');
 
@@ -629,10 +647,24 @@ class BaseDatos {
   Future<void> reiniciar() async {
     final d = await db;
     final tablas = [
-      'movimientos', 'cuentas', 'categorias', 'reglas', 'remitentes',
-      'presupuesto', 'metas', 'aportes_meta', 'inversiones', 'activos',
-      'plantillas_ingreso', 'programados', 'deseos', 'deseo_precios',
-      'patrimonio', 'tipo_cambio', 'config', 'log',
+      'movimientos',
+      'cuentas',
+      'categorias',
+      'reglas',
+      'remitentes',
+      'presupuesto',
+      'metas',
+      'aportes_meta',
+      'inversiones',
+      'activos',
+      'plantillas_ingreso',
+      'programados',
+      'deseos',
+      'deseo_precios',
+      'patrimonio',
+      'tipo_cambio',
+      'config',
+      'log',
     ];
     final b = d.batch();
     for (final t in tablas) {

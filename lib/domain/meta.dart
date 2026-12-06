@@ -102,6 +102,23 @@ class Meta {
       );
 }
 
+/// Como se aparto la plata de un aporte.
+enum TipoAporte {
+  /// Salio de una cuenta (o se anoto sin cuenta, como antes).
+  aporte('APORTE'),
+
+  /// Se queda en su cuenta, apartada para la meta: no cambia el saldo, pero
+  /// ya no esta libre.
+  reserva('RESERVA');
+
+  const TipoAporte(this.valor);
+
+  final String valor;
+
+  static TipoAporte desde(Object? v) =>
+      v == 'RESERVA' ? TipoAporte.reserva : TipoAporte.aporte;
+}
+
 /// Un aporte a una meta. Se guardan uno por uno y no como un saldo: asi la
 /// pantalla puede decir cuanto pusiste este mes y una correccion no se lleva
 /// por delante el historial.
@@ -113,6 +130,9 @@ class AporteMeta {
     required this.importe,
     this.moneda = 'PEN',
     this.notas = '',
+    this.tipo = TipoAporte.aporte,
+    this.cuentaId = '',
+    this.movimientoId = '',
   });
 
   final String id;
@@ -121,6 +141,15 @@ class AporteMeta {
   final double importe;
   final String moneda;
   final String notas;
+  final TipoAporte tipo;
+
+  /// En una reserva, la cuenta donde queda. En un aporte, de donde salio.
+  final String cuentaId;
+
+  /// La transferencia que lo movio, si se movio.
+  final String movimientoId;
+
+  bool get esReserva => tipo == TipoAporte.reserva;
 
   String get periodo => periodoDe(fecha);
 
@@ -132,6 +161,9 @@ class AporteMeta {
         'importe': importe,
         'moneda': moneda,
         'notas': notas,
+        'tipo': tipo.valor,
+        'cuenta_id': cuentaId,
+        'movimiento_id': movimientoId,
       };
 
   static AporteMeta fromMap(Map<String, Object?> m) => AporteMeta(
@@ -141,6 +173,9 @@ class AporteMeta {
         importe: (m['importe'] as num?)?.toDouble() ?? 0,
         moneda: (m['moneda'] ?? 'PEN') as String,
         notas: (m['notas'] ?? '') as String,
+        tipo: TipoAporte.desde(m['tipo']),
+        cuentaId: (m['cuenta_id'] ?? '') as String,
+        movimientoId: (m['movimiento_id'] ?? '') as String,
       );
 }
 
@@ -150,6 +185,7 @@ class AvanceMeta {
     required this.meta,
     required this.ahorrado,
     required this.aportadoEnPeriodo,
+    this.reservado = 0,
   });
 
   final Meta meta;
@@ -159,6 +195,22 @@ class AvanceMeta {
 
   /// Lo aportado en el mes que se esta mirando.
   final double aportadoEnPeriodo;
+
+  /// De lo ahorrado, lo que sigue en tus cuentas como reserva.
+  final double reservado;
+
+  /// De lo ahorrado, lo que salio de tus cuentas (o se anoto asi).
+  double get aportado => ahorrado - reservado;
+
+  /// El proximo salto: la siguiente cuarta parte del objetivo.
+  double get proximoHito {
+    if (meta.objetivo <= 0 || cumplida) return meta.objetivo;
+    final siguiente = ((porcentaje * 4).floor() + 1) / 4;
+    return meta.objetivo * siguiente.clamp(0.25, 1.0);
+  }
+
+  double get paraProximoSalto =>
+      (proximoHito - ahorrado).clamp(0, double.infinity);
 
   double get falta => (meta.objetivo - ahorrado).clamp(0, double.infinity);
 

@@ -81,7 +81,8 @@ void main() {
       aportado: 900,
     );
 
-    test('reserva el plan de Base e Impulso y resta lo gastado en Disfrute', () {
+    test('reserva el plan de Base e Impulso y resta lo gastado en Disfrute',
+        () {
       final l = LibreParaTi.de(e);
       expect(l.libre, closeTo(205.10, 0.001));
       expect(l.reservado, closeTo(2900 + 1160, 0.001));
@@ -117,6 +118,22 @@ void main() {
       expect(e3.excedido(Pilar.impulso), isFalse);
       expect(l.libre, closeTo(5800 - 2900 - 3000 - 1740, 0.001));
       expect(l.causa, CausaDeficit.impulso);
+    });
+
+    test('lo reservado para metas deja de estar libre en la caja', () {
+      // Base pide 174 mas e Impulso 260 mas: la caja deja 1000 - 434.
+      final sin = LibreParaTi.de(e, caja: const CajaLibre(enBancos: 1000));
+      expect(sin.libreCaja, closeTo(566, 0.001));
+      expect(sin.libre, closeTo(205.10, 0.001));
+      expect(sin.porCaja, isFalse);
+
+      // Con 500 reservados, la caja manda.
+      final con = LibreParaTi.de(
+        e,
+        caja: const CajaLibre(enBancos: 1000, reservado: 500),
+      );
+      expect(con.libre, closeTo(66, 0.001));
+      expect(con.porCaja, isTrue);
     });
 
     test('dias restantes nunca divide por cero', () {

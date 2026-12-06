@@ -92,5 +92,66 @@ void main() {
       expect(a.periodo, '2026-10');
       expect(a.toMap()['periodo'], '2026-10');
     });
+
+    test('una fila vieja, sin tipo, se lee como aporte', () {
+      final a = AporteMeta.fromMap(const {
+        'id': 'a1',
+        'meta_id': 'm1',
+        'fecha': '2026-10-05',
+        'importe': 100,
+      });
+      expect(a.tipo, TipoAporte.aporte);
+      expect(a.esReserva, isFalse);
+      expect(a.cuentaId, '');
+    });
+
+    test('una reserva guarda su cuenta y vuelve igual', () {
+      const a = AporteMeta(
+        id: 'a2',
+        metaId: 'm1',
+        fecha: '2026-10-05',
+        importe: 300,
+        tipo: TipoAporte.reserva,
+        cuentaId: 'c1',
+      );
+      final b = AporteMeta.fromMap(a.toMap());
+      expect(b.esReserva, isTrue);
+      expect(b.cuentaId, 'c1');
+    });
+  });
+
+  group('el camino de nenufares', () {
+    test('el proximo salto es la siguiente cuarta parte', () {
+      final a = avance(objetivo: 4000, ahorrado: 1240);
+      expect(a.proximoHito, 2000);
+      expect(a.paraProximoSalto, 760);
+    });
+
+    test('sin ahorro, el primer salto es el 25 %', () {
+      final a = avance(objetivo: 4000);
+      expect(a.proximoHito, 1000);
+      expect(a.paraProximoSalto, 1000);
+    });
+
+    test('justo en un hito, apunta al siguiente', () {
+      final a = avance(objetivo: 4000, ahorrado: 2000);
+      expect(a.proximoHito, 3000);
+    });
+
+    test('cumplida, no queda salto', () {
+      final a = avance(objetivo: 4000, ahorrado: 4200);
+      expect(a.proximoHito, 4000);
+      expect(a.paraProximoSalto, 0);
+    });
+
+    test('lo ahorrado se parte en reservado y aportado', () {
+      final a = AvanceMeta(
+        meta: meta(),
+        ahorrado: 1000,
+        aportadoEnPeriodo: 0,
+        reservado: 350,
+      );
+      expect(a.aportado, 650);
+    });
   });
 }

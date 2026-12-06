@@ -544,16 +544,25 @@ class TarjetaInsight extends StatelessWidget {
 
 /// La fila compacta que Plan e Inicio muestran con el insight mas
 /// importante. Abre el centro de Insights.
+///
+/// Con [tipos], solo cuentan los insights de esos tipos (Metas muestra los
+/// de ahorro).
 class FilaInsight extends ConsumerWidget {
-  const FilaInsight({super.key});
+  const FilaInsight({super.key, this.tipos});
+
+  final Set<TipoInsight>? tipos;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final d = ref.watch(insightsProvider).valueOrNull;
     if (d == null) return const SizedBox.shrink();
     final r = insightsDe(context, d, tapado: ref.watch(privacidadProvider));
-    if (r.activos.isEmpty) return const SizedBox.shrink();
-    final i = r.activos.first;
+    final activos = [
+      for (final x in r.activos)
+        if (tipos == null || tipos!.contains(x.tipo)) x,
+    ];
+    if (activos.isEmpty) return const SizedBox.shrink();
+    final i = activos.first;
     final l = L10n.of(context);
     final t = context.tokens;
     final (fondo, tinta) = coloresTono(context, i.tono);

@@ -4345,6 +4345,372 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Transferencia registrada.'**
   String get mdTransferenciaRegistrada;
+
+  /// No description provided for @metAlDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Al día: este mes llevas {monto}'**
+  String metAlDia(String monto);
+
+  /// No description provided for @metAlMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Al mes'**
+  String get metAlMes;
+
+  /// No description provided for @metAnotado.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte anotado.'**
+  String get metAnotado;
+
+  /// No description provided for @metAportar.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportar'**
+  String get metAportar;
+
+  /// No description provided for @metAportarA.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportar a {meta}'**
+  String metAportarA(String meta);
+
+  /// No description provided for @metAportaste.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportaste {aportado} de {plan}'**
+  String metAportaste(String aportado, String plan);
+
+  /// No description provided for @metAporte.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte'**
+  String get metAporte;
+
+  /// No description provided for @metAporteMovido.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte · movido a otra cuenta'**
+  String get metAporteMovido;
+
+  /// No description provided for @metArchivar.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivar'**
+  String get metArchivar;
+
+  /// No description provided for @metComoSeCompone.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se compone'**
+  String get metComoSeCompone;
+
+  /// No description provided for @metComposicion.
+  ///
+  /// In es, this message translates to:
+  /// **'{reservado} reservado · {aportado} aportado'**
+  String metComposicion(String reservado, String aportado);
+
+  /// No description provided for @metCreada.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta creada.'**
+  String get metCreada;
+
+  /// No description provided for @metCuanto.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto necesitas?'**
+  String get metCuanto;
+
+  /// No description provided for @metDe.
+  ///
+  /// In es, this message translates to:
+  /// **'de {monto}'**
+  String metDe(String monto);
+
+  /// No description provided for @metDeObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'{ahorrado} de {objetivo}'**
+  String metDeObjetivo(String ahorrado, String objetivo);
+
+  /// No description provided for @metEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar meta'**
+  String get metEditar;
+
+  /// No description provided for @metEn1Anio.
+  ///
+  /// In es, this message translates to:
+  /// **'En 1 año'**
+  String get metEn1Anio;
+
+  /// No description provided for @metEn2Anios.
+  ///
+  /// In es, this message translates to:
+  /// **'En 2 años'**
+  String get metEn2Anios;
+
+  /// No description provided for @metEn6Meses.
+  ///
+  /// In es, this message translates to:
+  /// **'En 6 meses'**
+  String get metEn6Meses;
+
+  /// No description provided for @metEnCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'En la cuenta'**
+  String get metEnCuenta;
+
+  /// No description provided for @metEsteMesLlevas.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes llevas {monto}'**
+  String metEsteMesLlevas(String monto);
+
+  /// No description provided for @metGuardada.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta guardada.'**
+  String get metGuardada;
+
+  /// No description provided for @metHacerPrincipal.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer principal'**
+  String get metHacerPrincipal;
+
+  /// No description provided for @metIdeaCasa.
+  ///
+  /// In es, this message translates to:
+  /// **'Casa propia'**
+  String get metIdeaCasa;
+
+  /// No description provided for @metIdeaEmergencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo de emergencia'**
+  String get metIdeaEmergencia;
+
+  /// No description provided for @metIdeaEquipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Laptop nueva'**
+  String get metIdeaEquipo;
+
+  /// No description provided for @metIdeaViaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Viaje'**
+  String get metIdeaViaje;
+
+  /// No description provided for @metIdeas.
+  ///
+  /// In es, this message translates to:
+  /// **'Ideas'**
+  String get metIdeas;
+
+  /// No description provided for @metImpulsoDe.
+  ///
+  /// In es, this message translates to:
+  /// **'Impulso de {mes}'**
+  String metImpulsoDe(String mes);
+
+  /// No description provided for @metLiberar.
+  ///
+  /// In es, this message translates to:
+  /// **'Liberar'**
+  String get metLiberar;
+
+  /// No description provided for @metLogradas.
+  ///
+  /// In es, this message translates to:
+  /// **'Logradas'**
+  String get metLogradas;
+
+  /// No description provided for @metModoAnotar.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo anotar'**
+  String get metModoAnotar;
+
+  /// No description provided for @metModoAnotarSinCuentas.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo anotamos como aporte. Cuando agregues tus cuentas podrás reservarlo en una.'**
+  String get metModoAnotarSinCuentas;
+
+  /// No description provided for @metModoAnotarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo anotamos como aporte sin tocar tus cuentas: ya lo moviste por tu lado.'**
+  String get metModoAnotarTexto;
+
+  /// No description provided for @metModoMover.
+  ///
+  /// In es, this message translates to:
+  /// **'Mover'**
+  String get metModoMover;
+
+  /// No description provided for @metModoMoverTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Registramos una transferencia entre tus cuentas y la contamos como aporte.'**
+  String get metModoMoverTexto;
+
+  /// No description provided for @metModoReservar.
+  ///
+  /// In es, this message translates to:
+  /// **'Reservar'**
+  String get metModoReservar;
+
+  /// No description provided for @metModoReservarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'La plata se queda en tu cuenta, pero ya tiene destino: deja de contar como libre.'**
+  String get metModoReservarTexto;
+
+  /// No description provided for @metMovido.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte movido.'**
+  String get metMovido;
+
+  /// No description provided for @metMovimientos.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos'**
+  String get metMovimientos;
+
+  /// No description provided for @metNombreHint.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para qué ahorras?'**
+  String get metNombreHint;
+
+  /// No description provided for @metNotaPorMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Son {monto} al mes durante {n, plural, =1{1 mes} other{{n} meses}}.'**
+  String metNotaPorMes(String monto, int n);
+
+  /// No description provided for @metNotaSinFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha, avanzas a tu ritmo.'**
+  String get metNotaSinFecha;
+
+  /// No description provided for @metNotaSinMonto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle un monto y te decimos cuánto apartar al mes.'**
+  String get metNotaSinMonto;
+
+  /// No description provided for @metNueva.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva meta'**
+  String get metNueva;
+
+  /// No description provided for @metNuevaSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle nombre, monto y, si quieres, una fecha.'**
+  String get metNuevaSub;
+
+  /// No description provided for @metParaCuando.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para cuándo?'**
+  String get metParaCuando;
+
+  /// No description provided for @metParaSalto.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan {monto} para el próximo salto'**
+  String metParaSalto(String monto);
+
+  /// No description provided for @metPorPrioridad.
+  ///
+  /// In es, this message translates to:
+  /// **'Por prioridad'**
+  String get metPorPrioridad;
+
+  /// No description provided for @metReserva.
+  ///
+  /// In es, this message translates to:
+  /// **'Reserva'**
+  String get metReserva;
+
+  /// No description provided for @metReservado.
+  ///
+  /// In es, this message translates to:
+  /// **'Reservado para tu meta.'**
+  String get metReservado;
+
+  /// No description provided for @metReservadoT.
+  ///
+  /// In es, this message translates to:
+  /// **'Reservado'**
+  String get metReservadoT;
+
+  /// No description provided for @metSalioDeCuentas.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya salió de tus cuentas'**
+  String get metSalioDeCuentas;
+
+  /// No description provided for @metSigueEnCuentas.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue en tus cuentas'**
+  String get metSigueEnCuentas;
+
+  /// No description provided for @metSinAporteMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes todavía no aportas'**
+  String get metSinAporteMes;
+
+  /// No description provided for @metSinFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha'**
+  String get metSinFecha;
+
+  /// No description provided for @metSinMetasTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Una meta le da destino a lo que apartas. Empieza con una.'**
+  String get metSinMetasTexto;
+
+  /// No description provided for @metTeFalta.
+  ///
+  /// In es, this message translates to:
+  /// **'Te faltan {monto} este mes'**
+  String metTeFalta(String monto);
+
+  /// No description provided for @metTusOtras.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus otras metas'**
+  String get metTusOtras;
+
+  /// No description provided for @mdReservado.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} reservado para metas'**
+  String mdReservado(String monto);
+
+  /// No description provided for @mdLibreEnCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Libre'**
+  String get mdLibreEnCuenta;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

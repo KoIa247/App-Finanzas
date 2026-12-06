@@ -73,10 +73,7 @@ class PantallaMiDinero extends ConsumerWidget {
                 const SizedBox(height: 18),
                 _Caras(cara),
                 const SizedBox(height: 16),
-                if (cara == CaraMiDinero.cuentas)
-                  _Cuentas(d)
-                else
-                  _Tarjetas(d),
+                if (cara == CaraMiDinero.cuentas) _Cuentas(d) else _Tarjetas(d),
                 if (d.ajenas > 0) ...[
                   const SizedBox(height: 14),
                   Text(
@@ -280,7 +277,8 @@ class _FilaHero extends StatelessWidget {
               texto,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11.5, color: ink.withValues(alpha: 0.85)),
+              style:
+                  TextStyle(fontSize: 11.5, color: ink.withValues(alpha: 0.85)),
             ),
           ),
           Text(
@@ -376,7 +374,9 @@ class _Acciones extends ConsumerWidget {
       children: [
         accion(Icons.swap_horiz_rounded, l.mdTransferir,
             cuentas.length < 2 ? null : () => abrirTransferir(context, d)),
-        accion(Icons.credit_card_rounded, l.mdPagarTarjeta,
+        accion(
+            Icons.credit_card_rounded,
+            l.mdPagarTarjeta,
             d.tarjetas.isEmpty || cuentas.isEmpty
                 ? null
                 : () => abrirPagoTarjeta(context, d)),
@@ -403,15 +403,19 @@ class InsigniaBanco extends StatelessWidget {
   static (String, Color) estilo(Cuenta c) {
     final b = c.banco.toUpperCase();
     if (b.contains('BCP')) return ('BCP', const Color(0xFF1F4FA0));
-    if (b.contains('INTERBANK') || b == 'IBK') return ('IBK', const Color(0xFF1E8C57));
+    if (b.contains('INTERBANK') || b == 'IBK') {
+      return ('IBK', const Color(0xFF1E8C57));
+    }
     if (b.contains('BBVA')) return ('BBVA', const Color(0xFF072146));
     if (b.contains('SCOTIA')) return ('SCO', const Color(0xFFC8102E));
     if (b.contains('BANBIF')) return ('BIF', const Color(0xFF0060A9));
     if (b.contains('PICHINCHA')) return ('PCH', const Color(0xFFB8900C));
     if (b.contains('YAPE')) return ('YAPE', const Color(0xFF742284));
     final s = b.replaceAll(RegExp(r'[^A-Z]'), '');
-    return (s.isEmpty ? '•' : s.substring(0, math.min(3, s.length)),
-        const Color(0xFF33383A));
+    return (
+      s.isEmpty ? '•' : s.substring(0, math.min(3, s.length)),
+      const Color(0xFF33383A)
+    );
   }
 
   @override
@@ -512,7 +516,9 @@ class _Cuentas extends ConsumerWidget {
               children: [
                 for (final (i, s) in xs.indexed) ...[
                   if (i > 0) const DivisorLista(),
-                  _FilaCuenta(s, moneda: d.moneda),
+                  _FilaCuenta(s,
+                      moneda: d.moneda,
+                      reservado: d.reservado[s.cuenta.id] ?? 0),
                 ],
               ],
             ),
@@ -553,10 +559,13 @@ class _Cuentas extends ConsumerWidget {
 }
 
 class _FilaCuenta extends ConsumerWidget {
-  const _FilaCuenta(this.s, {required this.moneda});
+  const _FilaCuenta(this.s, {required this.moneda, this.reservado = 0});
 
   final SaldoCuenta s;
   final String moneda;
+
+  /// Lo reservado para metas en esta cuenta.
+  final double reservado;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -600,6 +609,23 @@ class _FilaCuenta extends ConsumerWidget {
                       color: t.tinta.withValues(alpha: 0.6),
                     ),
                   ),
+                  if (reservado > 0.004)
+                    Row(
+                      children: [
+                        Icon(Icons.lock_outline_rounded,
+                            size: 11, color: t.impulso),
+                        const SizedBox(width: 3),
+                        Flexible(
+                          child: Text(
+                            l.mdReservado(plataQuiza(reservado,
+                                moneda: moneda, tapado: tapado)),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 11, color: t.impulso),
+                          ),
+                        ),
+                      ],
+                    ),
                 ],
               ),
             ),
@@ -642,9 +668,7 @@ class _FilaCuenta extends ConsumerWidget {
                       '${v > 0 ? '+' : '−'}${plataQuiza(v.abs(), moneda: moneda, tapado: tapado)}',
                       style: TextStyle(
                         fontSize: 11,
-                        color: v > 0
-                            ? t.bueno
-                            : t.tinta.withValues(alpha: 0.6),
+                        color: v > 0 ? t.bueno : t.tinta.withValues(alpha: 0.6),
                       ),
                     ),
                 ],
@@ -659,7 +683,8 @@ class _FilaCuenta extends ConsumerWidget {
 }
 
 class _Vacio extends StatelessWidget {
-  const _Vacio({required this.texto, required this.boton, required this.alTocar});
+  const _Vacio(
+      {required this.texto, required this.boton, required this.alTocar});
 
   final String texto;
   final String boton;
@@ -794,10 +819,12 @@ class _TarjetaCredito extends ConsumerWidget {
     final ciclo = d.ciclos[c.id];
     final deuda = s.saldo ?? 0;
     String p(double v) => plataQuiza(v, moneda: d.moneda, tapado: tapado);
-    final uso = c.lineaCredito > 0 ? (deuda / c.lineaCredito).clamp(0.0, 1.0) : 0.0;
+    final uso =
+        c.lineaCredito > 0 ? (deuda / c.lineaCredito).clamp(0.0, 1.0) : 0.0;
     final pago = ciclo?.proximoPago;
     final hoy = DateTime.now();
-    final dias = pago?.difference(DateTime(hoy.year, hoy.month, hoy.day)).inDays;
+    final dias =
+        pago?.difference(DateTime(hoy.year, hoy.month, hoy.day)).inDays;
     const crema = Color(0xFFF5EAD8);
 
     return Column(
@@ -904,7 +931,8 @@ class _TarjetaCredito extends ConsumerWidget {
                 Text(
                   l.mdLineaLibre(p(c.lineaCredito - deuda), p(c.lineaCredito)),
                   style: TextStyle(
-                      fontSize: 11.5, color: Colors.white.withValues(alpha: 0.75)),
+                      fontSize: 11.5,
+                      color: Colors.white.withValues(alpha: 0.75)),
                 ),
               ],
               if (pago != null) ...[
@@ -943,7 +971,8 @@ class _TarjetaCredito extends ConsumerWidget {
                       onPressed: () => abrirCuenta(context, s),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white,
-                        side: BorderSide(color: Colors.white.withValues(alpha: 0.45)),
+                        side: BorderSide(
+                            color: Colors.white.withValues(alpha: 0.45)),
                       ),
                       child: Text(l.mdVerDetalle),
                     ),
