@@ -3502,4 +3502,228 @@ class L10nEn extends L10n {
 
   @override
   String get regOtro => 'Other';
+
+  @override
+  String catIntro(int n) {
+    return 'There are $n groups with their built-in subcategories. You can create your own and decide which category each one belongs to.';
+  }
+
+  @override
+  String get catCrear => 'Create';
+
+  @override
+  String get catNotaReglas =>
+      'When you correct a transaction\'s category, the correction is saved as a rule — even if you created the category yourself.';
+
+  @override
+  String get catQueCrear => 'What do you want to create?';
+
+  @override
+  String get catPrincipal => 'Main category';
+
+  @override
+  String get catPrincipalTexto => 'A new group, with its own budget limit';
+
+  @override
+  String get catSub => 'Subcategory';
+
+  @override
+  String get catSubTexto => 'A part inside a category you choose';
+
+  @override
+  String catPartes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n parts',
+      one: '1 part',
+      zero: 'no parts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catSinPartes => 'It has no parts yet.';
+
+  @override
+  String get catEditarGrupo => 'Edit category';
+
+  @override
+  String get catEditarSub => 'Edit subcategory';
+
+  @override
+  String get catEmojiTexto =>
+      'Tap the circle and type any emoji from your keyboard.';
+
+  @override
+  String get catFaltaSub => 'Choose its category and give it a name.';
+
+  @override
+  String get catFaltaNombre => 'Give it a name.';
+
+  @override
+  String catQuitarTitulo(String nombre) {
+    return 'Remove “$nombre”?';
+  }
+
+  @override
+  String get catQuitarTexto =>
+      'It stops showing up when choosing a category. Transactions that already use it don\'t change.';
+
+  @override
+  String get catQuitar => 'Remove';
+
+  @override
+  String get catQuitarSub => 'Remove this subcategory';
+
+  @override
+  String get catSubNueva => 'New subcategory';
+
+  @override
+  String get catGrupoNuevo => 'New category';
+
+  @override
+  String get catPaso1 => '1 · Which main category it belongs to';
+
+  @override
+  String get catPaso2 => '2 · What it\'s called';
+
+  @override
+  String get catPaso3 => '3 · Its emoji';
+
+  @override
+  String get catSubHint => 'Bakery, parking, vet…';
+
+  @override
+  String get catColorDelGrupo =>
+      'The color comes from the main category, so parts of the same group read together in the budget.';
+
+  @override
+  String get catCrearSub => 'Create subcategory';
+
+  @override
+  String get catCrearGrupo => 'Create category';
+
+  @override
+  String get catComoSeLlama => 'What it\'s called';
+
+  @override
+  String get catGrupoHint => 'Pets, Studies, Kids…';
+
+  @override
+  String get catRenombrarNota =>
+      'If you rename it, the change reaches the transactions, rules and limits that already used it.';
+
+  @override
+  String get catSuEmoji => 'Its emoji';
+
+  @override
+  String get catSuColor => 'Its color';
+
+  @override
+  String get catMasColores => 'More colors';
+
+  @override
+  String get catMenosColores => 'Fewer colors';
+
+  @override
+  String get subVacioTitulo => 'No subscriptions detected yet';
+
+  @override
+  String get subVacioTexto =>
+      'The same charge needs to repeat for a few months with the same amount around the same day. Sync your email and check back in a couple of months.';
+
+  @override
+  String get subTodas => 'All';
+
+  @override
+  String get subActivas => 'Active';
+
+  @override
+  String get subPuedeQueNo => 'Maybe gone';
+
+  @override
+  String get subNota =>
+      'They come from looking at your charges: one that stops charging disappears on its own. To add one, open its transaction and turn on “It\'s a subscription”. If the charge is already recorded as a transaction, it isn\'t counted again.';
+
+  @override
+  String get subFijo => 'Fixed every month';
+
+  @override
+  String subActivasN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n active',
+      one: '1 active',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subAlAnio => 'projected per year';
+
+  @override
+  String get subProximo => 'next charge';
+
+  @override
+  String subProximoDe(String nombre) {
+    return 'next: $nombre';
+  }
+
+  @override
+  String subDia(int d) {
+    return 'Day $d';
+  }
+
+  @override
+  String get subOrigenTuya => 'Yours';
+
+  @override
+  String get subOrigenRegla => 'By rule';
+
+  @override
+  String get subOrigenDetectada => 'Detected';
+
+  @override
+  String subMensualDia(int d) {
+    return 'Monthly · day ~$d';
+  }
+
+  @override
+  String subUltimo(String fecha) {
+    return 'Last charge $fecha';
+  }
+
+  @override
+  String subAlAnioDe(String monto) {
+    return '$monto a year';
+  }
+
+  @override
+  String subSinCobrar(int n) {
+    return '$n days without a charge';
+  }
+
+  @override
+  String subCargos(int cargos, int meses) {
+    return '$cargos charges over $meses months';
+  }
+
+  @override
+  String get subVerCobros => 'See its charges';
+
+  @override
+  String get subNoEs => 'Not a subscription';
+
+  @override
+  String get subYaNoLaTengo => 'I don\'t have it anymore';
+
+  @override
+  String subYaNoCuenta(String nombre) {
+    return '$nombre no longer counts as a subscription.';
+  }
+
+  @override
+  String get actEsSuscripcion => 'It\'s a subscription';
 }

@@ -115,6 +115,12 @@ class _Detalle extends ConsumerWidget {
             .de(m.categoria, m.subcategoria)
         : null;
 
+    // Si su comercio ya figura entre las suscripciones, sea porque se detecto
+    // o porque alguien lo marco.
+    final esSuscripcion = esGasto &&
+        (ref.watch(suscripcionesProvider).valueOrNull ?? const [])
+            .any((s) => mismoComercio(s.comercio, m.comercio));
+
     final medio = [
       if (cuenta != null) cuenta.nombre else if (m.banco.isNotEmpty) m.banco,
       if (cuenta != null && cuenta.ultimos4.isNotEmpty)
@@ -322,6 +328,20 @@ class _Detalle extends ConsumerWidget {
           if (m.nroOperacion.isNotEmpty)
             fila(l.actOperacion, valor(m.nroOperacion)),
           if (m.recurrente) fila(l.actRecurrente, valor(l.actSi)),
+          if (esGasto && m.comercio.trim().isNotEmpty)
+            fila(
+              l.actEsSuscripcion,
+              Switch(
+                value: esSuscripcion,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                onChanged: (v) async {
+                  await ref
+                      .read(repositorioProvider)
+                      .marcarSuscripcion(m.comercio, esta: v);
+                  ref.read(revisionProvider.notifier).refrescar();
+                },
+              ),
+            ),
         ]),
         if (m.notas.isNotEmpty || m.motivoRevision.isNotEmpty) ...[
           const SizedBox(height: 14),
@@ -359,3 +379,6 @@ class _Detalle extends ConsumerWidget {
     );
   }
 }
+
+bool mismoComercio(String a, String b) =>
+    a.trim().toUpperCase() == b.trim().toUpperCase();

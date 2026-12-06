@@ -370,6 +370,33 @@ class Dao {
     });
   }
 
+  /// Renombra un grupo entero y le cambia el color. Arrastra el nombre a
+  /// todo lo que lo usaba, incluidos los limites puestos al grupo completo.
+  Future<void> renombrarGrupo({
+    required String antes,
+    required String nuevo,
+    required String color,
+  }) async {
+    final d = await _db;
+    await d.transaction((tx) async {
+      await tx.update(
+        'categorias',
+        {'categoria': nuevo, 'color': color},
+        where: 'categoria = ?',
+        whereArgs: [antes],
+      );
+      if (antes == nuevo) return;
+      for (final tabla in ['movimientos', 'reglas', 'presupuesto']) {
+        await tx.update(
+          tabla,
+          {'categoria': nuevo},
+          where: 'categoria = ?',
+          whereArgs: [antes],
+        );
+      }
+    });
+  }
+
   Future<void> eliminarCategoria(String categoria, String subcategoria) async {
     final d = await _db;
     await d.delete(

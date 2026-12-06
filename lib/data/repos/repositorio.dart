@@ -955,6 +955,22 @@ class Repositorio {
   /// La clave de `config` donde se guardan los pilares que el usuario movio.
   static const clavePilares = 'pilares';
 
+  /// Renombra un grupo de categorias y le cambia el color. Lo que el
+  /// usuario habia decidido sobre sus pilares sigue al nuevo nombre.
+  Future<void> renombrarGrupo({
+    required String antes,
+    required String nuevo,
+    required String color,
+  }) async {
+    await dao.renombrarGrupo(antes: antes, nuevo: nuevo, color: color);
+    if (antes == nuevo) return;
+    final config = await dao.config();
+    final reglas = ReglasPilar.desdeConfig(config[clavePilares]);
+    if (reglas.ajustes.isEmpty) return;
+    await dao.guardarConfig(
+        clavePilares, reglas.renombrarGrupo(antes, nuevo).aConfig());
+  }
+
   Future<void> guardarPlanEquilibrio(String moneda, PlanEquilibrio p) async {
     await dao.guardarConfig(
         PlanEquilibrio.claveIngreso(moneda), redondear(p.ingreso).toString());

@@ -2659,5 +2659,152 @@
   "regAlquiler": "Alquiler",
   "regFreelance": "Freelance",
   "regReembolso": "Reembolso",
-  "regOtro": "Otro"
+  "regOtro": "Otro",
+  "catIntro": "Vienen {n} grupos con sus subcategorías de fábrica. Puedes crear las tuyas y decidir a qué categoría pertenece cada parte.",
+  "@catIntro": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "catCrear": "Crear",
+  "catNotaReglas": "Cuando corriges la categoría de un movimiento, esa corrección se guarda como regla — también si la categoría la creaste tú.",
+  "catQueCrear": "¿Qué quieres crear?",
+  "catPrincipal": "Categoría principal",
+  "catPrincipalTexto": "Un grupo nuevo, con su límite en el presupuesto",
+  "catSub": "Subcategoría",
+  "catSubTexto": "Una parte dentro de una categoría que tú eliges",
+  "catPartes": "{n, plural, =0{sin partes} =1{1 parte} other{{n} partes}}",
+  "@catPartes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "catSinPartes": "Todavía no tiene partes.",
+  "catEditarGrupo": "Editar categoría",
+  "catEditarSub": "Editar subcategoría",
+  "catEmojiTexto": "Toca el círculo y escribe el emoji que quieras desde tu teclado.",
+  "catFaltaSub": "Elige su categoría y ponle nombre.",
+  "catFaltaNombre": "Ponle un nombre.",
+  "catQuitarTitulo": "¿Quitar «{nombre}»?",
+  "@catQuitarTitulo": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "catQuitarTexto": "Deja de aparecer al elegir una categoría. Los movimientos que ya la usan no cambian.",
+  "catQuitar": "Quitar",
+  "catQuitarSub": "Quitar esta subcategoría",
+  "catSubNueva": "Nueva subcategoría",
+  "catGrupoNuevo": "Nueva categoría",
+  "catPaso1": "1 · A qué categoría principal pertenece",
+  "catPaso2": "2 · Cómo se llama",
+  "catPaso3": "3 · Su emoji",
+  "catSubHint": "Panadería, cochera, veterinaria…",
+  "catColorDelGrupo": "El color lo pone la categoría principal: así las partes de un mismo grupo se leen juntas en el presupuesto.",
+  "catCrearSub": "Crear subcategoría",
+  "catCrearGrupo": "Crear categoría",
+  "catComoSeLlama": "Cómo se llama",
+  "catGrupoHint": "Mascota, Estudios, Chibolos…",
+  "catRenombrarNota": "Si le cambias el nombre, el cambio llega a los movimientos, reglas y límites que ya la usaban.",
+  "catSuEmoji": "Su emoji",
+  "catSuColor": "Su color",
+  "catMasColores": "Más colores",
+  "catMenosColores": "Menos colores",
+  "subVacioTitulo": "Todavía no detectamos suscripciones",
+  "subVacioTexto": "Hace falta que un mismo cargo se repita unos meses con el mismo monto y cerca del mismo día. Sincroniza el correo y vuelve en un par de meses.",
+  "subTodas": "Todas",
+  "subActivas": "Activas",
+  "subPuedeQueNo": "Puede que ya no",
+  "subNota": "Salen de mirar tus cobros: una que deja de cobrarse deja de aparecer sola. Para sumar una, abre su movimiento y marca «Es una suscripción». Si el cobro ya está registrado como movimiento, no se suma otra vez.",
+  "subFijo": "Fijo cada mes",
+  "subActivasN": "{n, plural, =1{1 activa} other{{n} activas}}",
+  "@subActivasN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "subAlAnio": "proyectado al año",
+  "subProximo": "próximo cobro",
+  "subProximoDe": "próximo: {nombre}",
+  "@subProximoDe": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "subDia": "Día {d}",
+  "@subDia": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "subOrigenTuya": "Tuya",
+  "subOrigenRegla": "Por regla",
+  "subOrigenDetectada": "Detectada",
+  "subMensualDia": "Mensual · día ~{d}",
+  "@subMensualDia": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "subUltimo": "Último cobro {fecha}",
+  "@subUltimo": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "subAlAnioDe": "{monto} al año",
+  "@subAlAnioDe": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "subSinCobrar": "{n} días sin cobrarte",
+  "@subSinCobrar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "subCargos": "{cargos} cobros en {meses} meses",
+  "@subCargos": {
+    "placeholders": {
+      "cargos": {
+        "type": "int"
+      },
+      "meses": {
+        "type": "int"
+      }
+    }
+  },
+  "subVerCobros": "Ver sus cobros",
+  "subNoEs": "No es suscripción",
+  "subYaNoLaTengo": "Ya no la tengo",
+  "subYaNoCuenta": "{nombre} ya no cuenta como suscripción.",
+  "@subYaNoCuenta": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "actEsSuscripcion": "Es una suscripción"
 }

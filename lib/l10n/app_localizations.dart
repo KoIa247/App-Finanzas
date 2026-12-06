@@ -5551,6 +5551,366 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Otro'**
   String get regOtro;
+
+  /// No description provided for @catIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Vienen {n} grupos con sus subcategorías de fábrica. Puedes crear las tuyas y decidir a qué categoría pertenece cada parte.'**
+  String catIntro(int n);
+
+  /// No description provided for @catCrear.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear'**
+  String get catCrear;
+
+  /// No description provided for @catNotaReglas.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando corriges la categoría de un movimiento, esa corrección se guarda como regla — también si la categoría la creaste tú.'**
+  String get catNotaReglas;
+
+  /// No description provided for @catQueCrear.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué quieres crear?'**
+  String get catQueCrear;
+
+  /// No description provided for @catPrincipal.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría principal'**
+  String get catPrincipal;
+
+  /// No description provided for @catPrincipalTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Un grupo nuevo, con su límite en el presupuesto'**
+  String get catPrincipalTexto;
+
+  /// No description provided for @catSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Subcategoría'**
+  String get catSub;
+
+  /// No description provided for @catSubTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Una parte dentro de una categoría que tú eliges'**
+  String get catSubTexto;
+
+  /// No description provided for @catPartes.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =0{sin partes} =1{1 parte} other{{n} partes}}'**
+  String catPartes(int n);
+
+  /// No description provided for @catSinPartes.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tiene partes.'**
+  String get catSinPartes;
+
+  /// No description provided for @catEditarGrupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar categoría'**
+  String get catEditarGrupo;
+
+  /// No description provided for @catEditarSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar subcategoría'**
+  String get catEditarSub;
+
+  /// No description provided for @catEmojiTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el círculo y escribe el emoji que quieras desde tu teclado.'**
+  String get catEmojiTexto;
+
+  /// No description provided for @catFaltaSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige su categoría y ponle nombre.'**
+  String get catFaltaSub;
+
+  /// No description provided for @catFaltaNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle un nombre.'**
+  String get catFaltaNombre;
+
+  /// No description provided for @catQuitarTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar «{nombre}»?'**
+  String catQuitarTitulo(String nombre);
+
+  /// No description provided for @catQuitarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja de aparecer al elegir una categoría. Los movimientos que ya la usan no cambian.'**
+  String get catQuitarTexto;
+
+  /// No description provided for @catQuitar.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get catQuitar;
+
+  /// No description provided for @catQuitarSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar esta subcategoría'**
+  String get catQuitarSub;
+
+  /// No description provided for @catSubNueva.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva subcategoría'**
+  String get catSubNueva;
+
+  /// No description provided for @catGrupoNuevo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva categoría'**
+  String get catGrupoNuevo;
+
+  /// No description provided for @catPaso1.
+  ///
+  /// In es, this message translates to:
+  /// **'1 · A qué categoría principal pertenece'**
+  String get catPaso1;
+
+  /// No description provided for @catPaso2.
+  ///
+  /// In es, this message translates to:
+  /// **'2 · Cómo se llama'**
+  String get catPaso2;
+
+  /// No description provided for @catPaso3.
+  ///
+  /// In es, this message translates to:
+  /// **'3 · Su emoji'**
+  String get catPaso3;
+
+  /// No description provided for @catSubHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Panadería, cochera, veterinaria…'**
+  String get catSubHint;
+
+  /// No description provided for @catColorDelGrupo.
+  ///
+  /// In es, this message translates to:
+  /// **'El color lo pone la categoría principal: así las partes de un mismo grupo se leen juntas en el presupuesto.'**
+  String get catColorDelGrupo;
+
+  /// No description provided for @catCrearSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear subcategoría'**
+  String get catCrearSub;
+
+  /// No description provided for @catCrearGrupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear categoría'**
+  String get catCrearGrupo;
+
+  /// No description provided for @catComoSeLlama.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se llama'**
+  String get catComoSeLlama;
+
+  /// No description provided for @catGrupoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Mascota, Estudios, Chibolos…'**
+  String get catGrupoHint;
+
+  /// No description provided for @catRenombrarNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Si le cambias el nombre, el cambio llega a los movimientos, reglas y límites que ya la usaban.'**
+  String get catRenombrarNota;
+
+  /// No description provided for @catSuEmoji.
+  ///
+  /// In es, this message translates to:
+  /// **'Su emoji'**
+  String get catSuEmoji;
+
+  /// No description provided for @catSuColor.
+  ///
+  /// In es, this message translates to:
+  /// **'Su color'**
+  String get catSuColor;
+
+  /// No description provided for @catMasColores.
+  ///
+  /// In es, this message translates to:
+  /// **'Más colores'**
+  String get catMasColores;
+
+  /// No description provided for @catMenosColores.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos colores'**
+  String get catMenosColores;
+
+  /// No description provided for @subVacioTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no detectamos suscripciones'**
+  String get subVacioTitulo;
+
+  /// No description provided for @subVacioTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Hace falta que un mismo cargo se repita unos meses con el mismo monto y cerca del mismo día. Sincroniza el correo y vuelve en un par de meses.'**
+  String get subVacioTexto;
+
+  /// No description provided for @subTodas.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get subTodas;
+
+  /// No description provided for @subActivas.
+  ///
+  /// In es, this message translates to:
+  /// **'Activas'**
+  String get subActivas;
+
+  /// No description provided for @subPuedeQueNo.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede que ya no'**
+  String get subPuedeQueNo;
+
+  /// No description provided for @subNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Salen de mirar tus cobros: una que deja de cobrarse deja de aparecer sola. Para sumar una, abre su movimiento y marca «Es una suscripción». Si el cobro ya está registrado como movimiento, no se suma otra vez.'**
+  String get subNota;
+
+  /// No description provided for @subFijo.
+  ///
+  /// In es, this message translates to:
+  /// **'Fijo cada mes'**
+  String get subFijo;
+
+  /// No description provided for @subActivasN.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 activa} other{{n} activas}}'**
+  String subActivasN(int n);
+
+  /// No description provided for @subAlAnio.
+  ///
+  /// In es, this message translates to:
+  /// **'proyectado al año'**
+  String get subAlAnio;
+
+  /// No description provided for @subProximo.
+  ///
+  /// In es, this message translates to:
+  /// **'próximo cobro'**
+  String get subProximo;
+
+  /// No description provided for @subProximoDe.
+  ///
+  /// In es, this message translates to:
+  /// **'próximo: {nombre}'**
+  String subProximoDe(String nombre);
+
+  /// No description provided for @subDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Día {d}'**
+  String subDia(int d);
+
+  /// No description provided for @subOrigenTuya.
+  ///
+  /// In es, this message translates to:
+  /// **'Tuya'**
+  String get subOrigenTuya;
+
+  /// No description provided for @subOrigenRegla.
+  ///
+  /// In es, this message translates to:
+  /// **'Por regla'**
+  String get subOrigenRegla;
+
+  /// No description provided for @subOrigenDetectada.
+  ///
+  /// In es, this message translates to:
+  /// **'Detectada'**
+  String get subOrigenDetectada;
+
+  /// No description provided for @subMensualDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensual · día ~{d}'**
+  String subMensualDia(int d);
+
+  /// No description provided for @subUltimo.
+  ///
+  /// In es, this message translates to:
+  /// **'Último cobro {fecha}'**
+  String subUltimo(String fecha);
+
+  /// No description provided for @subAlAnioDe.
+  ///
+  /// In es, this message translates to:
+  /// **'{monto} al año'**
+  String subAlAnioDe(String monto);
+
+  /// No description provided for @subSinCobrar.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} días sin cobrarte'**
+  String subSinCobrar(int n);
+
+  /// No description provided for @subCargos.
+  ///
+  /// In es, this message translates to:
+  /// **'{cargos} cobros en {meses} meses'**
+  String subCargos(int cargos, int meses);
+
+  /// No description provided for @subVerCobros.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver sus cobros'**
+  String get subVerCobros;
+
+  /// No description provided for @subNoEs.
+  ///
+  /// In es, this message translates to:
+  /// **'No es suscripción'**
+  String get subNoEs;
+
+  /// No description provided for @subYaNoLaTengo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya no la tengo'**
+  String get subYaNoLaTengo;
+
+  /// No description provided for @subYaNoCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'{nombre} ya no cuenta como suscripción.'**
+  String subYaNoCuenta(String nombre);
+
+  /// No description provided for @actEsSuscripcion.
+  ///
+  /// In es, this message translates to:
+  /// **'Es una suscripción'**
+  String get actEsSuscripcion;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

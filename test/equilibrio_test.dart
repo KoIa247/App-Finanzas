@@ -140,4 +140,18 @@ void main() {
       expect(LibreParaTi.de(e).porDia(0), closeTo(205.10, 0.001));
     });
   });
+
+  test('renombrar un grupo conserva lo que se movio de pilar', () {
+    const r = ReglasPilar({
+      'Comida': Pilar.disfrute,
+      'Comida|Menu': Pilar.base,
+      'Comidas|Otro': Pilar.impulso,
+    });
+    final n = r.renombrarGrupo('Comida', 'Alimentacion');
+    expect(n.ajustes, {
+      'Alimentacion': Pilar.disfrute,
+      'Alimentacion|Menu': Pilar.base,
+      'Comidas|Otro': Pilar.impulso,
+    });
+  });
 }

@@ -84,6 +84,18 @@ class ReglasPilar {
     }
   }
 
+  /// Las mismas decisiones con un grupo renombrado: lo que se habia movido
+  /// de pilar sigue al nuevo nombre.
+  ReglasPilar renombrarGrupo(String antes, String nuevo) => ReglasPilar({
+        for (final e in ajustes.entries)
+          if (e.key == antes)
+            nuevo: e.value
+          else if (e.key.startsWith('$antes|'))
+            '$nuevo|${e.key.substring(antes.length + 1)}': e.value
+          else
+            e.key: e.value,
+      });
+
   String aConfig() => jsonEncode(ajustes.map((k, v) => MapEntry(k, v.clave)));
 }
 
