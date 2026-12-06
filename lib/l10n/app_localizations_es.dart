@@ -3025,4 +3025,223 @@ class L10nEs extends L10n {
 
   @override
   String get mdLibreEnCuenta => 'Libre';
+
+  @override
+  String get actDetalle => 'Detalle del movimiento';
+
+  @override
+  String get actSinIdentificar => 'Sin identificar';
+
+  @override
+  String get actDelCorreo => 'Del correo';
+
+  @override
+  String get actAMano => 'A mano';
+
+  @override
+  String get actPorRevisar => 'Por revisar';
+
+  @override
+  String get actCategoria => 'Categoría';
+
+  @override
+  String get actSinCategoria => 'Sin clasificar';
+
+  @override
+  String get actSubcategoria => 'Subcategoría';
+
+  @override
+  String get actMedioPago => 'Medio de pago';
+
+  @override
+  String get actHacia => 'Hacia';
+
+  @override
+  String get actEnTuEquilibrio => 'En tu equilibrio';
+
+  @override
+  String get actRelaciones => 'Relaciones y estado';
+
+  @override
+  String get actVerificacion => 'Verificación';
+
+  @override
+  String get actVerificado => 'Confirmado';
+
+  @override
+  String get actOrigen => 'Origen';
+
+  @override
+  String get actOrigenCorreo => 'Correo del banco';
+
+  @override
+  String actOrigenCorreoDe(String banco) {
+    return 'Correo de $banco';
+  }
+
+  @override
+  String get actOrigenManual => 'Registrado a mano';
+
+  @override
+  String get actOperacion => 'N.º de operación';
+
+  @override
+  String get actRecurrente => 'Recurrente';
+
+  @override
+  String get actSi => 'Sí';
+
+  @override
+  String get actNota => 'Nota';
+
+  @override
+  String get actPorQueRevisar => 'Por qué revisarlo';
+
+  @override
+  String get actEditar => 'Editar movimiento';
+
+  @override
+  String get tmGasto => 'Gasto';
+
+  @override
+  String get tmIngreso => 'Ingreso';
+
+  @override
+  String get tmTransferencia => 'Transferencia';
+
+  @override
+  String get tmPagoTarjeta => 'Pago de tarjeta';
+
+  @override
+  String get tmDevolucion => 'Devolución';
+
+  @override
+  String get tmRetiroEfectivo => 'Retiro de efectivo';
+
+  @override
+  String get tmAporteInversion => 'Aporte a inversión';
+
+  @override
+  String get tmRetiroInversion => 'Retiro de inversión';
+
+  @override
+  String get tmComision => 'Comisión';
+
+  @override
+  String get actBuscar => 'Comercio, categoría o monto';
+
+  @override
+  String get actLimpiarBusqueda => 'Borrar búsqueda';
+
+  @override
+  String actResultados(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n movimientos',
+      one: '1 movimiento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actQuitarFiltros => 'Quitar filtros';
+
+  @override
+  String get actVacioMesTitulo => 'Sin movimientos este mes';
+
+  @override
+  String get actVacioMesTexto =>
+      'Cuando llegue un correo de tu banco o registres algo, aparece aquí.';
+
+  @override
+  String get actVacioTitulo => 'Nada con esos filtros';
+
+  @override
+  String get actVacioTexto => 'Prueba con otra búsqueda o quita los filtros.';
+
+  @override
+  String get actMesAnterior => 'Mes anterior';
+
+  @override
+  String get actMesSiguiente => 'Mes siguiente';
+
+  @override
+  String actMesEste(String mes) {
+    return '$mes · este mes';
+  }
+
+  @override
+  String actPorRevisarN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n movimientos por revisar',
+      one: '1 movimiento por revisar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actPorRevisarTexto =>
+      'Llegaron del correo sin una categoría segura.';
+
+  @override
+  String get actFiltros => 'Filtros';
+
+  @override
+  String actFiltrosN(int n) {
+    return 'Filtros · $n';
+  }
+
+  @override
+  String get actFecha => 'Fecha';
+
+  @override
+  String get actTodoElMes => 'Todo el mes';
+
+  @override
+  String get actUltimos7 => 'Últimos 7 días';
+
+  @override
+  String get actHoy => 'Hoy';
+
+  @override
+  String get actAyer => 'Ayer';
+
+  @override
+  String get actTipo => 'Tipo';
+
+  @override
+  String get actTodo => 'Todo';
+
+  @override
+  String get actGastos => 'Gastos';
+
+  @override
+  String get actIngresos => 'Ingresos';
+
+  @override
+  String get actTransferencias => 'Transferencias';
+
+  @override
+  String get actFuente => 'Fuente';
+
+  @override
+  String get actTodas => 'Todas';
+
+  @override
+  String actParecidos(int n) {
+    return '$n movimientos parecidos';
+  }
+
+  @override
+  String get actParecidosTexto =>
+      'Mismo comercio y monto en días seguidos · revísalos';
+
+  @override
+  String get actViendoDuplicados => 'Viendo posibles duplicados';
+
+  @override
+  String get actVolverLista => 'Toca para volver a la lista completa';
 }

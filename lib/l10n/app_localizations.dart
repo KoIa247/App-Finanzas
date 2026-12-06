@@ -4711,6 +4711,390 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Libre'**
   String get mdLibreEnCuenta;
+
+  /// No description provided for @actDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle del movimiento'**
+  String get actDetalle;
+
+  /// No description provided for @actSinIdentificar.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin identificar'**
+  String get actSinIdentificar;
+
+  /// No description provided for @actDelCorreo.
+  ///
+  /// In es, this message translates to:
+  /// **'Del correo'**
+  String get actDelCorreo;
+
+  /// No description provided for @actAMano.
+  ///
+  /// In es, this message translates to:
+  /// **'A mano'**
+  String get actAMano;
+
+  /// No description provided for @actPorRevisar.
+  ///
+  /// In es, this message translates to:
+  /// **'Por revisar'**
+  String get actPorRevisar;
+
+  /// No description provided for @actCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get actCategoria;
+
+  /// No description provided for @actSinCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin clasificar'**
+  String get actSinCategoria;
+
+  /// No description provided for @actSubcategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Subcategoría'**
+  String get actSubcategoria;
+
+  /// No description provided for @actMedioPago.
+  ///
+  /// In es, this message translates to:
+  /// **'Medio de pago'**
+  String get actMedioPago;
+
+  /// No description provided for @actHacia.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacia'**
+  String get actHacia;
+
+  /// No description provided for @actEnTuEquilibrio.
+  ///
+  /// In es, this message translates to:
+  /// **'En tu equilibrio'**
+  String get actEnTuEquilibrio;
+
+  /// No description provided for @actRelaciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Relaciones y estado'**
+  String get actRelaciones;
+
+  /// No description provided for @actVerificacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificación'**
+  String get actVerificacion;
+
+  /// No description provided for @actVerificado.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmado'**
+  String get actVerificado;
+
+  /// No description provided for @actOrigen.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen'**
+  String get actOrigen;
+
+  /// No description provided for @actOrigenCorreo.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo del banco'**
+  String get actOrigenCorreo;
+
+  /// No description provided for @actOrigenCorreoDe.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo de {banco}'**
+  String actOrigenCorreoDe(String banco);
+
+  /// No description provided for @actOrigenManual.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado a mano'**
+  String get actOrigenManual;
+
+  /// No description provided for @actOperacion.
+  ///
+  /// In es, this message translates to:
+  /// **'N.º de operación'**
+  String get actOperacion;
+
+  /// No description provided for @actRecurrente.
+  ///
+  /// In es, this message translates to:
+  /// **'Recurrente'**
+  String get actRecurrente;
+
+  /// No description provided for @actSi.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí'**
+  String get actSi;
+
+  /// No description provided for @actNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Nota'**
+  String get actNota;
+
+  /// No description provided for @actPorQueRevisar.
+  ///
+  /// In es, this message translates to:
+  /// **'Por qué revisarlo'**
+  String get actPorQueRevisar;
+
+  /// No description provided for @actEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar movimiento'**
+  String get actEditar;
+
+  /// No description provided for @tmGasto.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto'**
+  String get tmGasto;
+
+  /// No description provided for @tmIngreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso'**
+  String get tmIngreso;
+
+  /// No description provided for @tmTransferencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencia'**
+  String get tmTransferencia;
+
+  /// No description provided for @tmPagoTarjeta.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago de tarjeta'**
+  String get tmPagoTarjeta;
+
+  /// No description provided for @tmDevolucion.
+  ///
+  /// In es, this message translates to:
+  /// **'Devolución'**
+  String get tmDevolucion;
+
+  /// No description provided for @tmRetiroEfectivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Retiro de efectivo'**
+  String get tmRetiroEfectivo;
+
+  /// No description provided for @tmAporteInversion.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte a inversión'**
+  String get tmAporteInversion;
+
+  /// No description provided for @tmRetiroInversion.
+  ///
+  /// In es, this message translates to:
+  /// **'Retiro de inversión'**
+  String get tmRetiroInversion;
+
+  /// No description provided for @tmComision.
+  ///
+  /// In es, this message translates to:
+  /// **'Comisión'**
+  String get tmComision;
+
+  /// No description provided for @actBuscar.
+  ///
+  /// In es, this message translates to:
+  /// **'Comercio, categoría o monto'**
+  String get actBuscar;
+
+  /// No description provided for @actLimpiarBusqueda.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar búsqueda'**
+  String get actLimpiarBusqueda;
+
+  /// No description provided for @actResultados.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 movimiento} other{{n} movimientos}}'**
+  String actResultados(int n);
+
+  /// No description provided for @actQuitarFiltros.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar filtros'**
+  String get actQuitarFiltros;
+
+  /// No description provided for @actVacioMesTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin movimientos este mes'**
+  String get actVacioMesTitulo;
+
+  /// No description provided for @actVacioMesTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando llegue un correo de tu banco o registres algo, aparece aquí.'**
+  String get actVacioMesTexto;
+
+  /// No description provided for @actVacioTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada con esos filtros'**
+  String get actVacioTitulo;
+
+  /// No description provided for @actVacioTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueba con otra búsqueda o quita los filtros.'**
+  String get actVacioTexto;
+
+  /// No description provided for @actMesAnterior.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes anterior'**
+  String get actMesAnterior;
+
+  /// No description provided for @actMesSiguiente.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes siguiente'**
+  String get actMesSiguiente;
+
+  /// No description provided for @actMesEste.
+  ///
+  /// In es, this message translates to:
+  /// **'{mes} · este mes'**
+  String actMesEste(String mes);
+
+  /// No description provided for @actPorRevisarN.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 movimiento por revisar} other{{n} movimientos por revisar}}'**
+  String actPorRevisarN(int n);
+
+  /// No description provided for @actPorRevisarTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Llegaron del correo sin una categoría segura.'**
+  String get actPorRevisarTexto;
+
+  /// No description provided for @actFiltros.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtros'**
+  String get actFiltros;
+
+  /// No description provided for @actFiltrosN.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtros · {n}'**
+  String actFiltrosN(int n);
+
+  /// No description provided for @actFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get actFecha;
+
+  /// No description provided for @actTodoElMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo el mes'**
+  String get actTodoElMes;
+
+  /// No description provided for @actUltimos7.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos 7 días'**
+  String get actUltimos7;
+
+  /// No description provided for @actHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get actHoy;
+
+  /// No description provided for @actAyer.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayer'**
+  String get actAyer;
+
+  /// No description provided for @actTipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get actTipo;
+
+  /// No description provided for @actTodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get actTodo;
+
+  /// No description provided for @actGastos.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos'**
+  String get actGastos;
+
+  /// No description provided for @actIngresos.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos'**
+  String get actIngresos;
+
+  /// No description provided for @actTransferencias.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencias'**
+  String get actTransferencias;
+
+  /// No description provided for @actFuente.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuente'**
+  String get actFuente;
+
+  /// No description provided for @actTodas.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get actTodas;
+
+  /// No description provided for @actParecidos.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} movimientos parecidos'**
+  String actParecidos(int n);
+
+  /// No description provided for @actParecidosTexto.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismo comercio y monto en días seguidos · revísalos'**
+  String get actParecidosTexto;
+
+  /// No description provided for @actViendoDuplicados.
+  ///
+  /// In es, this message translates to:
+  /// **'Viendo posibles duplicados'**
+  String get actViendoDuplicados;
+
+  /// No description provided for @actVolverLista.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para volver a la lista completa'**
+  String get actVolverLista;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

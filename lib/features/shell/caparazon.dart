@@ -86,7 +86,7 @@ enum Seccion {
   /// Las que dependen del mes elegido llevan el selector en la barra de
   /// arriba. Metas y Mi dinero no: miran todo, no un mes. Plan lleva el suyo
   /// junto al titulo, partido en mes y anio, como en el prototipo.
-  bool get conMes => this == Seccion.inicio || this == Seccion.actividad;
+  bool get conMes => this == Seccion.inicio;
 
   /// Inicio saluda en vez de titularse y Plan arma su propio encabezado.
   bool get conTitulo =>

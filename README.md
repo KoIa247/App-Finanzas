@@ -266,14 +266,14 @@ La barra inferior sigue al prototipo v44 (`App de finanzas personales Leep/LEEP 
 | En la barra | |
 |---|---|
 | **Inicio** | «Libre para ti», tu equilibrio entre Base, Disfrute e Impulso, lo que necesita tu atencion y tu proxima meta. |
-| **Actividad** | El historial del mes, con busqueda y filtros. |
+| **Actividad** | El mes con sus flechas (hasta el primer mes con movimientos), lo que espera revision, la busqueda por comercio, categoria o monto y el panel de filtros (fecha, tipo, fuente y categoria). Marca los posibles duplicados (mismo comercio y monto en dias seguidos) sin borrar nada. Cada movimiento abre su detalle: categoria, medio de pago, pilar, origen y verificacion, con el editor a un toque. |
 | **Plan** | «Este mes»: presupuesto disponible, tu equilibrio con el detalle de cada pilar (y el boton para mudar una categoria entre Base y Disfrute) y los limites por categoria. «Historial»: doce meses, los meses que se salen de la curva y cada anio. «Calendario»: los proximos 30 dias con lo que programaste (sueldo, alquiler, aportes a metas), las suscripciones y los vencimientos de tarjeta, dia por dia y con lo que te quedaria. «Asi cerraras tu mes»: el gasto estimado al cierre con su rango, el grafico dia a dia, como cerraria cada pilar, un simulador de «que pasaria si» y la explicacion de la cuenta. «Deseos» (arriba a la derecha): lo que quieres comprar, con los precios que anotas, un precio objetivo, un plan de compra, su impacto en tu presupuesto y «Ya lo compre». LEEP no consulta tiendas: los precios los anotas tu. |
 | **Metas** | La principal arriba, con su camino de nenufares (un salto por cada cuarta parte), el Impulso del mes y las demas por prioridad. Se aporta de tres maneras: reservar (la plata se queda en su cuenta pero deja de estar libre), mover (una transferencia entre tus cuentas) o solo anotar. |
 | **Mi dinero** | El patrimonio neto del libro (de uso inmediato, inmovilizado, inversiones, menos la deuda de tarjetas) y Cuentas, Tarjetas e Inversiones. Cada cuenta tiene su saldo y cada tarjeta su deuda, con transferir, pagar tarjeta y confirmar saldo. |
 
 | Donde nacen | |
 |---|---|
-| **Revisar** | Desde su aviso en Inicio. |
+| **Revisar** | Desde su aviso en Inicio y en Actividad. |
 | **Insights** | Desde «Explora tu mes» en Inicio, la fila de Plan y el cajon. Avisos calculados en el telefono (limites, pilares, liquidez, suscripciones, Impulso, metas, meses atipicos), cada uno con su cuenta, sus movimientos y la opcion de descartarlo hasta que sus datos cambien. |
 | **Registro manual** | Desde el boton redondo «+». |
 | **Categorias, Suscripciones, Perfil, Fuentes de datos, Accesibilidad, Ajustes** | Desde el cajon, que tambien elige tema e idioma. |
@@ -329,6 +329,9 @@ Cubren lo que de verdad se puede romper sin que nadie se de cuenta:
 - **`equilibrio_test.dart`** y **`metas_test.dart`** — «Libre para ti» con y
   sin caja, que una reserva para una meta deje de estar libre, y el proximo
   salto del camino de nenufares.
+- **`actividad_test.dart`** — los filtros de Actividad, la busqueda por monto
+  con punto o con coma, que una transferencia no caiga en «Sin clasificar» y
+  los posibles duplicados.
 - **`cuentas_ajenas_test.dart`** — las tres direcciones del dinero ajeno, que
   la marca sobreviva a desactivar la cuenta, que un retiro en cajero no se
   confunda con un traslado, y las huellas de deduplicacion.

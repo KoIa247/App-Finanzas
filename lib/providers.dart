@@ -11,6 +11,7 @@ import '../data/ingesta/servicio_ingesta.dart';
 import '../data/repos/dao.dart';
 import '../data/repos/repositorio.dart';
 import '../data/repos/vistas.dart';
+import '../domain/actividad.dart';
 import '../domain/catalogo.dart';
 import '../domain/finanzas.dart';
 import '../domain/meta.dart';
@@ -335,28 +336,28 @@ final posicionesProvider = FutureProvider<List<PosicionInversion>>((ref) {
   return ref.watch(repositorioProvider).posiciones();
 });
 
-/// Filtros de la pantalla de movimientos.
-final filtroProvider =
-    NotifierProvider<FiltroNotifier, FiltroMovimientos>(FiltroNotifier.new);
+/// Los filtros de Actividad. Plan e Insights pueden dejar uno puesto antes de
+/// llevarte ahi.
+final filtroActividadProvider =
+    NotifierProvider<FiltroActividadNotifier, FiltroActividad>(
+        FiltroActividadNotifier.new);
 
-class FiltroNotifier extends Notifier<FiltroMovimientos> {
+class FiltroActividadNotifier extends Notifier<FiltroActividad> {
   @override
-  FiltroMovimientos build() => FiltroMovimientos(
-        periodo: ref.watch(periodoProvider),
-        moneda: ref.watch(monedaProvider),
-      );
+  FiltroActividad build() => const FiltroActividad();
 
-  void actualizar(FiltroMovimientos f) => state = f;
+  void poner(FiltroActividad f) => state = f;
 
-  void limpiar() => state = FiltroMovimientos(
-        periodo: ref.read(periodoProvider),
-        moneda: ref.read(monedaProvider),
-      );
+  void limpiar() => state = const FiltroActividad();
 }
 
-final movimientosProvider = FutureProvider<List<Movimiento>>((ref) {
+/// Todo el mes del libro, sin filtrar: Actividad filtra en memoria.
+final actividadProvider = FutureProvider<List<Movimiento>>((ref) {
   ref.watch(revisionProvider);
-  return ref.watch(daoProvider).movimientos(ref.watch(filtroProvider));
+  return ref.watch(daoProvider).movimientos(FiltroMovimientos(
+        periodo: ref.watch(periodoProvider),
+        moneda: ref.watch(monedaProvider),
+      ));
 });
 
 // ============================================================================

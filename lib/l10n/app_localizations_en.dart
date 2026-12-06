@@ -3018,4 +3018,223 @@ class L10nEn extends L10n {
 
   @override
   String get mdLibreEnCuenta => 'Free';
+
+  @override
+  String get actDetalle => 'Transaction details';
+
+  @override
+  String get actSinIdentificar => 'Unidentified';
+
+  @override
+  String get actDelCorreo => 'From email';
+
+  @override
+  String get actAMano => 'Manual';
+
+  @override
+  String get actPorRevisar => 'To review';
+
+  @override
+  String get actCategoria => 'Category';
+
+  @override
+  String get actSinCategoria => 'Uncategorized';
+
+  @override
+  String get actSubcategoria => 'Subcategory';
+
+  @override
+  String get actMedioPago => 'Payment method';
+
+  @override
+  String get actHacia => 'To';
+
+  @override
+  String get actEnTuEquilibrio => 'In your balance';
+
+  @override
+  String get actRelaciones => 'Links and status';
+
+  @override
+  String get actVerificacion => 'Verification';
+
+  @override
+  String get actVerificado => 'Confirmed';
+
+  @override
+  String get actOrigen => 'Source';
+
+  @override
+  String get actOrigenCorreo => 'Bank email';
+
+  @override
+  String actOrigenCorreoDe(String banco) {
+    return '$banco email';
+  }
+
+  @override
+  String get actOrigenManual => 'Entered manually';
+
+  @override
+  String get actOperacion => 'Operation no.';
+
+  @override
+  String get actRecurrente => 'Recurring';
+
+  @override
+  String get actSi => 'Yes';
+
+  @override
+  String get actNota => 'Note';
+
+  @override
+  String get actPorQueRevisar => 'Why review it';
+
+  @override
+  String get actEditar => 'Edit transaction';
+
+  @override
+  String get tmGasto => 'Expense';
+
+  @override
+  String get tmIngreso => 'Income';
+
+  @override
+  String get tmTransferencia => 'Transfer';
+
+  @override
+  String get tmPagoTarjeta => 'Card payment';
+
+  @override
+  String get tmDevolucion => 'Refund';
+
+  @override
+  String get tmRetiroEfectivo => 'Cash withdrawal';
+
+  @override
+  String get tmAporteInversion => 'Investment contribution';
+
+  @override
+  String get tmRetiroInversion => 'Investment withdrawal';
+
+  @override
+  String get tmComision => 'Fee';
+
+  @override
+  String get actBuscar => 'Merchant, category or amount';
+
+  @override
+  String get actLimpiarBusqueda => 'Clear search';
+
+  @override
+  String actResultados(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actQuitarFiltros => 'Clear filters';
+
+  @override
+  String get actVacioMesTitulo => 'No transactions this month';
+
+  @override
+  String get actVacioMesTexto =>
+      'When a bank email arrives or you add something, it shows up here.';
+
+  @override
+  String get actVacioTitulo => 'Nothing matches those filters';
+
+  @override
+  String get actVacioTexto => 'Try another search or clear the filters.';
+
+  @override
+  String get actMesAnterior => 'Previous month';
+
+  @override
+  String get actMesSiguiente => 'Next month';
+
+  @override
+  String actMesEste(String mes) {
+    return '$mes · this month';
+  }
+
+  @override
+  String actPorRevisarN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions to review',
+      one: '1 transaction to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actPorRevisarTexto =>
+      'They came from email without a sure category.';
+
+  @override
+  String get actFiltros => 'Filters';
+
+  @override
+  String actFiltrosN(int n) {
+    return 'Filters · $n';
+  }
+
+  @override
+  String get actFecha => 'Date';
+
+  @override
+  String get actTodoElMes => 'Whole month';
+
+  @override
+  String get actUltimos7 => 'Last 7 days';
+
+  @override
+  String get actHoy => 'Today';
+
+  @override
+  String get actAyer => 'Yesterday';
+
+  @override
+  String get actTipo => 'Type';
+
+  @override
+  String get actTodo => 'All';
+
+  @override
+  String get actGastos => 'Expenses';
+
+  @override
+  String get actIngresos => 'Income';
+
+  @override
+  String get actTransferencias => 'Transfers';
+
+  @override
+  String get actFuente => 'Source';
+
+  @override
+  String get actTodas => 'All';
+
+  @override
+  String actParecidos(int n) {
+    return '$n similar transactions';
+  }
+
+  @override
+  String get actParecidosTexto =>
+      'Same merchant and amount on consecutive days · check them';
+
+  @override
+  String get actViendoDuplicados => 'Showing possible duplicates';
+
+  @override
+  String get actVolverLista => 'Tap to go back to the full list';
 }

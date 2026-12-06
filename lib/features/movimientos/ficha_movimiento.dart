@@ -4,31 +4,37 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/fechas.dart';
 import '../../core/formato.dart';
 import '../../core/tema.dart';
-import '../../domain/catalogo.dart';
 import '../../domain/enums.dart';
 import '../../domain/movimiento.dart';
 import '../../providers.dart';
 import '../../widgets/comunes.dart';
-import 'editor_movimiento.dart';
+import '../../l10n/app_localizations.dart';
+import 'detalle_movimiento.dart';
 
-/// Una fila de movimiento. Se reutiliza en Dashboard, Movimientos y Revision.
+/// Una fila de movimiento. Se reutiliza en Actividad, Mi dinero, Insights y
+/// Revision. Al tocarla abre el detalle.
 class FichaMovimiento extends ConsumerWidget {
   const FichaMovimiento(
     this.m, {
     super.key,
     this.mostrarFecha = true,
     this.alTocar,
+    this.posibleDuplicado = false,
   });
 
   final Movimiento m;
   final bool mostrarFecha;
   final VoidCallback? alTocar;
 
+  /// Mismo comercio y monto que otro en dias seguidos.
+  final bool posibleDuplicado;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final categorias = ref.watch(categoriasProvider).valueOrNull ?? const [];
-    final cat = _buscar(categorias, m);
+    final cat = categoriaDe(categorias, m);
+    final l = L10n.of(context);
     final tapado = ref.watch(privacidadProvider);
 
     // El prototipo firma cada fila con el banco y los ultimos cuatro: con dos
@@ -46,12 +52,12 @@ class FichaMovimiento extends ConsumerWidget {
     ].join(' ');
 
     final color = Tokens.desdeHex(cat?.color ?? '#94A3B8');
-    final esIngreso = m.tipo == TipoMovimiento.ingreso ||
-        m.tipo == TipoMovimiento.devolucion;
+    final esIngreso =
+        m.tipo == TipoMovimiento.ingreso || m.tipo == TipoMovimiento.devolucion;
     final esNeutro = m.tipo.esNeutro;
 
     return InkWell(
-      onTap: alTocar ?? () => abrirEditorMovimiento(context, ref, m),
+      onTap: alTocar ?? () => abrirDetalleMovimiento(context, ref, m),
       borderRadius: BorderRadius.circular(10),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 2),
@@ -67,9 +73,9 @@ class FichaMovimiento extends ConsumerWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          m.comercio.isEmpty ? 'Sin identificar' : m.comercio,
-                          style: context.texto.bodyMedium
-                              ?.copyWith(color: t.tinta, fontWeight: FontWeight.w600),
+                          m.comercio.isEmpty ? l.actSinIdentificar : m.comercio,
+                          style: context.texto.bodyMedium?.copyWith(
+                              color: t.tinta, fontWeight: FontWeight.w600),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -77,6 +83,17 @@ class FichaMovimiento extends ConsumerWidget {
                       if (m.necesitaRevision) ...[
                         const SizedBox(width: 6),
                         Icon(Icons.error_outline, size: 15, color: t.aviso),
+                      ],
+                      if (posibleDuplicado) ...[
+                        const SizedBox(width: 6),
+                        Text(
+                          '2×',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: t.aviso,
+                          ),
+                        ),
                       ],
                       if (m.recurrente) ...[
                         const SizedBox(width: 6),
@@ -112,9 +129,8 @@ class FichaMovimiento extends ConsumerWidget {
                   '${tapado || esNeutro ? '' : (esIngreso ? '+' : '-')}'
                   '${plataQuiza(m.importe, moneda: m.moneda, tapado: tapado)}',
                   style: context.texto.titleSmall?.copyWith(
-                    color: esIngreso
-                        ? t.bueno
-                        : (esNeutro ? t.apagado : t.tinta),
+                    color:
+                        esIngreso ? t.bueno : (esNeutro ? t.apagado : t.tinta),
                   ),
                 ),
                 // El equivalente en soles es referencia, no total: solo se
@@ -130,17 +146,5 @@ class FichaMovimiento extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Categoria? _buscar(List<Categoria> cats, Movimiento m) {
-    for (final c in cats) {
-      if (c.categoria == m.categoria && c.subcategoria == m.subcategoria) {
-        return c;
-      }
-    }
-    for (final c in cats) {
-      if (c.categoria == m.categoria) return c;
-    }
-    return null;
   }
 }

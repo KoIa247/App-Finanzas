@@ -2404,5 +2404,111 @@
       }
     }
   },
-  "mdLibreEnCuenta": "Libre"
+  "mdLibreEnCuenta": "Libre",
+  "actDetalle": "Detalle del movimiento",
+  "actSinIdentificar": "Sin identificar",
+  "actDelCorreo": "Del correo",
+  "actAMano": "A mano",
+  "actPorRevisar": "Por revisar",
+  "actCategoria": "Categoría",
+  "actSinCategoria": "Sin clasificar",
+  "actSubcategoria": "Subcategoría",
+  "actMedioPago": "Medio de pago",
+  "actHacia": "Hacia",
+  "actEnTuEquilibrio": "En tu equilibrio",
+  "actRelaciones": "Relaciones y estado",
+  "actVerificacion": "Verificación",
+  "actVerificado": "Confirmado",
+  "actOrigen": "Origen",
+  "actOrigenCorreo": "Correo del banco",
+  "actOrigenCorreoDe": "Correo de {banco}",
+  "@actOrigenCorreoDe": {
+    "placeholders": {
+      "banco": {
+        "type": "String"
+      }
+    }
+  },
+  "actOrigenManual": "Registrado a mano",
+  "actOperacion": "N.º de operación",
+  "actRecurrente": "Recurrente",
+  "actSi": "Sí",
+  "actNota": "Nota",
+  "actPorQueRevisar": "Por qué revisarlo",
+  "actEditar": "Editar movimiento",
+  "tmGasto": "Gasto",
+  "tmIngreso": "Ingreso",
+  "tmTransferencia": "Transferencia",
+  "tmPagoTarjeta": "Pago de tarjeta",
+  "tmDevolucion": "Devolución",
+  "tmRetiroEfectivo": "Retiro de efectivo",
+  "tmAporteInversion": "Aporte a inversión",
+  "tmRetiroInversion": "Retiro de inversión",
+  "tmComision": "Comisión",
+  "actBuscar": "Comercio, categoría o monto",
+  "actLimpiarBusqueda": "Borrar búsqueda",
+  "actResultados": "{n, plural, =1{1 movimiento} other{{n} movimientos}}",
+  "@actResultados": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "actQuitarFiltros": "Quitar filtros",
+  "actVacioMesTitulo": "Sin movimientos este mes",
+  "actVacioMesTexto": "Cuando llegue un correo de tu banco o registres algo, aparece aquí.",
+  "actVacioTitulo": "Nada con esos filtros",
+  "actVacioTexto": "Prueba con otra búsqueda o quita los filtros.",
+  "actMesAnterior": "Mes anterior",
+  "actMesSiguiente": "Mes siguiente",
+  "actMesEste": "{mes} · este mes",
+  "@actMesEste": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "actPorRevisarN": "{n, plural, =1{1 movimiento por revisar} other{{n} movimientos por revisar}}",
+  "@actPorRevisarN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "actPorRevisarTexto": "Llegaron del correo sin una categoría segura.",
+  "actFiltros": "Filtros",
+  "actFiltrosN": "Filtros · {n}",
+  "@actFiltrosN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "actFecha": "Fecha",
+  "actTodoElMes": "Todo el mes",
+  "actUltimos7": "Últimos 7 días",
+  "actHoy": "Hoy",
+  "actAyer": "Ayer",
+  "actTipo": "Tipo",
+  "actTodo": "Todo",
+  "actGastos": "Gastos",
+  "actIngresos": "Ingresos",
+  "actTransferencias": "Transferencias",
+  "actFuente": "Fuente",
+  "actTodas": "Todas",
+  "actParecidos": "{n} movimientos parecidos",
+  "@actParecidos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "actParecidosTexto": "Mismo comercio y monto en días seguidos · revísalos",
+  "actViendoDuplicados": "Viendo posibles duplicados",
+  "actVolverLista": "Toca para volver a la lista completa"
 }

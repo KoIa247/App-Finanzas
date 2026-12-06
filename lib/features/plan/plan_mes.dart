@@ -9,6 +9,7 @@ import '../../core/fechas_idioma.dart';
 import '../../core/formato.dart';
 import '../../core/tema.dart';
 import '../../data/repos/vistas.dart';
+import '../../domain/actividad.dart';
 import '../../domain/equilibrio.dart';
 import '../../domain/movimiento.dart';
 import '../../l10n/app_localizations.dart';
@@ -558,10 +559,9 @@ class _FilaSinClasificar extends ConsumerWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
         onTap: () {
-          final f = ref.read(filtroProvider);
           ref
-              .read(filtroProvider.notifier)
-              .actualizar(f.copyWith(categoria: 'Sin clasificar'));
+              .read(filtroActividadProvider.notifier)
+              .poner(const FiltroActividad(categoria: sinClasificar));
           ref.read(seccionProvider.notifier).ir(Seccion.actividad);
         },
         child: Padding(

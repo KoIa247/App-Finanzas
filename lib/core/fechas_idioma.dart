@@ -56,3 +56,28 @@ String fechaCortaL(BuildContext context, String fecha) {
       .format(d)
       .replaceAll('.', '');
 }
+
+/// "2026-11-14" -> "Sábado 14 de noviembre" / "Saturday, November 14".
+String fechaLargaL(BuildContext context, String fecha) {
+  final d = DateTime.tryParse(normalizarFecha(fecha));
+  if (d == null) return fecha;
+  final idioma = _idioma(context);
+  final patron = idioma == 'en' ? 'EEEE, MMMM d' : "EEEE d 'de' MMMM";
+  return _mayuscula(DateFormat(patron, idioma).format(d));
+}
+
+/// "2026-11-14" -> "Sábado 14 nov" / "Saturday, Nov 14".
+String diaCortoL(BuildContext context, String fecha) {
+  final d = DateTime.tryParse(normalizarFecha(fecha));
+  if (d == null) return fecha;
+  final idioma = _idioma(context);
+  final patron = idioma == 'en' ? 'EEEE, MMM d' : 'EEEE d MMM';
+  return _mayuscula(DateFormat(patron, idioma).format(d).replaceAll('.', ''));
+}
+
+/// "2026-11" -> "Noviembre 2026" / "November 2026".
+String periodoLargoL(BuildContext context, String periodo) {
+  final d = _mes(periodo);
+  if (d == null) return periodo;
+  return '${_mayuscula(DateFormat.MMMM(_idioma(context)).format(d))} ${d.year}';
+}
