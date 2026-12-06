@@ -42,7 +42,7 @@ class L10nEs extends L10n {
   String get secFuentes => 'Fuentes de datos';
 
   @override
-  String get secAjustes => 'Ajustes';
+  String get secAjustes => 'Correo y bancos';
 
   @override
   String get miDineroCuentas => 'Cuentas';
@@ -4055,4 +4055,89 @@ class L10nEs extends L10n {
 
   @override
   String get perCerrarSesion => 'Cerrar sesión';
+
+  @override
+  String get cajLema => 'Da el siguiente salto.';
+
+  @override
+  String get cajCerrar => 'Cerrar ajustes';
+
+  @override
+  String get cajApariencia => 'Apariencia';
+
+  @override
+  String get cajIdioma => 'Idioma';
+
+  @override
+  String get cajClaroT => 'Claro';
+
+  @override
+  String get cajAuto => 'Auto';
+
+  @override
+  String get cajOscuroT => 'Oscuro';
+
+  @override
+  String get cajClaro => 'claro';
+
+  @override
+  String get cajOscuro => 'oscuro';
+
+  @override
+  String cajTemaAuto(String modo) {
+    return 'Sigue a tu teléfono: ahora está en $modo.';
+  }
+
+  @override
+  String cajTemaFijo(String modo) {
+    return 'Fijo en $modo, pase lo que pase en tu teléfono.';
+  }
+
+  @override
+  String get cajCorreo => 'Avisos del banco por correo';
+
+  @override
+  String get cajCorreoNota =>
+      'Permiso de solo lectura. Leep nunca te pedirá la contraseña de tu correo.';
+
+  @override
+  String get cajSubRevision =>
+      'Lo que llegó del correo sin una categoría segura';
+
+  @override
+  String get cajSubInsights => 'Lo que vale la pena mirar este mes';
+
+  @override
+  String get cajSubCategorias => 'Organiza tus gastos a tu manera';
+
+  @override
+  String get cajSubSuscripciones => 'Lo que se cobra solo cada mes';
+
+  @override
+  String get cajSubAjustes => 'Remitentes, tarjetas y reglas';
+
+  @override
+  String get cajSubFuentes => 'De dónde sale cada número';
+
+  @override
+  String get cajSubAccesibilidad => 'Tamaño de texto y movimiento';
+
+  @override
+  String get cajMonedas => 'Monedas';
+
+  @override
+  String get cajMonedasNota =>
+      'Llevamos tus soles y tus dólares por separado. Cambia entre ellos desde aquí o desde el botón de arriba.';
+
+  @override
+  String get cajSoles => 'Soles';
+
+  @override
+  String get cajDolares => 'Dólares';
+
+  @override
+  String get cajCambioHoy => 'Cambio de hoy';
+
+  @override
+  String get cajVerOnboarding => 'Ver el onboarding';
 }

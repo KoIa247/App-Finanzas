@@ -166,7 +166,7 @@ abstract class L10n {
   /// No description provided for @secAjustes.
   ///
   /// In es, this message translates to:
-  /// **'Ajustes'**
+  /// **'Correo y bancos'**
   String get secAjustes;
 
   /// No description provided for @miDineroCuentas.
@@ -6493,6 +6493,162 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Cerrar sesión'**
   String get perCerrarSesion;
+
+  /// No description provided for @cajLema.
+  ///
+  /// In es, this message translates to:
+  /// **'Da el siguiente salto.'**
+  String get cajLema;
+
+  /// No description provided for @cajCerrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar ajustes'**
+  String get cajCerrar;
+
+  /// No description provided for @cajApariencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Apariencia'**
+  String get cajApariencia;
+
+  /// No description provided for @cajIdioma.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get cajIdioma;
+
+  /// No description provided for @cajClaroT.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get cajClaroT;
+
+  /// No description provided for @cajAuto.
+  ///
+  /// In es, this message translates to:
+  /// **'Auto'**
+  String get cajAuto;
+
+  /// No description provided for @cajOscuroT.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get cajOscuroT;
+
+  /// No description provided for @cajClaro.
+  ///
+  /// In es, this message translates to:
+  /// **'claro'**
+  String get cajClaro;
+
+  /// No description provided for @cajOscuro.
+  ///
+  /// In es, this message translates to:
+  /// **'oscuro'**
+  String get cajOscuro;
+
+  /// No description provided for @cajTemaAuto.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue a tu teléfono: ahora está en {modo}.'**
+  String cajTemaAuto(String modo);
+
+  /// No description provided for @cajTemaFijo.
+  ///
+  /// In es, this message translates to:
+  /// **'Fijo en {modo}, pase lo que pase en tu teléfono.'**
+  String cajTemaFijo(String modo);
+
+  /// No description provided for @cajCorreo.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisos del banco por correo'**
+  String get cajCorreo;
+
+  /// No description provided for @cajCorreoNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Permiso de solo lectura. Leep nunca te pedirá la contraseña de tu correo.'**
+  String get cajCorreoNota;
+
+  /// No description provided for @cajSubRevision.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que llegó del correo sin una categoría segura'**
+  String get cajSubRevision;
+
+  /// No description provided for @cajSubInsights.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que vale la pena mirar este mes'**
+  String get cajSubInsights;
+
+  /// No description provided for @cajSubCategorias.
+  ///
+  /// In es, this message translates to:
+  /// **'Organiza tus gastos a tu manera'**
+  String get cajSubCategorias;
+
+  /// No description provided for @cajSubSuscripciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que se cobra solo cada mes'**
+  String get cajSubSuscripciones;
+
+  /// No description provided for @cajSubAjustes.
+  ///
+  /// In es, this message translates to:
+  /// **'Remitentes, tarjetas y reglas'**
+  String get cajSubAjustes;
+
+  /// No description provided for @cajSubFuentes.
+  ///
+  /// In es, this message translates to:
+  /// **'De dónde sale cada número'**
+  String get cajSubFuentes;
+
+  /// No description provided for @cajSubAccesibilidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Tamaño de texto y movimiento'**
+  String get cajSubAccesibilidad;
+
+  /// No description provided for @cajMonedas.
+  ///
+  /// In es, this message translates to:
+  /// **'Monedas'**
+  String get cajMonedas;
+
+  /// No description provided for @cajMonedasNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevamos tus soles y tus dólares por separado. Cambia entre ellos desde aquí o desde el botón de arriba.'**
+  String get cajMonedasNota;
+
+  /// No description provided for @cajSoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Soles'**
+  String get cajSoles;
+
+  /// No description provided for @cajDolares.
+  ///
+  /// In es, this message translates to:
+  /// **'Dólares'**
+  String get cajDolares;
+
+  /// No description provided for @cajCambioHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambio de hoy'**
+  String get cajCambioHoy;
+
+  /// No description provided for @cajVerOnboarding.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver el onboarding'**
+  String get cajVerOnboarding;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

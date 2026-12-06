@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/fechas_idioma.dart';
 import '../../core/tema.dart';
+import '../../domain/perfil.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/animaciones.dart';
@@ -350,109 +351,536 @@ class _Riel extends ConsumerWidget {
   }
 }
 
-/// El cajon: lo que no vive en la barra, mas el tema y el idioma.
+/// El cajon de Ajustes, como el del v44: el perfil arriba, apariencia e
+/// idioma, el correo, las demas pantallas, las monedas y el onboarding.
+///
+/// Del v44 no estan las notificaciones ni la descarga de movimientos: la app
+/// todavia no avisa nada fuera del Resumen ni sabe escribir archivos, y un
+/// interruptor que no cambia nada es peor que no tenerlo.
 class _Cajon extends ConsumerWidget {
   const _Cajon();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final seccion = ref.watch(seccionProvider);
     final auth = ref.watch(autenticacionProvider);
+    final sesion = ref.watch(sesionProvider).valueOrNull ?? false;
+    final conectado = sesion && auth.correo.isNotEmpty;
+    final config = ref.watch(configProvider).valueOrNull ?? const {};
     final idioma = ref.watch(idiomaProvider);
+    final tema = ref.watch(temaProvider);
+    final moneda = ref.watch(monedaProvider);
+    final tc = ref.watch(ultimoTipoCambioProvider).valueOrNull;
     final t = context.tokens;
     final l = L10n.of(context);
+    final tenue = t.tinta.withValues(alpha: 0.64);
+
+    void ir(Seccion s) {
+      Navigator.pop(context);
+      ref.read(seccionProvider.notifier).ir(s);
+    }
+
+    final nombrePerfil = (config[ClavesPerfil.nombre] ?? '').trim();
+    final nombre = nombrePerfil.isNotEmpty
+        ? nombrePerfil
+        : (conectado && auth.nombre.isNotEmpty ? auth.nombre : l.perSinNombre);
+
+    final oscuroAhora =
+        MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+    final temaNota = switch (tema) {
+      ThemeMode.system => l.cajTemaAuto(oscuroAhora ? l.cajOscuro : l.cajClaro),
+      ThemeMode.light => l.cajTemaFijo(l.cajClaro),
+      ThemeMode.dark => l.cajTemaFijo(l.cajOscuro),
+    };
+
+    Widget titulo(String s) => Text(
+          s,
+          style: TextStyle(
+            fontFamily: fuenteTitular,
+            fontWeight: FontWeight.w600,
+            fontSize: 16,
+            color: t.tinta,
+          ),
+        );
+
+    final filas = [
+      (Seccion.revision, l.cajSubRevision),
+      (Seccion.insights, l.cajSubInsights),
+      (Seccion.categorias, l.cajSubCategorias),
+      (Seccion.suscripciones, l.cajSubSuscripciones),
+      (Seccion.ajustes, l.cajSubAjustes),
+      (Seccion.fuentes, l.cajSubFuentes),
+      (Seccion.accesibilidad, l.cajSubAccesibilidad),
+    ];
 
     return Drawer(
-      backgroundColor: t.superficie,
+      width: 332,
+      backgroundColor: t.plano,
+      shape: const RoundedRectangleBorder(),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+              padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
               child: Row(
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 46,
+                    height: 46,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: t.marca,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    child: MarcaLeep(tamanio: 24, color: t.marcaTinta),
+                    child: MarcaLeep(tamanio: 28, color: t.marcaTinta),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 13),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Leep', style: context.texto.titleMedium),
                         Text(
-                          auth.conectado ? auth.correo : l.syncConectar,
-                          style: context.texto.bodySmall,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          'LEEP',
+                          style: TextStyle(
+                            fontFamily: fuenteTitular,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 24,
+                            height: 0.9,
+                            letterSpacing: 0.24,
+                            color: t.marca,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          l.cajLema,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: t.tinta.withValues(alpha: 0.66),
+                          ),
                         ),
                       ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l.cajCerrar,
+                    onPressed: () => Navigator.pop(context),
+                    style: IconButton.styleFrom(
+                      backgroundColor: t.superficie2,
+                      fixedSize: const Size(36, 36),
+                    ),
+                    icon: Icon(Icons.close_rounded, size: 18, color: t.tinta),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(22, 0, 22, 26),
+                children: [
+                  // El perfil, en verde como la portada de Inicio.
+                  Material(
+                    color: t.portada,
+                    borderRadius: BorderRadius.circular(32),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(32),
+                      onTap: () => ir(Seccion.perfil),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              alignment: Alignment.center,
+                              clipBehavior: Clip.antiAlias,
+                              decoration: const BoxDecoration(
+                                color: Color(0xFF86C79A),
+                                shape: BoxShape.circle,
+                              ),
+                              child: conectado && auth.fotoUrl != null
+                                  ? Image.network(
+                                      auth.fotoUrl!,
+                                      fit: BoxFit.cover,
+                                      width: 44,
+                                      height: 44,
+                                    )
+                                  : Text(
+                                      nombre.characters.first.toUpperCase(),
+                                      style: const TextStyle(
+                                        fontFamily: fuenteTitular,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 19,
+                                        color: Color(0xFF1B2A19),
+                                      ),
+                                    ),
+                            ),
+                            const SizedBox(width: 13),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    nombre,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: fuenteTitular,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 15,
+                                      color: t.portadaTinta,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    '${l.secPerfil} · '
+                                    '${l.perLlenos(perfilLlenos(config), ClavesPerfil.contadas.length)}',
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      color:
+                                          t.portadaTinta.withValues(alpha: 0.7),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Icon(Icons.chevron_right_rounded,
+                                color: t.portadaTinta),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _TarjetaCajon(
+                    children: [
+                      titulo(l.cajApariencia),
+                      const SizedBox(height: 14),
+                      _Pastillas<ThemeMode>(
+                        valor: tema,
+                        opciones: [
+                          (ThemeMode.light, l.cajClaroT),
+                          (ThemeMode.system, l.cajAuto),
+                          (ThemeMode.dark, l.cajOscuroT),
+                        ],
+                        alElegir: (v) =>
+                            ref.read(temaProvider.notifier).cambiar(v),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(temaNota,
+                          style: TextStyle(
+                              fontSize: 11.5, height: 1.55, color: tenue)),
+                      const SizedBox(height: 20),
+                      titulo(l.cajIdioma),
+                      const SizedBox(height: 14),
+                      _Pastillas<String>(
+                        valor: idioma.languageCode,
+                        opciones: const [
+                          ('es', 'Español'),
+                          ('en', 'English'),
+                        ],
+                        alElegir: (v) => ref
+                            .read(idiomaProvider.notifier)
+                            .cambiar(Locale(v)),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  _TarjetaCajon(
+                    alTocar: () => ir(Seccion.ajustes),
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 42,
+                            height: 42,
+                            decoration: BoxDecoration(
+                              color: conectado
+                                  ? const Color(0x4D86C79A)
+                                  : t.tinta.withValues(alpha: 0.07),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(Icons.mail_outline_rounded,
+                                size: 19, color: t.tinta),
+                          ),
+                          const SizedBox(width: 13),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l.cajCorreo,
+                                  style: TextStyle(
+                                    fontFamily: fuenteTitular,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14.5,
+                                    color: t.tinta,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  conectado ? auth.correo : l.syncConectar,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style:
+                                      TextStyle(fontSize: 11.5, color: tenue),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            width: 9,
+                            height: 9,
+                            decoration: BoxDecoration(
+                              color: conectado
+                                  ? const Color(0xFF86C79A)
+                                  : t.tinta.withValues(alpha: 0.2),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 15),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                        decoration: BoxDecoration(
+                          color: t.tinta.withValues(alpha: 0.04),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          l.cajCorreoNota,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            height: 1.6,
+                            color: t.tinta.withValues(alpha: 0.66),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  _TarjetaCajon(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+                    children: [
+                      for (final (s, sub) in filas)
+                        _FilaCajon(
+                          titulo: s.titulo(l),
+                          sub: sub,
+                          alTocar: () => ir(s),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  _TarjetaCajon(
+                    children: [
+                      titulo(l.cajMonedas),
+                      const SizedBox(height: 6),
+                      Text(
+                        l.cajMonedasNota,
+                        style:
+                            TextStyle(fontSize: 12, height: 1.6, color: tenue),
+                      ),
+                      const SizedBox(height: 15),
+                      _Pastillas<String>(
+                        valor: moneda,
+                        opciones: [
+                          ('PEN', l.cajSoles),
+                          ('USD', l.cajDolares),
+                        ],
+                        alElegir: (v) =>
+                            ref.read(monedaProvider.notifier).cambiar(v),
+                      ),
+                      const SizedBox(height: 6),
+                      _FilaCajon(
+                        titulo: l.cajCambioHoy,
+                        sub: tc == null
+                            ? l.fueSinConsultar
+                            : '${tc.fuente} · ${fechaCortaL(context, tc.fecha)}',
+                        valor: tc?.tc.toStringAsFixed(3),
+                        alTocar: () => ir(Seccion.fuentes),
+                        sinMargen: true,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  FilledButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (ctx) => PantallaOnboarding(
+                          alTerminar: () => Navigator.of(ctx).pop(),
+                        ),
+                      ));
+                    },
+                    child: Text(l.cajVerOnboarding),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TarjetaCajon extends StatelessWidget {
+  const _TarjetaCajon({
+    required this.children,
+    this.padding = const EdgeInsets.fromLTRB(22, 20, 22, 20),
+    this.alTocar,
+  });
+
+  final List<Widget> children;
+  final EdgeInsets padding;
+  final VoidCallback? alTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final contenido = Padding(
+      padding: padding,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
+    return Material(
+      color: context.tokens.superficie,
+      borderRadius: BorderRadius.circular(28),
+      child: alTocar == null
+          ? contenido
+          : InkWell(
+              borderRadius: BorderRadius.circular(28),
+              onTap: alTocar,
+              child: contenido,
+            ),
+    );
+  }
+}
+
+class _FilaCajon extends StatelessWidget {
+  const _FilaCajon({
+    required this.titulo,
+    required this.sub,
+    required this.alTocar,
+    this.valor,
+    this.sinMargen = false,
+  });
+
+  final String titulo;
+  final String sub;
+  final String? valor;
+  final VoidCallback alTocar;
+  final bool sinMargen;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return InkWell(
+      borderRadius: BorderRadius.circular(22),
+      onTap: alTocar,
+      child: Padding(
+        padding:
+            EdgeInsets.symmetric(horizontal: sinMargen ? 0 : 12, vertical: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    titulo,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: t.tinta,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    sub,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: t.tinta.withValues(alpha: 0.72),
                     ),
                   ),
                 ],
               ),
             ),
-            Divider(color: t.borde),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                children: [
-                  for (final s in Seccion.values.where((s) => !s.enBarra))
-                    ListTile(
-                      leading: Icon(s == seccion ? s.iconoActivo : s.icono),
-                      title: Text(s.titulo(l)),
-                      selected: s == seccion,
-                      selectedColor: t.marca,
-                      onTap: () {
-                        ref.read(seccionProvider.notifier).ir(s);
-                        Navigator.pop(context);
-                      },
-                    ),
-                ],
+            if (valor != null) ...[
+              Text(
+                valor!,
+                style: TextStyle(
+                  fontFamily: fuenteTitular,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                  color: t.tinta,
+                ),
               ),
-            ),
-            Divider(color: t.borde),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
-              child: SegmentedButton<ThemeMode>(
-                segments: const [
-                  ButtonSegment(
-                      value: ThemeMode.light, icon: Icon(Icons.light_mode)),
-                  ButtonSegment(
-                      value: ThemeMode.system,
-                      icon: Icon(Icons.brightness_auto)),
-                  ButtonSegment(
-                      value: ThemeMode.dark, icon: Icon(Icons.dark_mode)),
-                ],
-                selected: {ref.watch(temaProvider)},
-                showSelectedIcon: false,
-                onSelectionChanged: (v) =>
-                    ref.read(temaProvider.notifier).cambiar(v.first),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
-              child: SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'es', label: Text('Español')),
-                  ButtonSegment(value: 'en', label: Text('English')),
-                ],
-                selected: {idioma.languageCode},
-                showSelectedIcon: false,
-                onSelectionChanged: (v) =>
-                    ref.read(idiomaProvider.notifier).cambiar(Locale(v.first)),
-              ),
-            ),
+              const SizedBox(width: 4),
+            ],
+            Icon(Icons.chevron_right_rounded,
+                size: 20, color: t.tinta.withValues(alpha: 0.4)),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Las opciones en una pastilla, como los segmentados del v44.
+class _Pastillas<T> extends StatelessWidget {
+  const _Pastillas({
+    required this.valor,
+    required this.opciones,
+    required this.alElegir,
+  });
+
+  final T valor;
+  final List<(T, String)> opciones;
+  final ValueChanged<T> alElegir;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: t.superficie2,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        children: [
+          for (final (v, etiqueta) in opciones)
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: v == valor,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(999),
+                  onTap: () => alElegir(v),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: v == valor ? t.marca : Colors.transparent,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      etiqueta,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: v == valor
+                            ? t.marcaTinta
+                            : t.tinta.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

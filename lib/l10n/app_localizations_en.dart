@@ -42,7 +42,7 @@ class L10nEn extends L10n {
   String get secFuentes => 'Data sources';
 
   @override
-  String get secAjustes => 'Settings';
+  String get secAjustes => 'Email & banks';
 
   @override
   String get miDineroCuentas => 'Accounts';
@@ -4047,4 +4047,88 @@ class L10nEn extends L10n {
 
   @override
   String get perCerrarSesion => 'Sign out';
+
+  @override
+  String get cajLema => 'Take the next leap.';
+
+  @override
+  String get cajCerrar => 'Close settings';
+
+  @override
+  String get cajApariencia => 'Appearance';
+
+  @override
+  String get cajIdioma => 'Language';
+
+  @override
+  String get cajClaroT => 'Light';
+
+  @override
+  String get cajAuto => 'Auto';
+
+  @override
+  String get cajOscuroT => 'Dark';
+
+  @override
+  String get cajClaro => 'light';
+
+  @override
+  String get cajOscuro => 'dark';
+
+  @override
+  String cajTemaAuto(String modo) {
+    return 'Follows your phone: it’s $modo right now.';
+  }
+
+  @override
+  String cajTemaFijo(String modo) {
+    return 'Always $modo, whatever your phone does.';
+  }
+
+  @override
+  String get cajCorreo => 'Bank alerts by email';
+
+  @override
+  String get cajCorreoNota =>
+      'Read-only permission. Leep will never ask for your email password.';
+
+  @override
+  String get cajSubRevision => 'What came in by email without a sure category';
+
+  @override
+  String get cajSubInsights => 'What’s worth a look this month';
+
+  @override
+  String get cajSubCategorias => 'Organize your spending your way';
+
+  @override
+  String get cajSubSuscripciones => 'What gets charged every month on its own';
+
+  @override
+  String get cajSubAjustes => 'Senders, cards and rules';
+
+  @override
+  String get cajSubFuentes => 'Where every figure comes from';
+
+  @override
+  String get cajSubAccesibilidad => 'Text size and motion';
+
+  @override
+  String get cajMonedas => 'Currencies';
+
+  @override
+  String get cajMonedasNota =>
+      'We keep your soles and your dollars separate. Switch between them here or with the button at the top.';
+
+  @override
+  String get cajSoles => 'Soles';
+
+  @override
+  String get cajDolares => 'Dollars';
+
+  @override
+  String get cajCambioHoy => 'Today’s rate';
+
+  @override
+  String get cajVerOnboarding => 'See the onboarding';
 }

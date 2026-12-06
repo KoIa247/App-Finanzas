@@ -11,7 +11,7 @@
   "secAccesibilidad": "Accesibilidad",
   "secPerfil": "Mi perfil",
   "secFuentes": "Fuentes de datos",
-  "secAjustes": "Ajustes",
+  "secAjustes": "Correo y bancos",
   "miDineroCuentas": "Cuentas",
   "miDineroTarjetas": "Tarjetas",
   "miDineroInversiones": "Inversiones",
@@ -2920,5 +2920,45 @@
   "perTodoGuardado": "Todo guardado",
   "perGuardado": "Perfil guardado",
   "perNota2": "Todo se guarda en este teléfono, como el resto de tus datos. No hay servidor al que mandarlo.",
-  "perCerrarSesion": "Cerrar sesión"
+  "perCerrarSesion": "Cerrar sesión",
+  "cajLema": "Da el siguiente salto.",
+  "cajCerrar": "Cerrar ajustes",
+  "cajApariencia": "Apariencia",
+  "cajIdioma": "Idioma",
+  "cajClaroT": "Claro",
+  "cajAuto": "Auto",
+  "cajOscuroT": "Oscuro",
+  "cajClaro": "claro",
+  "cajOscuro": "oscuro",
+  "cajTemaAuto": "Sigue a tu teléfono: ahora está en {modo}.",
+  "@cajTemaAuto": {
+    "placeholders": {
+      "modo": {
+        "type": "String"
+      }
+    }
+  },
+  "cajTemaFijo": "Fijo en {modo}, pase lo que pase en tu teléfono.",
+  "@cajTemaFijo": {
+    "placeholders": {
+      "modo": {
+        "type": "String"
+      }
+    }
+  },
+  "cajCorreo": "Avisos del banco por correo",
+  "cajCorreoNota": "Permiso de solo lectura. Leep nunca te pedirá la contraseña de tu correo.",
+  "cajSubRevision": "Lo que llegó del correo sin una categoría segura",
+  "cajSubInsights": "Lo que vale la pena mirar este mes",
+  "cajSubCategorias": "Organiza tus gastos a tu manera",
+  "cajSubSuscripciones": "Lo que se cobra solo cada mes",
+  "cajSubAjustes": "Remitentes, tarjetas y reglas",
+  "cajSubFuentes": "De dónde sale cada número",
+  "cajSubAccesibilidad": "Tamaño de texto y movimiento",
+  "cajMonedas": "Monedas",
+  "cajMonedasNota": "Llevamos tus soles y tus dólares por separado. Cambia entre ellos desde aquí o desde el botón de arriba.",
+  "cajSoles": "Soles",
+  "cajDolares": "Dólares",
+  "cajCambioHoy": "Cambio de hoy",
+  "cajVerOnboarding": "Ver el onboarding"
 }
