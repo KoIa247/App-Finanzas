@@ -4507,4 +4507,58 @@ class L10nEs extends L10n {
 
   @override
   String get grafGastos => 'Gastos';
+
+  @override
+  String get expTitulo => 'Descargar mis movimientos';
+
+  @override
+  String get expSub => 'Archivo CSV para Excel o Google Sheets';
+
+  @override
+  String get expVacio => 'Todavía no hay movimientos para descargar.';
+
+  @override
+  String get expFallo => 'No se pudo armar el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get expAsunto => 'Mis movimientos de Leep';
+
+  @override
+  String get expFecha => 'Fecha';
+
+  @override
+  String get expHora => 'Hora';
+
+  @override
+  String get expTipo => 'Tipo';
+
+  @override
+  String get expComercio => 'Comercio';
+
+  @override
+  String get expCategoria => 'Categoría';
+
+  @override
+  String get expSubcategoria => 'Subcategoría';
+
+  @override
+  String get expMonto => 'Monto';
+
+  @override
+  String get expMoneda => 'Moneda';
+
+  @override
+  String get expMontoSoles => 'Monto en soles';
+
+  @override
+  String get expCuenta => 'Cuenta';
+
+  @override
+  String get expBanco => 'Banco';
+
+  @override
+  String get expOrigen => 'Origen';
+
+  @override
+  String get expNotas => 'Notas';
 }

@@ -7267,6 +7267,114 @@ abstract class L10n {
   /// In es, this message translates to:
   /// **'Gastos'**
   String get grafGastos;
+
+  /// No description provided for @expTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargar mis movimientos'**
+  String get expTitulo;
+
+  /// No description provided for @expSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivo CSV para Excel o Google Sheets'**
+  String get expSub;
+
+  /// No description provided for @expVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay movimientos para descargar.'**
+  String get expVacio;
+
+  /// No description provided for @expFallo.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo armar el archivo. Inténtalo de nuevo.'**
+  String get expFallo;
+
+  /// No description provided for @expAsunto.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis movimientos de Leep'**
+  String get expAsunto;
+
+  /// No description provided for @expFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get expFecha;
+
+  /// No description provided for @expHora.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora'**
+  String get expHora;
+
+  /// No description provided for @expTipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get expTipo;
+
+  /// No description provided for @expComercio.
+  ///
+  /// In es, this message translates to:
+  /// **'Comercio'**
+  String get expComercio;
+
+  /// No description provided for @expCategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get expCategoria;
+
+  /// No description provided for @expSubcategoria.
+  ///
+  /// In es, this message translates to:
+  /// **'Subcategoría'**
+  String get expSubcategoria;
+
+  /// No description provided for @expMonto.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto'**
+  String get expMonto;
+
+  /// No description provided for @expMoneda.
+  ///
+  /// In es, this message translates to:
+  /// **'Moneda'**
+  String get expMoneda;
+
+  /// No description provided for @expMontoSoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto en soles'**
+  String get expMontoSoles;
+
+  /// No description provided for @expCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get expCuenta;
+
+  /// No description provided for @expBanco.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco'**
+  String get expBanco;
+
+  /// No description provided for @expOrigen.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen'**
+  String get expOrigen;
+
+  /// No description provided for @expNotas.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get expNotas;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

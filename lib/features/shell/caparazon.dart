@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/animaciones.dart';
 import '../../widgets/marca.dart';
+import '../ajustes/exportar_csv.dart';
 import '../ajustes/pantalla_accesibilidad.dart';
 import '../ajustes/pantalla_ajustes.dart';
 import '../ajustes/pantalla_fuentes.dart';
@@ -668,6 +669,14 @@ class _Cajon extends ConsumerWidget {
                           sub: sub,
                           alTocar: () => ir(s),
                         ),
+                      Builder(
+                        builder: (fila) => _FilaCajon(
+                          titulo: l.expTitulo,
+                          sub: l.expSub,
+                          icono: Icons.ios_share_rounded,
+                          alTocar: () => exportarMovimientos(fila, ref),
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 14),
@@ -765,6 +774,7 @@ class _FilaCajon extends StatelessWidget {
     required this.alTocar,
     this.valor,
     this.sinMargen = false,
+    this.icono = Icons.chevron_right_rounded,
   });
 
   final String titulo;
@@ -772,6 +782,7 @@ class _FilaCajon extends StatelessWidget {
   final String? valor;
   final VoidCallback alTocar;
   final bool sinMargen;
+  final IconData icono;
 
   @override
   Widget build(BuildContext context) {
@@ -819,8 +830,7 @@ class _FilaCajon extends StatelessWidget {
               ),
               const SizedBox(width: 4),
             ],
-            Icon(Icons.chevron_right_rounded,
-                size: 20, color: t.tinta.withValues(alpha: 0.4)),
+            Icon(icono, size: 20, color: t.tinta.withValues(alpha: 0.4)),
           ],
         ),
       ),

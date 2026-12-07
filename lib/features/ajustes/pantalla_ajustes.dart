@@ -10,6 +10,7 @@ import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../widgets/async.dart';
 import '../../widgets/comunes.dart';
+import 'exportar_csv.dart';
 
 class PantallaAjustes extends ConsumerWidget {
   const PantallaAjustes({super.key});
@@ -415,6 +416,14 @@ class _Privacidad extends ConsumerWidget {
             style: context.texto.bodySmall?.copyWith(height: 1.55),
           ),
           const SizedBox(height: 14),
+          Builder(
+            builder: (boton) => OutlinedButton.icon(
+              icon: const Icon(Icons.ios_share_rounded, size: 18),
+              label: Text(l.expTitulo),
+              onPressed: () => exportarMovimientos(boton, ref),
+            ),
+          ),
+          const SizedBox(height: 10),
           OutlinedButton.icon(
             icon: const Icon(Icons.delete_forever_outlined, size: 18),
             label: Text(l.ajBorrarTodo),

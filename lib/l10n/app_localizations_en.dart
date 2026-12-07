@@ -4497,4 +4497,58 @@ class L10nEn extends L10n {
 
   @override
   String get grafGastos => 'Expenses';
+
+  @override
+  String get expTitulo => 'Download my transactions';
+
+  @override
+  String get expSub => 'CSV file for Excel or Google Sheets';
+
+  @override
+  String get expVacio => 'There are no transactions to download yet.';
+
+  @override
+  String get expFallo => 'Couldn’t create the file. Please try again.';
+
+  @override
+  String get expAsunto => 'My Leep transactions';
+
+  @override
+  String get expFecha => 'Date';
+
+  @override
+  String get expHora => 'Time';
+
+  @override
+  String get expTipo => 'Type';
+
+  @override
+  String get expComercio => 'Merchant';
+
+  @override
+  String get expCategoria => 'Category';
+
+  @override
+  String get expSubcategoria => 'Subcategory';
+
+  @override
+  String get expMonto => 'Amount';
+
+  @override
+  String get expMoneda => 'Currency';
+
+  @override
+  String get expMontoSoles => 'Amount in soles';
+
+  @override
+  String get expCuenta => 'Account';
+
+  @override
+  String get expBanco => 'Bank';
+
+  @override
+  String get expOrigen => 'Source';
+
+  @override
+  String get expNotas => 'Notes';
 }

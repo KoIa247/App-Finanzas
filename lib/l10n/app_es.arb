@@ -3128,5 +3128,23 @@
     }
   },
   "grafIngresos": "Ingresos",
-  "grafGastos": "Gastos"
+  "grafGastos": "Gastos",
+  "expTitulo": "Descargar mis movimientos",
+  "expSub": "Archivo CSV para Excel o Google Sheets",
+  "expVacio": "Todavía no hay movimientos para descargar.",
+  "expFallo": "No se pudo armar el archivo. Inténtalo de nuevo.",
+  "expAsunto": "Mis movimientos de Leep",
+  "expFecha": "Fecha",
+  "expHora": "Hora",
+  "expTipo": "Tipo",
+  "expComercio": "Comercio",
+  "expCategoria": "Categoría",
+  "expSubcategoria": "Subcategoría",
+  "expMonto": "Monto",
+  "expMoneda": "Moneda",
+  "expMontoSoles": "Monto en soles",
+  "expCuenta": "Cuenta",
+  "expBanco": "Banco",
+  "expOrigen": "Origen",
+  "expNotas": "Notas"
 }
