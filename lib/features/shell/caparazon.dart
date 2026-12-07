@@ -943,15 +943,20 @@ class _SelectorMoneda extends ConsumerWidget {
           ),
           child: Stack(
             children: [
-              AnimatedAlign(
-                duration: const Duration(milliseconds: 280),
-                curve: const Cubic(0.3, 0.7, 0.3, 1.15),
-                alignment: esUsd ? Alignment.centerRight : Alignment.centerLeft,
-                child: Container(
-                  width: 40,
-                  decoration: BoxDecoration(
-                    color: t.marca,
-                    borderRadius: BorderRadius.circular(radioPastilla),
+              // Positioned.fill: sin el, el Align mide lo mismo que la
+              // pastilla y no tiene por donde deslizarse.
+              Positioned.fill(
+                child: AnimatedAlign(
+                  duration: const Duration(milliseconds: 280),
+                  curve: const Cubic(0.3, 0.7, 0.3, 1.15),
+                  alignment:
+                      esUsd ? Alignment.centerRight : Alignment.centerLeft,
+                  child: Container(
+                    width: 40,
+                    decoration: BoxDecoration(
+                      color: t.marca,
+                      borderRadius: BorderRadius.circular(radioPastilla),
+                    ),
                   ),
                 ),
               ),
@@ -1100,32 +1105,73 @@ class _SelectorPeriodo extends ConsumerWidget {
   }
 }
 
-/// La rana como boton: se aplasta al tocarla y salta mientras sincroniza.
+/// La rana como boton: se agacha al tocarla y da un salto al soltarla.
 ///
-/// El prototipo le da `transform:scale(.88)` al pulsarla, con origen abajo,
-/// que es lo que hace que se sienta una rana agachandose para saltar y no un
-/// icono que parpadea.
+/// Es el `ranaSalto` del prototipo: se aplasta contra el suelo, sube 17 px
+/// estirada y un poco girada, cae aplastada y rebota. Mientras sincroniza,
+/// [_BotonSync] la cambia por [RanaCargando], que salta sin parar.
 class _RanaBoton extends StatefulWidget {
-  const _RanaBoton({
-    required this.tooltip,
-    required this.alTocar,
-    this.apagada = false,
-  });
+  const _RanaBoton({required this.tooltip, required this.alTocar});
 
   final String tooltip;
   final Future<void> Function() alTocar;
-  final bool apagada;
 
   @override
   State<_RanaBoton> createState() => _EstadoRanaBoton();
 }
 
-class _EstadoRanaBoton extends State<_RanaBoton> {
+class _EstadoRanaBoton extends State<_RanaBoton>
+    with SingleTickerProviderStateMixin {
   bool _apretada = false;
+  late final AnimationController _salto = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 780),
+  );
+
+  @override
+  void dispose() {
+    _salto.dispose();
+    super.dispose();
+  }
+
+  /// Los cuadros del `ranaSalto` del prototipo, con su curva en cada tramo.
+  static const _cuadros = <(double, double, double, double, double)>[
+    // (momento, y, escala x, escala y, giro)
+    (0, 0, 1, 1, 0),
+    (0.12, 0, 1.14, 0.84, 0),
+    (0.46, -17, 0.93, 1.09, -0.087),
+    (0.76, 0, 1.1, 0.88, 0),
+    (0.88, 0, 0.97, 1.03, 0),
+    (1, 0, 1, 1, 0),
+  ];
+  static const _curva = Cubic(0.3, 0.7, 0.4, 1);
+
+  (double, double, double, double) _paso(double v) {
+    for (var i = 1; i < _cuadros.length; i++) {
+      final b = _cuadros[i];
+      if (v > b.$1 && i < _cuadros.length - 1) continue;
+      final a = _cuadros[i - 1];
+      final k = _curva.transform(((v - a.$1) / (b.$1 - a.$1)).clamp(0.0, 1.0));
+      double mezcla(double x, double y) => x + (y - x) * k;
+      return (
+        mezcla(a.$2, b.$2),
+        mezcla(a.$3, b.$3),
+        mezcla(a.$4, b.$4),
+        mezcla(a.$5, b.$5),
+      );
+    }
+    return (0, 1, 1, 0);
+  }
+
+  void _tocar() {
+    if (!MediaQuery.disableAnimationsOf(context)) _salto.forward(from: 0);
+    widget.alTocar();
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final rana = MarcaLeep(tamanio: 27, color: t.bueno, conBoca: true);
     return Tooltip(
       message: widget.tooltip,
       child: Semantics(
@@ -1135,7 +1181,7 @@ class _EstadoRanaBoton extends State<_RanaBoton> {
           onTapDown: (_) => setState(() => _apretada = true),
           onTapCancel: () => setState(() => _apretada = false),
           onTapUp: (_) => setState(() => _apretada = false),
-          onTap: widget.alTocar,
+          onTap: _tocar,
           behavior: HitTestBehavior.opaque,
           child: SizedBox(
             width: 44,
@@ -1146,9 +1192,25 @@ class _EstadoRanaBoton extends State<_RanaBoton> {
                 duration: const Duration(milliseconds: 150),
                 curve: curvaLeep,
                 alignment: Alignment.bottomCenter,
-                child: Opacity(
-                  opacity: widget.apagada ? 0.45 : 1,
-                  child: MarcaLeep(tamanio: 27, color: t.bueno, conBoca: true),
+                child: AnimatedBuilder(
+                  animation: _salto,
+                  child: rana,
+                  builder: (context, child) {
+                    final (y, sx, sy, giro) = _paso(_salto.value);
+                    return Transform.translate(
+                      offset: Offset(0, y),
+                      child: Transform.rotate(
+                        angle: giro,
+                        alignment: Alignment.bottomCenter,
+                        child: Transform.scale(
+                          scaleX: sx,
+                          scaleY: sy,
+                          alignment: Alignment.bottomCenter,
+                          child: child,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
@@ -1176,7 +1238,6 @@ class _BotonSync extends ConsumerWidget {
 
     return _RanaBoton(
       tooltip: conectado ? l.syncLeer : l.syncConectar,
-      apagada: !conectado,
       alTocar: () async {
         if (!conectado) {
           ref.read(seccionProvider.notifier).ir(Seccion.ajustes);
